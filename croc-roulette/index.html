@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>악어이빨 룰렛 — 회사·MT·술자리 내기 게임</title>
+<meta name="description" content="한 명씩 악어 이빨을 눌러라! 이빨 개수·꽝 개수·참가자 이름을 정해 바로 즐기는 무료 악어이빨 룰렛 내기 게임. 악어 입이 닫히는 순간 꽝, 카톡 결과 복사까지.">
+<meta name="keywords" content="악어이빨 룰렛, 악어 이빨 게임, 회식 벌칙 게임, MT 내기 게임, 술자리 게임, 커피 내기, 점심 내기, 무료 미니게임">
+<meta property="og:title" content="🐊 악어이빨 룰렛 — 회사·MT·술자리 내기">
+<meta property="og:description" content="한 명씩 이빨을 누르다 악어가 물어버리는 순간 꽝! 이빨 개수·꽝 개수까지 커스텀하는 긴장감 넘치는 내기 게임.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/croc-roulette/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/croc-roulette/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23145232'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%90%8A%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "악어이빨 룰렛",
+  "url": "https://jgkim1008.github.io/mini-game/croc-roulette/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "이빨 개수·꽝 개수·참가자를 설정해 한 명씩 악어 이빨을 누르는 회사·MT·술자리용 무료 악어이빨 룰렛 내기 게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #081b12;
+    --surface: #0f2a1c;
+    --surface2: #163725;
+    --line: rgba(163, 230, 53, 0.18);
+    --ink: #eefbe8;
+    --muted: #9bb8a4;
+    --lime: #a3e635;
+    --green: #22c55e;
+    --red: #ef4444;
+    --gold: #fbbf24;
+    --pink: #fb7185;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(163, 230, 53, 0.10), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.12), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -0.4px;
+    color: var(--lime);
+  }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lime);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(163, 230, 53, 0.10);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+  }
+  .row + .row { border-top: 1px dashed rgba(163, 230, 53, 0.12); }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; }
+  .seg-btn {
+    min-width: 46px;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--lime);
+    color: #0b2415;
+    border-color: var(--lime);
+  }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper button {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    color: var(--lime);
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .stepper button:active { transform: scale(0.93); }
+  .stepper .num {
+    min-width: 40px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .stepper .num small { font-size: 11px; color: var(--muted); font-weight: 700; margin-left: 2px; }
+
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .name-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .name-input::placeholder { color: #6f8a78; }
+  .name-input:focus { outline: none; border-color: var(--lime); }
+
+  .btn {
+    min-height: 46px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: var(--lime); color: #0b2415; }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(163, 230, 53, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+
+  /* Turn bar */
+  .turn-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(163, 230, 53, 0.08);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .turn-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex: 0 0 auto;
+    box-shadow: 0 0 12px currentColor;
+    transition: background 0.15s ease;
+  }
+  .turn-text { font-size: 14px; color: var(--muted); font-weight: 600; flex: 1; min-width: 0; }
+  .turn-text strong { color: var(--ink); font-size: 16px; font-weight: 900; }
+  .turn-prog {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--lime);
+    background: rgba(163, 230, 53, 0.12);
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Croc stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    aspect-ratio: 400 / 430;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #081810;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .stage.shake { animation: stageShake 0.5s linear; }
+  .stage.flash::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 55%, rgba(239, 68, 68, 0.6), transparent 72%);
+    pointer-events: none;
+    animation: flashFade 0.42s ease-out forwards;
+  }
+  @keyframes flashFade { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes stageShake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    12% { transform: translate(-9px, 5px) rotate(-1.4deg); }
+    26% { transform: translate(8px, -6px) rotate(1.2deg); }
+    40% { transform: translate(-7px, 4px) rotate(-0.9deg); }
+    56% { transform: translate(6px, -3px) rotate(0.7deg); }
+    72% { transform: translate(-4px, 2px) rotate(-0.4deg); }
+    86% { transform: translate(2px, -1px) rotate(0.2deg); }
+  }
+
+  #crocSvg { display: block; width: 100%; height: 100%; }
+  #lowerJaw { transition: transform 0.16s cubic-bezier(0.55, 2.1, 0.3, 1); will-change: transform; }
+  #crocSvg.snapped #lowerJaw { transform: translateY(-64px); }
+
+  .tooth { cursor: pointer; outline: none; transition: transform 0.13s ease; }
+  .tooth .tooth-shape {
+    fill: #fffdf2;
+    stroke: #b8b39a;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    transition: fill 0.12s ease, stroke 0.12s ease;
+  }
+  .tooth:hover .tooth-shape, .tooth:focus-visible .tooth-shape { fill: #fef08a; stroke: #eab308; }
+  .tooth.u.pressed { transform: translateY(7px); }
+  .tooth.l.pressed { transform: translateY(-7px); }
+  .tooth.pressed { pointer-events: none; }
+  .tooth.pressed .tooth-shape { fill: #94a3b8; stroke: #64748b; }
+  .tooth.trap .tooth-shape { fill: #ef4444; stroke: #991b1b; }
+
+  /* Result */
+  .result {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(239, 68, 68, 0.20), rgba(251, 113, 133, 0.08));
+    border: 1.5px solid rgba(239, 68, 68, 0.5);
+    text-align: center;
+  }
+  .result.hidden { display: none; }
+  .result.pop { animation: popIn 0.3s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-title { font-size: 24px; font-weight: 900; margin: 2px 0 4px; }
+  .result-title span { color: #fca5a5; }
+  .result-sub { font-size: 13px; color: #fecaca; margin-bottom: 12px; line-height: 1.5; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  /* History */
+  .history-title { margin: 0 0 8px; font-size: 15px; font-weight: 900; color: var(--lime); }
+  .history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .history-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface2);
+    color: var(--muted);
+  }
+  .history-list li strong { color: var(--ink); font-weight: 800; }
+  .history-list li .h-loser { color: #fca5a5; font-weight: 800; }
+  .history-list li.empty { justify-content: center; color: var(--muted); }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #c4d9cb; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--lime); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🐊 악어이빨 룰렛</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">한 명씩 이빨을 눌러라… 악어 입이 <strong style="color:#fca5a5">쾅!</strong> 닫히는 순간이 바로 꽝. 회사 점심·MT·술자리 내기용.</p>
+
+  <section class="card" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">이빨 개수</span>
+      <div class="seg" id="teethSeg">
+        <button class="seg-btn" data-teeth="8">8</button>
+        <button class="seg-btn" data-teeth="12">12</button>
+        <button class="seg-btn" data-teeth="16">16</button>
+        <button class="seg-btn" data-teeth="20">20</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">꽝 이빨</span>
+      <div class="stepper">
+        <button id="trapMinus" aria-label="꽝 이빨 줄이기">−</button>
+        <span class="num"><span id="trapNum">1</span><small>개</small></span>
+        <button id="trapPlus" aria-label="꽝 이빨 늘리기">+</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">참가자 인원</span>
+      <div class="stepper">
+        <button id="pMinus" aria-label="참가자 줄이기">−</button>
+        <span class="num"><span id="pNum">4</span><small>명</small></span>
+        <button id="pPlus" aria-label="참가자 늘리기">+</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+    <button id="resetBtn" class="btn btn-ghost btn-sm">🔄 꽝 위치 다시 섞기 (새 판)</button>
+  </section>
+
+  <section class="card" aria-label="악어 게임판">
+    <div class="turn-bar">
+      <div class="turn-dot" id="turnDot"></div>
+      <div class="turn-text">지금 차례: <strong id="turnName">민수</strong></div>
+      <div class="turn-prog" id="turnProg">0 / 12</div>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg id="crocSvg" viewBox="0 0 400 430" role="img" aria-label="악어 입과 누를 수 있는 이빨들">
+        <defs>
+          <radialGradient id="swampGrad" cx="50%" cy="32%" r="80%">
+            <stop offset="0%" stop-color="#1c4a31"/>
+            <stop offset="100%" stop-color="#07160e"/>
+          </radialGradient>
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#63d24f"/>
+            <stop offset="100%" stop-color="#2f8a34"/>
+          </linearGradient>
+          <linearGradient id="jawGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3f9d3c"/>
+            <stop offset="100%" stop-color="#1c5622"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="430" fill="url(#swampGrad)"/>
+        <circle cx="46" cy="394" r="10" fill="rgba(163,230,53,0.08)"/>
+        <circle cx="68" cy="372" r="5" fill="rgba(163,230,53,0.07)"/>
+        <circle cx="352" cy="398" r="8" fill="rgba(163,230,53,0.08)"/>
+        <circle cx="334" cy="376" r="4" fill="rgba(163,230,53,0.06)"/>
+
+        <!-- mouth cavity -->
+        <ellipse cx="200" cy="226" rx="128" ry="62" fill="#3d0c14"/>
+        <ellipse cx="200" cy="232" rx="118" ry="52" fill="#571220"/>
+        <ellipse cx="200" cy="252" rx="64" ry="26" fill="#c73e5a"/>
+        <ellipse cx="200" cy="247" rx="40" ry="13" fill="#e0566f" opacity="0.7"/>
+
+        <!-- upper head -->
+        <g id="upperHead">
+          <circle cx="128" cy="72" r="31" fill="#2f8a34" stroke="#123d17" stroke-width="5"/>
+          <circle cx="272" cy="72" r="31" fill="#2f8a34" stroke="#123d17" stroke-width="5"/>
+          <path d="M 52 152 Q 60 86 200 84 Q 340 86 348 152 L 352 177 Q 354 185 343 185 L 57 185 Q 46 185 48 177 Z" fill="url(#skinGrad)" stroke="#123d17" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 168 108 q 10 -11 20 0 M 212 108 q 10 -11 20 0" fill="none" stroke="#1c5622" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="148" cy="132" rx="10" ry="7" fill="#123d17"/>
+          <ellipse cx="252" cy="132" rx="10" ry="7" fill="#123d17"/>
+          <ellipse cx="128" cy="72" rx="17" ry="14" fill="#fff2a8" stroke="#123d17" stroke-width="3"/>
+          <ellipse cx="128" cy="73" rx="5" ry="11" fill="#141414"/>
+          <circle cx="123" cy="67" r="3" fill="#fff"/>
+          <ellipse cx="272" cy="72" rx="17" ry="14" fill="#fff2a8" stroke="#123d17" stroke-width="3"/>
+          <ellipse cx="272" cy="73" rx="5" ry="11" fill="#141414"/>
+          <circle cx="267" cy="67" r="3" fill="#fff"/>
+        </g>
+
+        <!-- teeth are injected here by JS -->
+        <g id="upperTeeth"></g>
+
+        <!-- lower jaw: slides up when snapped -->
+        <g id="lowerJaw">
+          <g id="lowerTeeth"></g>
+          <path d="M 58 276 Q 58 348 200 356 Q 342 348 342 276 L 342 270 Q 342 262 330 262 L 70 262 Q 58 262 58 270 Z" fill="url(#jawGrad)" stroke="#123d17" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 118 320 q 12 -10 24 0 M 178 332 q 12 -10 24 0 M 238 320 q 12 -10 24 0" fill="none" stroke="#123d17" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="result hidden" id="resultBox">
+      <div class="result-title">💥 <span id="loserName">민수</span> 꽝!</div>
+      <div class="result-sub" id="resultSub"></div>
+      <div class="result-actions">
+        <button id="copyBtn" class="btn btn-ghost">📋 카톡용 결과 복사</button>
+        <button id="againBtn" class="btn btn-accent">🔁 한 판 더!</button>
+      </div>
+      <div class="copy-ok" id="copyOk"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="최근 기록">
+    <h2 class="history-title">🕘 최근 결과</h2>
+    <ul class="history-list" id="historyList"></ul>
+  </section>
+
+  <section class="card guide">
+    <h2>🐊 악어이빨 룰렛 게임 방법</h2>
+    <p>1. 위에서 <strong>이빨 개수(8·12·16·20개)</strong>와 <strong>꽝 이빨 개수(1~3개)</strong>, <strong>참가자 인원(2~8명)</strong>을 고르고 이름을 적어요. 이름은 비워도 자동으로 채워집니다.</p>
+    <p>2. 차례가 돌아온 사람이 악어 입의 이빨 하나를 누릅니다. 안전한 이빨이면 이빨이 눌리며 다음 사람에게 차례가 넘어가요.</p>
+    <p>3. <strong>꽝 이빨</strong>을 누르는 순간 악어 입이 쾅! 닫히고 화면이 흔들리며 그 사람이 꽝이 됩니다. 진동·효과음으로 긴장감을 더해 보세요.</p>
+    <p>4. 결과는 <strong>카톡용 결과 복사</strong> 버튼으로 바로 공유할 수 있어요. 설정과 최근 기록은 내 기기 브라우저에만 저장됩니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 꽝 이빨 위치는 매 판 바뀌나요?</strong><br>네. <strong>꽝 위치 다시 섞기</strong> 또는 <strong>한 판 더!</strong>를 누를 때마다 무작위로 다시 섞입니다.</p>
+    <p><strong>Q. 이름을 안 넣어도 되나요?</strong><br>네. 비워두면 참가자1, 참가자2처럼 자동 표시됩니다.</p>
+    <p><strong>Q. 꽝 이빨이 여러 개면 어떻게 되나요?</strong><br>꽝 이빨이 2~3개면 그만큼 악어가 물 확률이 높아집니다. 누군가 꽝 이빨을 누르는 순간 한 판이 끝나요.</p>
+    <p><strong>Q. 소리와 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 무음으로 바꿀 수 있어요.</p>
+    <p><strong>Q. 입력한 이름과 기록은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const COLORS = ['#fb7185', '#60a5fa', '#fbbf24', '#34d399', '#a78bfa', '#fb923c', '#22d3ee', '#f87171'];
+  const DEFAULT_NAMES = ['민수', '지영', '준건', '서연', '도현', '수진', '태호', '예린'];
+  const LS_SET = 'croc_settings_v1';
+  const LS_HIS = 'croc_history_v1';
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage');
+  const crocSvg = $('crocSvg');
+  const upperTeeth = $('upperTeeth');
+  const lowerTeeth = $('lowerTeeth');
+  const namesGrid = $('namesGrid');
+  const turnDot = $('turnDot');
+  const turnName = $('turnName');
+  const turnProg = $('turnProg');
+  const resultBox = $('resultBox');
+  const loserNameEl = $('loserName');
+  const resultSub = $('resultSub');
+  const copyBtn = $('copyBtn');
+  const copyOk = $('copyOk');
+  const againBtn = $('againBtn');
+  const resetBtn = $('resetBtn');
+  const muteBtn = $('muteBtn');
+  const historyList = $('historyList');
+  const teethSeg = $('teethSeg');
+
+  // ---------- persisted settings ----------
+  const settings = { teeth: 12, traps: 1, players: 4, names: DEFAULT_NAMES.slice(0, 8), muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if ([8, 12, 16, 20].includes(Number(raw.teeth))) settings.teeth = Number(raw.teeth);
+      if ([1, 2, 3].includes(Number(raw.traps))) settings.traps = Number(raw.traps);
+      if (Number(raw.players) >= 2 && Number(raw.players) <= 8) settings.players = Number(raw.players);
+      if (Array.isArray(raw.names)) {
+        for (let i = 0; i < 8; i++) {
+          if (typeof raw.names[i] === 'string') settings.names[i] = raw.names[i];
+        }
+      }
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+  if (settings.traps > Math.min(3, settings.teeth - 1)) settings.traps = 1;
+
+  let history = [];
+  try {
+    const rawH = JSON.parse(localStorage.getItem(LS_HIS) || 'null');
+    if (Array.isArray(rawH)) history = rawH.slice(0, 8);
+  } catch (e) {}
+
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+  function saveHistory() {
+    try { localStorage.setItem(LS_HIS, JSON.stringify(history.slice(0, 8))); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    trapSet: new Set(),
+    pressed: new Set(),
+    ended: false,
+    loser: -1,
+    current: 0
+  };
+  let toothEls = [];
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') { audioCtx.resume().catch(() => {}); }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    const a = ensureAudio();
+    if (!a) return;
+    try {
+      const t0 = a.currentTime + (delay || 0);
+      const osc = a.createOscillator();
+      const g = a.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(a.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function soundSafe(n) {
+    const f = 300 + Math.min(n, 16) * 24;
+    tone(f, 0.08, 'triangle', 0.08);
+    tone(f * 1.5, 0.06, 'sine', 0.045, null, 0.055);
+  }
+  function soundTension() {
+    tone(64, 0.12, 'sine', 0.17);
+    tone(56, 0.14, 'sine', 0.15, null, 0.17);
+  }
+  function soundSnap() {
+    tone(200, 0.34, 'sawtooth', 0.17, 45);
+    tone(130, 0.18, 'square', 0.1, 55, 0.02);
+    tone(70, 0.22, 'sine', 0.2, null, 0.06);
+  }
+  function soundClick() { tone(520, 0.045, 'square', 0.045); }
+
+  function syncMuteBtn() {
+    muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', settings.muted ? '소리 켜기' : '소리 끄기');
+  }
+  muteBtn.addEventListener('click', () => {
+    settings.muted = !settings.muted;
+    saveSettings();
+    syncMuteBtn();
+    if (!settings.muted) soundClick();
+  });
+
+  // ---------- helpers ----------
+  function playerName(i) {
+    const v = (settings.names[i] || '').trim();
+    return v || ('참가자' + (i + 1));
+  }
+  function survivorNames() {
+    const arr = [];
+    for (let i = 0; i < settings.players; i++) {
+      if (i !== state.loser) arr.push(playerName(i));
+    }
+    return arr;
+  }
+
+  // ---------- render ----------
+  function syncSetupUI() {
+    teethSeg.querySelectorAll('.seg-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.teeth) === settings.teeth);
+    });
+    $('trapNum').textContent = String(settings.traps);
+    $('pNum').textContent = String(settings.players);
+  }
+
+  function renderNameInputs() {
+    namesGrid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.type = 'text';
+      inp.maxLength = 10;
+      inp.value = settings.names[i] || '';
+      inp.placeholder = '참가자' + (i + 1);
+      inp.setAttribute('aria-label', '참가자 ' + (i + 1) + ' 이름');
+      inp.addEventListener('input', () => {
+        settings.names[i] = inp.value;
+        saveSettings();
+        updateHud();
+      });
+      namesGrid.appendChild(inp);
+    }
+  }
+
+  function teenPath(x, upper) {
+    if (upper) {
+      return 'M ' + (x - 11) + ' 181 L ' + (x + 11) + ' 181 L ' + (x + 7.5) + ' 207 Q ' + x + ' 220 ' + (x - 7.5) + ' 207 Z';
+    }
+    return 'M ' + (x - 11) + ' 264 L ' + (x + 11) + ' 264 L ' + (x + 7.5) + ' 238 Q ' + x + ' 225 ' + (x - 7.5) + ' 238 Z';
+  }
+
+  function renderTeeth() {
+    upperTeeth.innerHTML = '';
+    lowerTeeth.innerHTML = '';
+    toothEls = [];
+    const N = settings.teeth;
+    const u = Math.ceil(N / 2);
+    const l = N - u;
+    const xs = (count) => {
+      if (count === 1) return [200];
+      const out = [];
+      for (let i = 0; i < count; i++) out.push(98 + i * (204 / (count - 1)));
+      return out;
+    };
+    let idx = 0;
+    const makeTooth = (x, upper) => {
+      const id = idx++;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'tooth ' + (upper ? 'u' : 'l'));
+      g.setAttribute('data-i', String(id));
+      g.setAttribute('role', 'button');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-label', '이빨 ' + (id + 1));
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', 'tooth-shape');
+      p.setAttribute('d', teenPath(x, upper));
+      g.appendChild(p);
+      toothEls.push(g);
+      return g;
+    };
+    xs(u).forEach((x) => upperTeeth.appendChild(makeTooth(x, true)));
+    xs(l).forEach((x) => lowerTeeth.appendChild(makeTooth(x, false)));
+
+    state.pressed.forEach((i) => { if (toothEls[i]) toothEls[i].classList.add('pressed'); });
+    if (state.ended) {
+      state.trapSet.forEach((i) => { if (toothEls[i]) toothEls[i].classList.add('trap'); });
+    }
+  }
+
+  function updateHud() {
+    const idx = state.ended && state.loser >= 0 ? state.loser : state.current;
+    turnDot.style.background = COLORS[idx % COLORS.length];
+    turnDot.style.color = COLORS[idx % COLORS.length];
+    turnName.textContent = state.ended && state.loser >= 0 ? playerName(state.loser) + ' 💀' : playerName(state.current);
+    turnProg.textContent = state.pressed.size + ' / ' + settings.teeth;
+  }
+
+  function renderHistory() {
+    historyList.innerHTML = '';
+    if (!history.length) {
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = '아직 기록이 없어요. 첫 판을 돌려보세요!';
+      historyList.appendChild(li);
+      return;
+    }
+    history.forEach((h) => {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      const d = new Date(h.date);
+      const ds = (d.getMonth() + 1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      left.textContent = ds + ' · 이빨 ' + h.teeth + ' / 꽝 ' + h.traps;
+      const right = document.createElement('span');
+      right.className = 'h-loser';
+      right.textContent = h.loser + ' 꽝';
+      li.appendChild(left);
+      li.appendChild(right);
+      historyList.appendChild(li);
+    });
+  }
+
+  // ---------- game flow ----------
+  function newRound() {
+    state.trapSet = new Set();
+    while (state.trapSet.size < settings.traps) {
+      state.trapSet.add(Math.floor(Math.random() * settings.teeth));
+    }
+    state.pressed = new Set();
+    state.ended = false;
+    state.loser = -1;
+    state.current = 0;
+    crocSvg.classList.remove('snapped');
+    stage.classList.remove('shake', 'flash');
+    resultBox.classList.add('hidden');
+    resultBox.classList.remove('pop');
+    copyOk.textContent = '';
+    copyBtn.textContent = '📋 카톡용 결과 복사';
+    renderTeeth();
+    updateHud();
+  }
+
+  function triggerTrap(idx) {
+    state.ended = true;
+    state.loser = state.current;
+    if (toothEls[idx]) toothEls[idx].classList.add('trap');
+    state.trapSet.forEach((i) => { if (toothEls[i]) toothEls[i].classList.add('trap'); });
+    crocSvg.classList.add('snapped');
+
+    stage.classList.remove('shake', 'flash');
+    void stage.offsetWidth;
+    stage.classList.add('shake', 'flash');
+    setTimeout(() => stage.classList.remove('shake', 'flash'), 620);
+
+    if (navigator.vibrate) {
+      try { navigator.vibrate([90, 40, 160]); } catch (e) {}
+    }
+    soundSnap();
+
+    // result banner
+    loserNameEl.textContent = playerName(state.loser);
+    const survivors = survivorNames();
+    resultSub.textContent = '이빨 ' + settings.teeth + '개 중 꽝 ' + settings.traps + '개 · 생존: ' + survivors.join(', ');
+    resultBox.classList.remove('hidden');
+    resultBox.classList.remove('pop');
+    void resultBox.offsetWidth;
+    resultBox.classList.add('pop');
+
+    // history
+    history.unshift({
+      date: Date.now(),
+      loser: playerName(state.loser),
+      teeth: settings.teeth,
+      traps: settings.traps,
+      players: settings.players
+    });
+    history = history.slice(0, 8);
+    saveHistory();
+    renderHistory();
+  }
+
+  function handleTooth(idx) {
+    if (state.ended || state.pressed.has(idx)) return;
+    if (!toothEls[idx]) return;
+    ensureAudio();
+    state.pressed.add(idx);
+    toothEls[idx].classList.add('pressed');
+
+    if (state.trapSet.has(idx)) {
+      triggerTrap(idx);
+      updateHud();
+      return;
+    }
+
+    // safe tooth
+    let remainingSafe = 0;
+    for (let i = 0; i < settings.teeth; i++) {
+      if (!state.trapSet.has(i) && !state.pressed.has(i)) remainingSafe++;
+    }
+    soundSafe(state.pressed.size);
+    if (remainingSafe > 0 && remainingSafe <= 3) {
+      setTimeout(soundTension, 110);
+    }
+    if (navigator.vibrate) {
+      try { navigator.vibrate(12); } catch (e) {}
+    }
+    state.current = (state.current + 1) % settings.players;
+    updateHud();
+  }
+
+  // tooth clicks (delegation)
+  crocSvg.addEventListener('click', (e) => {
+    const target = e.target && e.target.closest ? e.target.closest('.tooth') : null;
+    if (!target) return;
+    const idx = Number(target.getAttribute('data-i'));
+    if (!Number.isNaN(idx)) handleTooth(idx);
+  });
+  crocSvg.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target && e.target.closest ? e.target.closest('.tooth') : null;
+    if (!target) return;
+    e.preventDefault();
+    const idx = Number(target.getAttribute('data-i'));
+    if (!Number.isNaN(idx)) handleTooth(idx);
+  });
+
+  // ---------- settings events ----------
+  teethSeg.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    const t = Number(btn.dataset.teeth);
+    if (![8, 12, 16, 20].includes(t) || t === settings.teeth) return;
+    settings.teeth = t;
+    if (settings.traps > 3) settings.traps = 3;
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+    newRound();
+  });
+
+  $('trapMinus').addEventListener('click', () => {
+    if (settings.traps <= 1) return;
+    settings.traps -= 1;
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+    newRound();
+  });
+  $('trapPlus').addEventListener('click', () => {
+    if (settings.traps >= 3 || settings.traps >= settings.teeth - 1) return;
+    settings.traps += 1;
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+    newRound();
+  });
+
+  $('pMinus').addEventListener('click', () => {
+    if (settings.players <= 2) return;
+    settings.players -= 1;
+    saveSettings();
+    syncSetupUI();
+    renderNameInputs();
+    soundClick();
+    newRound();
+  });
+  $('pPlus').addEventListener('click', () => {
+    if (settings.players >= 8) return;
+    settings.players += 1;
+    saveSettings();
+    syncSetupUI();
+    renderNameInputs();
+    soundClick();
+    newRound();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    ensureAudio();
+    soundClick();
+    newRound();
+  });
+  againBtn.addEventListener('click', () => {
+    ensureAudio();
+    soundClick();
+    newRound();
+  });
+
+  // ---------- copy result ----------
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    } catch (e) { cb(); }
+  }
+  copyBtn.addEventListener('click', () => {
+    if (!state.ended || state.loser < 0) return;
+    const survivors = survivorNames();
+    const text = '[🐊 악어이빨 룰렛 결과]\n' +
+      '💥 꽝: ' + playerName(state.loser) + '\n' +
+      '✅ 생존: ' + survivors.join(', ') + '\n' +
+      '(이빨 ' + settings.teeth + '개 · 꽝 이빨 ' + settings.traps + '개)\n\n' +
+      '너도 해보기: ' + location.href;
+    const done = () => {
+      copyBtn.textContent = '복사 완료! ✅';
+      copyOk.textContent = '카톡에 붙여넣기 하세요';
+      setTimeout(() => {
+        copyBtn.textContent = '📋 카톡용 결과 복사';
+        copyOk.textContent = '';
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  // ---------- init ----------
+  syncMuteBtn();
+  syncSetupUI();
+  renderNameInputs();
+  renderHistory();
+  newRound();
+})();
+</script>
+</body>
+</html>

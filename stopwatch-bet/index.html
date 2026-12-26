@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스톱워치 7.77초 내기 — 목표 시간 맞추기 회식·MT 게임</title>
+<meta name="description" content="목표 시간(3.00·5.00·7.77·10.00초)에 가장 가깝게 스톱워치를 멈춰라! 블라인드 모드와 2~10명 릴레이 측정, 오차 순위표·꼴찌 하이라이트·카톡 결과 복사까지 무료로 즐기세요.">
+<meta name="keywords" content="스톱워치 게임, 7.77초 내기, 목표 시간 맞추기, 회식 게임, MT 내기 게임, 술자리 게임, 커피 내기, 블라인드 스톱워치, 무료 미니게임">
+<meta property="og:title" content="⏱️ 스톱워치 7.77초 내기 — 가장 가까이 멈춘 사람이 승리!">
+<meta property="og:description" content="화면의 숫자가 가려진 채 몇 초인지 감으로 맞추는 초간단 회식·MT 내기. 가장 멀리 빗나간 사람이 오늘 한턱 쏩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/stopwatch-bet/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/stopwatch-bet/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b2410'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%8F%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "스톱워치 7.77초 내기",
+  "url": "https://jgkim1008.github.io/mini-game/stopwatch-bet/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "목표 시간에 가장 가깝게 스톱워치를 멈추는 회식·MT·술자리용 무료 목표 시간 맞추기 게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #131a2e;
+    --surface2: #1b2440;
+    --line: rgba(255, 201, 60, 0.16);
+    --ink: #f4f7ff;
+    --muted: #96a3c9;
+    --amber: #ffc93c;
+    --amber-deep: #f59e0b;
+    --cyan: #38e1ff;
+    --red: #ff6b6b;
+    --green: #4ade80;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255, 201, 60, 0.10), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(56, 225, 255, 0.10), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.4px;
+    background: linear-gradient(90deg, var(--amber), #ffe9a8, var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 201, 60, 0.10);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+  }
+  .hidden { display: none !important; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    flex-wrap: wrap;
+  }
+  .row + .row { border-top: 1px dashed rgba(255, 201, 60, 0.12); }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .lbl small { font-weight: 600; font-size: 11.5px; color: #7f8cb3; }
+
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .seg-btn.active {
+    background: var(--amber);
+    color: #201800;
+    border-color: var(--amber);
+  }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper button {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    color: var(--amber);
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .stepper button:active { transform: scale(0.93); }
+  .stepper .num {
+    min-width: 44px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .stepper .num small { font-size: 11px; color: var(--muted); font-weight: 700; margin-left: 2px; }
+
+  /* switch */
+  .switch {
+    position: relative;
+    width: 58px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.15s ease;
+    flex: 0 0 auto;
+  }
+  .switch .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #7f8cb3;
+    transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .switch[aria-checked="true"] { background: rgba(255, 201, 60, 0.25); border-color: var(--amber); }
+  .switch[aria-checked="true"] .knob { transform: translateX(26px); background: var(--amber); }
+
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .name-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 6px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface2);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .name-input::placeholder { color: #6c79a0; }
+  .name-input:focus { outline: none; border-color: var(--amber); }
+
+  .btn {
+    min-height: 46px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: var(--amber); color: #201800; }
+  .btn-accent { background: var(--cyan); color: #04222a; }
+  .btn-ghost { background: rgba(255, 201, 60, 0.10); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+
+  /* play card */
+  .best-banner {
+    background: rgba(255, 201, 60, 0.10);
+    border: 1px solid rgba(255, 201, 60, 0.32);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffe08a;
+    margin-bottom: 12px;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .best-banner.new { background: rgba(74, 222, 128, 0.12); border-color: rgba(74, 222, 128, 0.45); color: #a7f3c0; }
+
+  .round-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .step-chip {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 225, 255, 0.12);
+    color: var(--cyan);
+    font-variant-numeric: tabular-nums;
+  }
+  .who { font-size: 17px; font-weight: 900; }
+  .target-line { text-align: center; font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+  .target-line strong { color: var(--amber); font-size: 16px; font-variant-numeric: tabular-nums; }
+
+  .timer-ring {
+    width: 230px;
+    height: 230px;
+    max-width: 72vw;
+    max-height: 72vw;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 201, 60, 0.30);
+    background: radial-gradient(circle at 50% 35%, rgba(255, 201, 60, 0.12), rgba(19, 26, 46, 0.9) 70%);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(255, 201, 60, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .timer-ring.running {
+    border-color: rgba(56, 225, 255, 0.55);
+    animation: ringPulse 1s ease-in-out infinite;
+  }
+  .timer-ring.stopped { border-color: rgba(74, 222, 128, 0.55); }
+  @keyframes ringPulse {
+    0%, 100% { box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(56, 225, 255, 0.07); }
+    50% { box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 0 0 14px rgba(56, 225, 255, 0.14); }
+  }
+  .timer-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.05;
+  }
+  #timerNum {
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: var(--amber);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 26px rgba(255, 201, 60, 0.35);
+  }
+  .timer-ring.running #timerNum { color: var(--cyan); text-shadow: 0 0 26px rgba(56, 225, 255, 0.45); }
+  .timer-ring.stopped #timerNum { color: var(--green); text-shadow: 0 0 26px rgba(74, 222, 128, 0.35); }
+  #timerNum.blind { font-size: 40px; letter-spacing: 4px; }
+  .unit { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+
+  .status-text {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    min-height: 40px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    padding: 0 6px;
+  }
+  .status-text strong { color: var(--ink); }
+
+  .pad-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 168px;
+    height: 168px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, 0.14);
+    background: radial-gradient(circle at 35% 28%, #ffe38f, var(--amber) 55%, var(--amber-deep));
+    color: #201800;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+    box-shadow: 0 12px 34px rgba(255, 201, 60, 0.26), inset 0 -6px 14px rgba(0, 0, 0, 0.16);
+    transition: transform 0.08s ease, background 0.15s ease;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .pad-btn:active { transform: scale(0.94); }
+  .pad-btn.running {
+    background: radial-gradient(circle at 35% 28%, #ff9b9b, var(--red) 55%, #d13b3b);
+    color: #fff;
+    box-shadow: 0 12px 34px rgba(255, 107, 107, 0.34), inset 0 -6px 14px rgba(0, 0, 0, 0.18);
+    animation: padPulse 0.8s ease-in-out infinite;
+  }
+  .pad-btn.next {
+    background: radial-gradient(circle at 35% 28%, #9beeff, var(--cyan) 55%, #0aa7c9);
+    color: #04222a;
+    box-shadow: 0 12px 34px rgba(56, 225, 255, 0.28), inset 0 -6px 14px rgba(0, 0, 0, 0.16);
+  }
+  .pad-btn.done {
+    background: radial-gradient(circle at 35% 28%, #b9f7cf, var(--green) 55%, #1f9d52);
+    color: #06240f;
+  }
+  @keyframes padPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+  }
+  .pad-hint { text-align: center; font-size: 11.5px; color: #7f8cb3; margin-top: 4px; }
+
+  .last-result {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    animation: popIn 0.25s ease;
+  }
+  @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .last-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3px 0;
+  }
+  .last-lbl { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .last-val { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .last-val.good { color: var(--green); }
+  .last-val.bad { color: var(--red); }
+  .last-rating { margin-top: 6px; text-align: center; font-size: 16px; font-weight: 900; color: var(--amber); }
+
+  /* results */
+  .results h2 { margin: 0 0 10px; font-size: 18px; font-weight: 900; color: var(--amber); }
+  .rank-wrap { overflow-x: auto; }
+  .rank-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rank-table th {
+    text-align: left;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 800;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .rank-table td {
+    padding: 9px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .rank-table tr.best td { background: rgba(255, 201, 60, 0.10); font-weight: 800; }
+  .rank-table tr.worst td { background: rgba(255, 107, 107, 0.12); color: #ffc4c4; font-weight: 800; }
+  .rank-table td.rk { font-weight: 900; width: 36px; }
+  .rank-table td.nm { font-weight: 800; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+  .rank-table td.rate { font-size: 11.5px; color: var(--muted); }
+  .rank-table tr.best td.rate, .rank-table tr.worst td.rate { color: inherit; }
+
+  .worst-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 107, 107, 0.12);
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .worst-box strong { color: #ffb3b3; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--green); text-align: center; }
+
+  /* guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #c3cdea; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--amber); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--cyan); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 26px; }
+    .card { padding: 18px; }
+    #timerNum { font-size: 62px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>⏱️ 스톱워치 7.77초 내기</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">화면의 숫자가 가려진 채 <strong>목표 시간</strong>에 가장 가깝게 멈춘 사람이 승리! 가장 멀리 빗나간 사람은 오늘 한턱 쏩니다.</p>
+
+  <section class="card" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">목표 시간</span>
+      <div class="seg" id="targetSeg">
+        <button class="seg-btn" data-target="3">3.00초</button>
+        <button class="seg-btn" data-target="5">5.00초</button>
+        <button class="seg-btn" data-target="7.77">7.77초</button>
+        <button class="seg-btn" data-target="10">10.00초</button>
+        <button class="seg-btn" data-target="random">🎲 랜덤</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">블라인드 모드 <small>달리는 동안 시간 숨김</small></span>
+      <button class="switch" id="blindToggle" role="switch" aria-checked="true" aria-label="블라인드 모드 켜기/끄기"><span class="knob"></span></button>
+    </div>
+    <div class="row">
+      <span class="lbl">참가자 인원</span>
+      <div class="stepper">
+        <button id="pMinus" aria-label="참가자 줄이기">−</button>
+        <span class="num"><span id="pNum">4</span><small>명</small></span>
+        <button id="pPlus" aria-label="참가자 늘리기">+</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+    <button id="resetRoundBtn" class="btn btn-ghost btn-sm">🔄 이번 판 처음부터 다시</button>
+  </section>
+
+  <section class="card" id="playCard" aria-label="스톱워치 게임판">
+    <div class="best-banner hidden" id="bestBanner"></div>
+
+    <div class="round-head">
+      <span class="step-chip" id="stepChip">1 / 4</span>
+      <span class="who" id="whoName">민수 차례</span>
+    </div>
+    <div class="target-line">목표 시간 <strong id="targetDisplay">7.77초</strong></div>
+
+    <div class="timer-ring" id="timerRing">
+      <div class="timer-display">
+        <span id="timerNum">7.77</span>
+        <span class="unit" id="timerUnit">초에 멈춰!</span>
+      </div>
+    </div>
+
+    <div class="status-text" id="statusText">버튼을 눌러 시작하세요</div>
+
+    <button class="pad-btn" id="padBtn" aria-label="시작 및 멈춤 버튼"><span id="padLabel">▶ 시작</span></button>
+    <div class="pad-hint">PC에선 스페이스바로도 시작·멈춤!</div>
+
+    <div class="last-result hidden" id="lastResult">
+      <div class="last-row"><span class="last-lbl">내 기록</span><span class="last-val" id="lastRecord">0.00초</span></div>
+      <div class="last-row"><span class="last-lbl">오차</span><span class="last-val" id="lastError">+0.00초</span></div>
+      <div class="last-rating" id="lastRating">신의 손! 🖐️✨</div>
+    </div>
+  </section>
+
+  <section class="card results hidden" id="resultCard" aria-label="최종 순위">
+    <h2>🏁 최종 순위</h2>
+    <div class="rank-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>순위</th>
+            <th>이름</th>
+            <th>기록</th>
+            <th>오차</th>
+            <th>평가</th>
+          </tr>
+        </thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+    <div class="worst-box" id="worstBox"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost">📋 카톡용 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent">🔁 다시 하기</button>
+    </div>
+    <div class="copy-ok" id="copyOk"></div>
+  </section>
+
+  <section class="card guide">
+    <h2>⏱️ 스톱워치 7.77초 내기 게임 방법</h2>
+    <p>1. <strong>목표 시간</strong>(3.00 / 5.00 / 7.77 / 10.00초 또는 랜덤)을 고르고 참가자 이름을 정해요. <strong>블라인드 모드</strong>가 켜져 있으면 달리는 동안 숫자가 가려집니다.</p>
+    <p>2. 차례가 된 사람이 큰 버튼을 눌러 시작하고, 목표 시간이 됐다고 생각되는 순간 다시 눌러 멈춥니다. PC에서는 <strong>스페이스바</strong>로도 조작할 수 있어요.</p>
+    <p>3. 멈춘 기록과 <strong>오차(|기록 − 목표|)</strong>가 자동 계산됩니다. 모두 측정하면 오차가 작은 순서대로 순위표가 나오고, 가장 멀리 빗나간 <strong>꼴찌</strong>가 빨간색으로 강조돼요.</p>
+    <p>4. 결과는 카톡용 텍스트로 복사해 공유하고, <strong>최소 오차 기록</strong>은 내 브라우저에 저장되어 다음에 도전할 때 다시 보여줍니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 블라인드 모드를 끄면 어떻게 되나요?</strong><br>달리는 동안 경과 시간이 실시간으로 보여서 연습용으로 쓰기 좋아요. 실전 내기는 블라인드 모드를 켜세요!</p>
+    <p><strong>Q. 랜덤 목표는 어떻게 정해지나요?</strong><br>2.50초~10.00초 사이에서 매번 무작위로 정해지며, 화면에 목표 시간이 표시됩니다.</p>
+    <p><strong>Q. 순위가 같으면 어떻게 하나요?</strong><br>오차가 같으면 먼저 측정한 사람이 앞 순위가 됩니다.</p>
+    <p><strong>Q. 기록은 어디에 저장되나요?</strong><br>판마다 측정한 결과는 저장되지 않고, 최소 오차 기록과 참가자 이름·설정만 현재 기기 브라우저(localStorage)에 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const DEFAULT_NAMES = ['민수', '지영', '준건', '서연', '도현', '수진', '태호', '예린', '현우', '하은'];
+  const LS_SET = 'stopwatch_settings_v1';
+  const LS_BEST = 'stopwatch_best_v1';
+
+  const $ = (id) => document.getElementById(id);
+  const targetSeg = $('targetSeg');
+  const blindToggle = $('blindToggle');
+  const namesGrid = $('namesGrid');
+  const muteBtn = $('muteBtn');
+  const stepChip = $('stepChip');
+  const whoName = $('whoName');
+  const targetDisplay = $('targetDisplay');
+  const timerRing = $('timerRing');
+  const timerNum = $('timerNum');
+  const timerUnit = $('timerUnit');
+  const statusText = $('statusText');
+  const padBtn = $('padBtn');
+  const padLabel = $('padLabel');
+  const lastResult = $('lastResult');
+  const lastRecord = $('lastRecord');
+  const lastError = $('lastError');
+  const lastRating = $('lastRating');
+  const resultCard = $('resultCard');
+  const rankBody = $('rankBody');
+  const worstBox = $('worstBox');
+  const copyBtn = $('copyBtn');
+  const copyOk = $('copyOk');
+  const againBtn = $('againBtn');
+  const resetRoundBtn = $('resetRoundBtn');
+  const bestBanner = $('bestBanner');
+
+  // ---------- settings ----------
+  const settings = { mode: '7.77', randomTarget: 7.77, blind: true, players: 4, names: DEFAULT_NAMES.slice(), muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (['3', '5', '7.77', '10', 'random'].includes(String(raw.mode))) settings.mode = String(raw.mode);
+      if (Number(raw.randomTarget) >= 2.5 && Number(raw.randomTarget) <= 10) settings.randomTarget = Math.round(Number(raw.randomTarget) * 100) / 100;
+      if (typeof raw.blind === 'boolean') settings.blind = raw.blind;
+      if (Number(raw.players) >= 2 && Number(raw.players) <= 10) settings.players = Number(raw.players);
+      if (Array.isArray(raw.names)) {
+        for (let i = 0; i < 10; i++) {
+          if (typeof raw.names[i] === 'string') settings.names[i] = raw.names[i];
+        }
+      }
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+
+  let best = null;
+  try {
+    const rawB = JSON.parse(localStorage.getItem(LS_BEST) || 'null');
+    if (rawB && typeof rawB === 'object' && Number(rawB.absErr) >= 0) {
+      best = {
+        absErr: Number(rawB.absErr),
+        recordMs: Number(rawB.recordMs) || 0,
+        targetSec: Number(rawB.targetSec) || 0,
+        name: String(rawB.name || ''),
+        date: Number(rawB.date) || Date.now()
+      };
+    }
+  } catch (e) {}
+
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+  function saveBest() {
+    if (!best) return;
+    try { localStorage.setItem(LS_BEST, JSON.stringify(best)); } catch (e) {}
+  }
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') { audioCtx.resume().catch(() => {}); }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    const a = ensureAudio();
+    if (!a) return;
+    try {
+      const t0 = a.currentTime + (delay || 0);
+      const osc = a.createOscillator();
+      const g = a.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(a.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function soundClick() { tone(520, 0.045, 'square', 0.04); }
+  function soundStart() {
+    tone(660, 0.07, 'triangle', 0.09);
+    tone(990, 0.09, 'triangle', 0.09, null, 0.09);
+  }
+  function soundStop() { tone(440, 0.09, 'triangle', 0.1); tone(330, 0.1, 'sine', 0.08, null, 0.08); }
+  function soundResult(level) {
+    if (level === 'perfect') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.14, 'triangle', 0.09, null, i * 0.08));
+    } else if (level === 'good') {
+      tone(523.25, 0.12, 'triangle', 0.09);
+      tone(659.25, 0.14, 'triangle', 0.09, null, 0.09);
+    } else if (level === 'ok') {
+      tone(440, 0.12, 'sine', 0.08);
+    } else {
+      tone(180, 0.22, 'sawtooth', 0.11, 90);
+      tone(120, 0.24, 'square', 0.06, 70, 0.06);
+    }
+  }
+  function soundWorst() {
+    tone(150, 0.28, 'sawtooth', 0.12, 65, 0.25);
+    tone(90, 0.3, 'square', 0.07, 50, 0.32);
+  }
+  function syncMuteBtn() {
+    muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', settings.muted ? '소리 켜기' : '소리 끄기');
+  }
+  muteBtn.addEventListener('click', () => {
+    settings.muted = !settings.muted;
+    saveSettings();
+    syncMuteBtn();
+    if (!settings.muted) soundClick();
+  });
+
+  // ---------- helpers ----------
+  function playerName(i) {
+    const v = (settings.names[i] || '').trim();
+    return v || ('참가자' + (i + 1));
+  }
+  function currentTarget() {
+    return settings.mode === 'random' ? settings.randomTarget : Number(settings.mode);
+  }
+  function newRandomTarget() {
+    settings.randomTarget = Math.round((2.5 + Math.random() * 7.5) * 100) / 100;
+  }
+  function fmtSec(ms) { return (ms / 1000).toFixed(2) + '초'; }
+  function ratingFor(absErr) {
+    if (absErr <= 30) return { key: 'perfect', text: '신의 손! 🖐️✨', level: 'perfect' };
+    if (absErr <= 100) return { key: 'great', text: '환상적! 🎯', level: 'perfect' };
+    if (absErr <= 250) return { key: 'good', text: '아주 좋아요! 👍', level: 'good' };
+    if (absErr <= 500) return { key: 'ok', text: '괜찮아요 🙂', level: 'ok' };
+    if (absErr <= 1000) return { key: 'meh', text: '아슬아슬 😅', level: 'ok' };
+    return { key: 'bad', text: '핵 빗나감 💀', level: 'bad' };
+  }
+
+  // ---------- state ----------
+  let phase = 'idle'; // idle | running | stopped | done
+  let cur = 0;
+  let startTs = 0;
+  let rafId = 0;
+  let targetSec = currentTarget();
+  let records = [];
+  let newRecordFlag = false;
+
+  // ---------- UI sync ----------
+  function syncSetupUI() {
+    targetSeg.querySelectorAll('.seg-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.target === settings.mode);
+    });
+    blindToggle.setAttribute('aria-checked', settings.blind ? 'true' : 'false');
+    $('pNum').textContent = String(settings.players);
+    renderBestBanner();
+  }
+
+  function renderBestBanner() {
+    if (!best) {
+      bestBanner.classList.add('hidden');
+      return;
+    }
+    bestBanner.classList.remove('hidden');
+    bestBanner.classList.toggle('new', newRecordFlag);
+    const prefix = newRecordFlag ? '🎉 신기록! ' : '🏆 최소 오차 기록: ';
+    bestBanner.textContent = prefix + fmtSec(best.absErr).replace('초', '초') + ' 오차 · ' + best.name + ' (목표 ' + Number(best.targetSec).toFixed(2) + '초)';
+  }
+
+  function renderNameInputs() {
+    namesGrid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.type = 'text';
+      inp.maxLength = 10;
+      inp.value = settings.names[i] || '';
+      inp.placeholder = '참가자' + (i + 1);
+      inp.setAttribute('aria-label', '참가자 ' + (i + 1) + ' 이름');
+      inp.addEventListener('input', () => {
+        settings.names[i] = inp.value;
+        saveSettings();
+        updateIdleTexts();
+      });
+      namesGrid.appendChild(inp);
+    }
+  }
+
+  function updateHud() {
+    targetDisplay.textContent = targetSec.toFixed(2) + '초';
+    stepChip.textContent = Math.min(cur + 1, settings.players) + ' / ' + settings.players;
+    whoName.textContent = playerName(phase === 'done' ? 0 : cur) + (phase === 'done' ? '' : ' 차례');
+  }
+
+  function updateIdleTexts() {
+    if (phase === 'idle') {
+      whoName.textContent = playerName(cur) + ' 차례';
+    }
+  }
+
+  function resetDisplay() {
+    const t = targetSec.toFixed(2);
+    timerNum.classList.remove('blind');
+    timerNum.textContent = t;
+    timerUnit.textContent = '초에 멈춰!';
+    timerRing.classList.remove('running', 'stopped');
+  }
+
+  function showIdle() {
+    phase = 'idle';
+    resetDisplay();
+    timerRing.classList.remove('running', 'stopped');
+    lastResult.classList.add('hidden');
+    padBtn.classList.remove('running', 'next', 'done');
+    padLabel.textContent = '▶ 시작';
+    stepChip.textContent = (cur + 1) + ' / ' + settings.players;
+    whoName.textContent = playerName(cur) + ' 차례';
+    statusText.innerHTML = settings.blind
+      ? '<strong>' + escapeHtml(playerName(cur)) + '</strong>님, 시작을 누르고 <strong>' + targetSec.toFixed(2) + '초</strong>라고 느껴지는 순간 멈추세요!'
+      : '<strong>' + escapeHtml(playerName(cur)) + '</strong>님, 시간을 보며 <strong>' + targetSec.toFixed(2) + '초</strong>에 맞춰 멈추세요!';
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // ---------- game loop ----------
+  function tick(now) {
+    if (phase !== 'running') return;
+    const elapsed = now - startTs;
+    if (settings.blind) {
+      timerNum.classList.add('blind');
+      timerNum.textContent = '● ● ●';
+      timerUnit.textContent = '언제 멈출까…?';
+    } else {
+      timerNum.classList.remove('blind');
+      timerNum.textContent = (elapsed / 1000).toFixed(2);
+      timerUnit.textContent = '달리는 중…';
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startRun() {
+    ensureAudio();
+    startTs = performance.now();
+    phase = 'running';
+    lastResult.classList.add('hidden');
+    timerRing.classList.remove('stopped');
+    timerRing.classList.add('running');
+    padBtn.classList.remove('next', 'done');
+    padBtn.classList.add('running');
+    padLabel.textContent = '■ 멈춤!';
+    statusText.innerHTML = settings.blind
+      ? '숫자가 가려져 있어요. <strong>지금이다!</strong> 싶을 때 멈추세요.'
+      : '달리는 중… 목표는 <strong>' + targetSec.toFixed(2) + '초</strong>!';
+    if (settings.blind) {
+      timerNum.classList.add('blind');
+      timerNum.textContent = '● ● ●';
+      timerUnit.textContent = '언제 멈출까…?';
+    }
+    soundStart();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopRun() {
+    cancelAnimationFrame(rafId);
+    const elapsed = performance.now() - startTs;
+    const targetMs = targetSec * 1000;
+    const errMs = elapsed - targetMs;
+    const absErr = Math.abs(errMs);
+    const rating = ratingFor(absErr);
+    const rec = {
+      idx: cur,
+      name: playerName(cur),
+      ms: elapsed,
+      errMs: errMs,
+      absErr: absErr,
+      rating: rating
+    };
+    records.push(rec);
+
+    phase = 'stopped';
+    timerRing.classList.remove('running');
+    timerRing.classList.add('stopped');
+    timerNum.classList.remove('blind');
+    timerNum.textContent = (elapsed / 1000).toFixed(2);
+    timerUnit.textContent = '기록!';
+
+    // last result panel
+    lastRecord.textContent = fmtSec(elapsed);
+    const sign = errMs >= 0 ? '+' : '−';
+    lastError.textContent = sign + (absErr / 1000).toFixed(2) + '초 ' + (errMs >= 0 ? '(늦음)' : '(빠름)');
+    lastError.classList.remove('good', 'bad');
+    lastError.classList.add(absErr <= 250 ? 'good' : 'bad');
+    lastRating.textContent = rating.text;
+    lastRating.style.color = absErr <= 100 ? '#4ade80' : (absErr <= 500 ? '#ffc93c' : '#ff8a8a');
+    lastResult.classList.remove('hidden');
+
+    if (navigator.vibrate) {
+      try { navigator.vibrate(absErr <= 100 ? [20, 30, 20] : 35); } catch (e) {}
+    }
+    soundStop();
+    setTimeout(() => soundResult(rating.level), 110);
+
+    const isLast = cur >= settings.players - 1;
+    padBtn.classList.remove('running');
+    if (isLast) {
+      padBtn.classList.add('done');
+      padLabel.textContent = '🏁 결과 보기';
+      statusText.innerHTML = '<strong>' + escapeHtml(rec.name) + '</strong>님 기록 완료! 결과 보기를 눌러 순위를 확인하세요.';
+    } else {
+      padBtn.classList.add('next');
+      padLabel.textContent = '다음 사람 ▶';
+      statusText.innerHTML = '<strong>' + escapeHtml(rec.name) + '</strong>님: ' + (errMs >= 0 ? '+' : '−') + (absErr / 1000).toFixed(2) + '초 오차 · 다음은 <strong>' + escapeHtml(playerName(cur + 1)) + '</strong>님!';
+    }
+  }
+
+  function advance() {
+    if (cur + 1 < settings.players) {
+      cur += 1;
+      soundClick();
+      showIdle();
+    } else {
+      finishRound();
+    }
+  }
+
+  function finishRound() {
+    phase = 'done';
+    padBtn.classList.remove('running', 'next');
+    padBtn.classList.add('done');
+    padLabel.textContent = '🔁 다시 하기';
+    timerRing.classList.remove('running', 'stopped');
+    statusText.innerHTML = '모두 완료! 🏁 아래 <strong>최종 순위</strong>를 확인하세요.';
+    whoName.textContent = '라운드 종료';
+    stepChip.textContent = settings.players + ' / ' + settings.players;
+
+    renderRanking();
+    resultCard.classList.remove('hidden');
+
+    // best record check
+    let roundBest = null;
+    records.forEach((r) => {
+      if (!roundBest || r.absErr < roundBest.absErr) roundBest = r;
+    });
+    newRecordFlag = false;
+    if (roundBest && (!best || roundBest.absErr < best.absErr)) {
+      best = {
+        absErr: roundBest.absErr,
+        recordMs: roundBest.ms,
+        targetSec: targetSec,
+        name: roundBest.name,
+        date: Date.now()
+      };
+      newRecordFlag = true;
+      saveBest();
+      renderBestBanner();
+    }
+
+    soundResult('perfect');
+    setTimeout(() => {
+      const sorted = sortedRecords();
+      const worst = sorted[sorted.length - 1];
+      if (sorted.length > 1 && worst.idx !== sorted[0].idx) soundWorst();
+    }, 420);
+
+    try { resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  function sortedRecords() {
+    return records.slice().sort((a, b) => a.absErr - b.absErr || a.idx - b.idx);
+  }
+
+  function renderRanking() {
+    const sorted = sortedRecords();
+    const worstIdx = sorted.length > 1 ? sorted[sorted.length - 1].idx : -1;
+    const bestIdx = sorted.length ? sorted[0].idx : -1;
+    rankBody.innerHTML = '';
+    sorted.forEach((r, i) => {
+      const tr = document.createElement('tr');
+      if (r.idx === bestIdx) tr.className = 'best';
+      if (r.idx === worstIdx && worstIdx !== bestIdx) tr.className = 'worst';
+
+      const rk = document.createElement('td');
+      rk.className = 'rk';
+      rk.textContent = (r.idx === bestIdx ? '🏆' : (i + 1) + '위');
+
+      const nm = document.createElement('td');
+      nm.className = 'nm';
+      nm.textContent = r.name;
+
+      const rec = document.createElement('td');
+      rec.textContent = (r.ms / 1000).toFixed(2) + '초';
+
+      const err = document.createElement('td');
+      err.textContent = (r.errMs >= 0 ? '+' : '−') + (r.absErr / 1000).toFixed(2) + '초';
+
+      const rate = document.createElement('td');
+      rate.className = 'rate';
+      rate.textContent = r.rating.text;
+
+      tr.appendChild(rk);
+      tr.appendChild(nm);
+      tr.appendChild(rec);
+      tr.appendChild(err);
+      tr.appendChild(rate);
+      rankBody.appendChild(tr);
+    });
+
+    const winner = sorted[0];
+    const worst = sorted[sorted.length - 1];
+    if (sorted.length > 1 && worst.idx !== winner.idx) {
+      worstBox.innerHTML = '💀 꼴찌: <strong>' + escapeHtml(worst.name) + '</strong> (오차 ' + (worst.absErr / 1000).toFixed(2) + '초) — 가장 멀리 빗나갔으니 오늘 한턱 쏘세요! 🍗<br>🏆 우승: <strong>' + escapeHtml(winner.name) + '</strong> (오차 ' + (winner.absErr / 1000).toFixed(2) + '초)';
+    } else {
+      worstBox.innerHTML = '🏆 우승: <strong>' + escapeHtml(winner.name) + '</strong> (오차 ' + (winner.absErr / 1000).toFixed(2) + '초)';
+    }
+  }
+
+  function startRound() {
+    cancelAnimationFrame(rafId);
+    records = [];
+    cur = 0;
+    newRecordFlag = false;
+    if (settings.mode === 'random') newRandomTarget();
+    targetSec = currentTarget();
+    resultCard.classList.add('hidden');
+    copyOk.textContent = '';
+    copyBtn.textContent = '📋 카톡용 결과 복사';
+    renderBestBanner();
+    updateHud();
+    showIdle();
+  }
+
+  function onPad() {
+    if (phase === 'idle') startRun();
+    else if (phase === 'running') stopRun();
+    else if (phase === 'stopped') advance();
+    else if (phase === 'done') { soundClick(); startRound(); }
+  }
+  padBtn.addEventListener('click', onPad);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' && e.key !== ' ' && e.key !== 'Enter') return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || tag === 'SELECT') return;
+    e.preventDefault();
+    onPad();
+  });
+
+  // ---------- setup events ----------
+  targetSeg.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    const t = btn.dataset.target;
+    if (!['3', '5', '7.77', '10', 'random'].includes(t)) return;
+    settings.mode = t;
+    if (t === 'random') newRandomTarget();
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+    startRound();
+  });
+
+  blindToggle.addEventListener('click', () => {
+    settings.blind = !settings.blind;
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+    startRound();
+  });
+
+  $('pMinus').addEventListener('click', () => {
+    if (settings.players <= 2) return;
+    settings.players -= 1;
+    saveSettings();
+    syncSetupUI();
+    renderNameInputs();
+    soundClick();
+    startRound();
+  });
+  $('pPlus').addEventListener('click', () => {
+    if (settings.players >= 10) return;
+    settings.players += 1;
+    saveSettings();
+    syncSetupUI();
+    renderNameInputs();
+    soundClick();
+    startRound();
+  });
+
+  resetRoundBtn.addEventListener('click', () => { soundClick(); startRound(); });
+  againBtn.addEventListener('click', () => { soundClick(); startRound(); });
+
+  // ---------- copy ----------
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    } catch (e) { cb(); }
+  }
+  copyBtn.addEventListener('click', () => {
+    if (!records.length) return;
+    const sorted = sortedRecords();
+    const worst = sorted[sorted.length - 1];
+    const lines = ['[⏱️ 스톱워치 ' + targetSec.toFixed(2) + '초 내기 결과]', '목표: ' + targetSec.toFixed(2) + '초'];
+    sorted.forEach((r, i) => {
+      lines.push((i === 0 ? '🏆 ' : '') + (i + 1) + '위 ' + r.name + ' — ' + (r.ms / 1000).toFixed(2) + '초 (오차 ' + (r.errMs >= 0 ? '+' : '−') + (r.absErr / 1000).toFixed(2) + '초)');
+    });
+    if (sorted.length > 1 && worst.idx !== sorted[0].idx) {
+      lines.push('💀 꼴찌 ' + worst.name + ' — 오차 ' + (worst.absErr / 1000).toFixed(2) + '초');
+    }
+    lines.push('', '너도 해보기: ' + location.href);
+    const text = lines.join('\n');
+    const done = () => {
+      copyBtn.textContent = '복사 완료! ✅';
+      copyOk.textContent = '카톡에 붙여넣기 하세요';
+      setTimeout(() => {
+        copyBtn.textContent = '📋 카톡용 결과 복사';
+        copyOk.textContent = '';
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  // ---------- init ----------
+  syncMuteBtn();
+  syncSetupUI();
+  renderNameInputs();
+  startRound();
+})();
+</script>
+</body>
+</html>
