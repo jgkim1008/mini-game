@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jgkim1008.github.io/mini-game/sitemap.xml
