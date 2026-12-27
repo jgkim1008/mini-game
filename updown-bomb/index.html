@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>숫자 업다운 폭탄 — 회사·MT·점심 내기 게임</title>
+<meta name="description" content="1~50·1~100·1~200 숫자 범위에서 UP! DOWN! 힌트를 듣고 정답을 부르는 고전 MT·회식 내기! 2~10명 차례 자동 전환, 맞히면 꽝 모드와 맞히면 탈출 모드, 키패드·슬라이더 입력, 폭발 이펙트와 카톡 결과 복사까지. 무료 숫자 업다운 게임.">
+<meta name="keywords" content="숫자 업다운, 업다운 게임, 숫자 맞히기 게임, 회식 게임, MT 게임, 술자리 게임, 점심 내기, 벌칙 게임, 폭탄 게임, 무료 미니게임">
+<meta property="og:title" content="🔢 숫자 업다운 폭탄 — 회사·MT·점심 내기">
+<meta property="og:description" content="UP! DOWN! 범위가 좁혀지는 긴장감 속에 폭탄을 피하라! 2~10명 차례 자동, 맞히면 꽝 / 맞히면 탈출 모드.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/updown-bomb/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0c0a1e">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/updown-bomb/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a1e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%94%A2%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "숫자 업다운 폭탄",
+  "url": "https://jgkim1008.github.io/mini-game/updown-bomb/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "숫자 범위를 좁혀가며 정답을 부르는 회사·MT·점심 내기용 무료 숫자 업다운 폭탄 게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0c0a1e;
+    --surface: #161233;
+    --surface2: #211a4a;
+    --line: rgba(139, 124, 255, 0.26);
+    --ink: #f2f0ff;
+    --muted: #a7a0d6;
+    --violet: #a78bfa;
+    --cyan: #38bdf8;
+    --pink: #f472b6;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(139, 124, 255, 0.16), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.12), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  body.lock { overflow: hidden; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--violet); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--violet); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(139, 124, 255, 0.12);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .row + .row { border-top: 1px dashed rgba(139, 124, 255, 0.16); }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-width: 46px; min-height: 38px; padding: 0 12px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--violet); color: #180f3d; border-color: var(--violet); }
+  .seg-btn:active { transform: scale(0.95); }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper button {
+    width: 38px; height: 38px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--violet); font-size: 19px; font-weight: 900; cursor: pointer; line-height: 1;
+  }
+  .stepper button:active { transform: scale(0.93); }
+  .stepper .num { min-width: 40px; text-align: center; font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stepper .num small { font-size: 11px; color: var(--muted); font-weight: 700; margin-left: 2px; }
+  .mode-desc { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+  .names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+  .name-input {
+    width: 100%; height: 40px; padding: 0 8px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 14px; font-weight: 700; text-align: center;
+  }
+  .name-input::placeholder { color: #6f68a0; }
+  .name-input:focus { outline: none; border-color: var(--violet); }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(139, 124, 255, 0.14); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #140c36;
+    box-shadow: 0 8px 22px rgba(139, 124, 255, 0.32);
+  }
+
+  /* History */
+  .history-title { margin: 0 0 8px; font-size: 15px; font-weight: 900; color: var(--violet); }
+  .history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .history-list li {
+    display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 8px 10px;
+    border-radius: 10px; background: var(--surface2); color: var(--muted);
+  }
+  .history-list li strong { color: var(--ink); font-weight: 800; }
+  .history-list li .h-loser { color: #fda4af; font-weight: 800; white-space: nowrap; }
+  .history-list li.empty { justify-content: center; color: var(--muted); }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #cbc6ee; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--violet); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* ---------- Play view ---------- */
+  .play-view {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; align-items: center;
+    padding: calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 24%, rgba(139, 124, 255, 0.18), transparent 58%), #0a0818;
+    overflow-y: auto;
+  }
+  .play-view.shake { animation: viewShake 0.6s linear; }
+  @keyframes viewShake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    12% { transform: translate(-9px, 5px) rotate(-1.1deg); }
+    28% { transform: translate(8px, -6px) rotate(1deg); }
+    44% { transform: translate(-7px, 4px) rotate(-0.8deg); }
+    60% { transform: translate(5px, -3px) rotate(0.6deg); }
+    78% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+  }
+  .play-top { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 8px; }
+  .play-chip {
+    flex: 1; min-width: 0; font-size: 13px; font-weight: 800; padding: 9px 11px; border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .quit-btn {
+    flex: 0 0 auto; min-height: 38px; padding: 0 11px; border-radius: 11px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .turn-chip { margin: 10px 0 6px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .turn-chip strong { font-size: 20px; color: var(--ink); font-weight: 900; }
+  .turn-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 12px currentColor; flex: 0 0 auto; }
+
+  .range-box {
+    position: relative; width: 100%; max-width: 560px; border-radius: 18px; padding: 10px 14px 8px;
+    background: var(--surface); border: 1.5px solid var(--line); text-align: center; overflow: hidden;
+  }
+  .range-nums { display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .range-nums .rn { font-size: clamp(34px, 11vw, 52px); color: var(--ink); }
+  .range-nums .tilde { font-size: 24px; color: var(--muted); }
+  .cand-count { margin-top: 2px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .range-box.up { border-color: var(--cyan); box-shadow: 0 0 26px rgba(56, 189, 248, 0.45); animation: rangePulse 0.35s ease; }
+  .range-box.down { border-color: var(--pink); box-shadow: 0 0 26px rgba(244, 114, 182, 0.45); animation: rangePulse 0.35s ease; }
+  .range-box.escape { border-color: var(--lime); box-shadow: 0 0 26px rgba(163, 230, 53, 0.45); animation: rangePulse 0.35s ease; }
+  .range-box.hit { border-color: var(--red); box-shadow: 0 0 30px rgba(255, 77, 109, 0.55); }
+  @keyframes rangePulse { 0% { transform: scale(0.95); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  .burst {
+    position: absolute; left: 50%; top: 50%; font-size: 96px; line-height: 1; opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2); pointer-events: none;
+  }
+  .range-box.hit .burst { animation: burstPop 0.9s ease-out forwards; }
+  @keyframes burstPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-10deg); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(1.3) rotate(5deg); }
+    60% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+  }
+
+  .msg-box {
+    width: 100%; max-width: 560px; margin: 8px 0 0; min-height: 40px; display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; padding: 7px 10px; font-size: 16px; font-weight: 900; text-align: center;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  }
+  .msg-box.up { color: var(--cyan); border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.1); }
+  .msg-box.down { color: var(--pink); border-color: rgba(244, 114, 182, 0.5); background: rgba(244, 114, 182, 0.1); }
+  .msg-box.escape { color: var(--lime); border-color: rgba(163, 230, 53, 0.5); background: rgba(163, 230, 53, 0.1); }
+
+  .chips {
+    width: 100%; max-width: 560px; display: flex; gap: 5px; margin-top: 8px; overflow-x: auto;
+    padding-bottom: 2px; min-height: 30px; scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+    background: var(--surface2); border: 1px solid var(--line); color: var(--ink); white-space: nowrap;
+  }
+  .chip.up { color: var(--cyan); border-color: rgba(56, 189, 248, 0.45); }
+  .chip.down { color: var(--pink); border-color: rgba(244, 114, 182, 0.45); }
+  .chip.hit { color: #fda4af; border-color: rgba(255, 77, 109, 0.55); }
+  .chip.empty { color: var(--muted); border-style: dashed; }
+  .escaped-line { width: 100%; max-width: 560px; margin-top: 6px; font-size: 12.5px; font-weight: 800; color: var(--lime); text-align: center; }
+
+  .input-area { width: 100%; max-width: 420px; margin-top: 8px; }
+  .num-display {
+    height: 68px; display: flex; align-items: center; justify-content: center;
+    border-radius: 16px; background: #0f0c24; border: 2px solid var(--violet);
+    font-size: 40px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 0 24px rgba(139, 124, 255, 0.16);
+  }
+  .num-display.empty { color: #5b548f; }
+  .num-display.error { border-color: var(--red); animation: inputShake 0.3s linear; }
+  @keyframes inputShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
+  .hint-line { min-height: 18px; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #fda4af; text-align: center; }
+
+  .slider-row { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  .slider-row span { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  #guessSlider { flex: 1; height: 34px; accent-color: var(--violet); cursor: pointer; }
+
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; margin-top: 8px; }
+  .key {
+    min-height: 50px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface2);
+    color: var(--ink); font-size: 21px; font-weight: 900; cursor: pointer; font-family: inherit;
+    touch-action: manipulation;
+  }
+  .key:active { transform: scale(0.95); background: rgba(139, 124, 255, 0.25); }
+  .key.back { color: var(--gold); font-size: 18px; }
+  .key.ok { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #140c36; border: none; font-size: 17px; }
+
+  /* Result overlay */
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 4, 16, 0.86); backdrop-filter: blur(3px);
+  }
+  .result-card {
+    width: 100%; max-width: 430px; border-radius: 20px; padding: 22px 18px 18px;
+    background: linear-gradient(160deg, rgba(255, 77, 109, 0.22), rgba(22, 18, 51, 0.98) 56%);
+    border: 1.5px solid rgba(255, 77, 109, 0.55); text-align: center;
+  }
+  .result-card.pop { animation: popIn 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 54px; line-height: 1; }
+  .result-title { margin: 6px 0 4px; font-size: 25px; font-weight: 900; color: #fda4af; }
+  .result-title span { color: #fff; }
+  .result-sub { font-size: 13px; color: #d9c5e5; margin-bottom: 14px; line-height: 1.55; white-space: pre-line; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🔢 숫자 업다운 폭탄</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">고전 MT·회식·점심 내기! <strong style="color:#38bdf8">UP!</strong> <strong style="color:#f472b6">DOWN!</strong> 범위가 점점 좁혀지는 긴장감 속에 폭탄을 피하세요.</p>
+
+  <section class="card" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">숫자 범위</span>
+      <div class="seg" id="rangeSeg">
+        <button class="seg-btn" data-range="50">1~50</button>
+        <button class="seg-btn" data-range="100">1~100</button>
+        <button class="seg-btn" data-range="200">1~200</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">참가자 인원</span>
+      <div class="stepper">
+        <button id="pMinus" aria-label="참가자 줄이기">−</button>
+        <span class="num"><span id="pNum">4</span><small>명</small></span>
+        <button id="pPlus" aria-label="참가자 늘리기">+</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+    <div class="row" style="border-top:1px dashed rgba(139,124,255,0.16);margin-top:8px;padding-top:12px;">
+      <span class="lbl">모드</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-mode="boom">맞히면 꽝</button>
+        <button class="seg-btn" data-mode="escape">맞히면 탈출</button>
+      </div>
+    </div>
+    <p class="mode-desc" id="modeDesc"></p>
+    <button id="startBtn" class="btn btn-big">🔢 게임 시작!</button>
+  </section>
+
+  <section class="card" aria-label="최근 기록">
+    <h2 class="history-title">🕘 최근 결과</h2>
+    <ul class="history-list" id="historyList"></ul>
+  </section>
+
+  <section class="card guide">
+    <h2>🔢 숫자 업다운 폭탄 게임 방법</h2>
+    <p>1. 위에서 <strong>숫자 범위(1~50 / 1~100 / 1~200)</strong>, <strong>참가자 인원(2~10명)</strong>, <strong>모드</strong>를 고르고 이름을 적어요.</p>
+    <p>2. 차례가 된 사람이 키패드나 슬라이더로 <strong>현재 범위 안의 숫자</strong>를 하나 부릅니다.</p>
+    <p>3. 정답보다 작은 숫자를 불렀으면 <strong style="color:#38bdf8">UP! ⬆️</strong> — 범위가 그 숫자 다음부터로 좁혀져요. 정답보다 큰 숫자를 불렀으면 <strong style="color:#f472b6">DOWN! ⬇️</strong> — 범위가 그 숫자 전까지로 좁혀집니다.</p>
+    <p>4. <strong>맞히면 꽝</strong> 모드: 정답을 부른 사람이 바로 폭탄 당첨! <strong>맞히면 탈출</strong> 모드: 정답을 맞히면 안전하게 탈출하고, 마지막까지 남은 한 명이 꽝!</p>
+    <p>5. 폭탄이 터지면 화면 흔들림·폭발 이펙트와 함께 결과가 나오고, <strong>카톡용 결과 복사</strong>로 바로 공유할 수 있어요.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. UP과 DOWN은 무슨 뜻인가요?</strong><br>UP은 정답이 부른 숫자보다 크다는 뜻(더 위), DOWN은 작다는 뜻(더 아래)이에요. 불러준 힌트대로 남은 범위가 좁혀집니다.</p>
+    <p><strong>Q. 맞히면 탈출 모드는 어떻게 진행되나요?</strong><br>정답을 맞힌 사람은 안전하게 탈출하고, 남은 사람들끼리 좁혀진 범위 안에서 새 정답으로 계속 이어가요. 마지막 한 명이 남으면 그 사람이 꽝!</p>
+    <p><strong>Q. 같은 숫자를 또 불러도 되나요?</strong><br>아니요. 이미 부른 숫자는 범위에서 빠지기 때문에 현재 범위 안의 숫자만 입력할 수 있습니다.</p>
+    <p><strong>Q. 소리와 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 무음으로 바꿀 수 있어요.</p>
+    <p><strong>Q. 입력한 이름과 기록은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<!-- Full screen play view -->
+<section id="playView" class="play-view hidden" aria-label="숫자 업다운 폭탄 진행 화면">
+  <div class="play-top">
+    <div class="play-chip" id="playChip">1 ~ 100 · 맞히면 꽝</div>
+    <button id="quitBtn" class="quit-btn">✖ 그만하기</button>
+  </div>
+  <div class="turn-chip">
+    <span class="turn-dot" id="turnDot"></span>
+    지금 <strong id="turnName">민수</strong> 차례!
+  </div>
+
+  <div class="range-box" id="rangeBox">
+    <div class="range-nums">
+      <span class="rn" id="rangeLow">1</span>
+      <span class="tilde">~</span>
+      <span class="rn" id="rangeHigh">100</span>
+    </div>
+    <div class="cand-count" id="candCount">남은 후보 100개</div>
+    <div class="burst" id="burst">💥</div>
+  </div>
+
+  <div class="msg-box" id="msgBox">숫자를 입력하고 <strong>입력!</strong>을 누르세요</div>
+  <div class="chips" id="historyChips"></div>
+  <div class="escaped-line hidden" id="escapedLine"></div>
+
+  <div class="input-area">
+    <div class="num-display empty" id="numDisplay">?</div>
+    <p class="hint-line" id="hintLine"></p>
+    <div class="slider-row">
+      <span id="sliderMin">1</span>
+      <input type="range" id="guessSlider" min="1" max="100" value="1" step="1" aria-label="숫자 슬라이더">
+      <span id="sliderMax">100</span>
+    </div>
+    <div class="keypad" id="keypad">
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key back" data-key="back">⌫</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key ok" data-key="ok">입력!</button>
+    </div>
+  </div>
+
+  <div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+    <div class="result-card" id="resultCard">
+      <div class="result-emoji">💥</div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-sub" id="resultSub"></div>
+      <div class="result-actions">
+        <button id="copyBtn" class="btn btn-ghost">📋 카톡용 결과 복사</button>
+        <button id="againBtn" class="btn btn-accent">🔁 한 판 더!</button>
+      </div>
+      <button id="setupBtn" class="btn btn-ghost btn-sm">⚙ 설정으로 돌아가기</button>
+      <div class="copy-ok" id="copyOk"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'updown_settings_v1';
+  const LS_HIS = 'updown_history_v1';
+  const DEFAULT_NAMES = ['민수', '지영', '준건', '서연', '도현', '수진', '태호', '예린', '하늘', '유진'];
+  const COLORS = ['#a78bfa', '#38bdf8', '#ffd447', '#f472b6', '#34d399', '#fb923c', '#22d3ee', '#f87171', '#c084fc', '#4ade80'];
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    rangeSeg: $('rangeSeg'),
+    modeSeg: $('modeSeg'),
+    modeDesc: $('modeDesc'),
+    pMinus: $('pMinus'),
+    pPlus: $('pPlus'),
+    pNum: $('pNum'),
+    namesGrid: $('namesGrid'),
+    startBtn: $('startBtn'),
+    muteBtn: $('muteBtn'),
+    historyList: $('historyList'),
+    playView: $('playView'),
+    playChip: $('playChip'),
+    quitBtn: $('quitBtn'),
+    turnDot: $('turnDot'),
+    turnName: $('turnName'),
+    rangeBox: $('rangeBox'),
+    rangeLow: $('rangeLow'),
+    rangeHigh: $('rangeHigh'),
+    candCount: $('candCount'),
+    msgBox: $('msgBox'),
+    historyChips: $('historyChips'),
+    escapedLine: $('escapedLine'),
+    numDisplay: $('numDisplay'),
+    hintLine: $('hintLine'),
+    guessSlider: $('guessSlider'),
+    sliderMin: $('sliderMin'),
+    sliderMax: $('sliderMax'),
+    keypad: $('keypad'),
+    resultOverlay: $('resultOverlay'),
+    resultCard: $('resultCard'),
+    resultTitle: $('resultTitle'),
+    resultSub: $('resultSub'),
+    copyBtn: $('copyBtn'),
+    copyOk: $('copyOk'),
+    againBtn: $('againBtn'),
+    setupBtn: $('setupBtn')
+  };
+
+  // ---------- persisted settings ----------
+  const settings = { range: 100, players: 4, names: DEFAULT_NAMES.slice(), mode: 'boom', muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if ([50, 100, 200].includes(Number(raw.range))) settings.range = Number(raw.range);
+      if (Number(raw.players) >= 2 && Number(raw.players) <= 10) settings.players = Number(raw.players);
+      if (raw.mode === 'boom' || raw.mode === 'escape') settings.mode = raw.mode;
+      if (Array.isArray(raw.names)) {
+        for (let i = 0; i < 10; i++) {
+          if (typeof raw.names[i] === 'string') settings.names[i] = raw.names[i];
+        }
+      }
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+
+  let history = [];
+  try {
+    const rawH = JSON.parse(localStorage.getItem(LS_HIS) || 'null');
+    if (Array.isArray(rawH)) history = rawH.slice(0, 8);
+  } catch (e) {}
+
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+  function saveHistory() {
+    try { localStorage.setItem(LS_HIS, JSON.stringify(history.slice(0, 8))); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'setup',   // setup | playing | result
+    mode: 'boom',
+    maxRange: 100,
+    low: 1,
+    high: 100,
+    secret: 50,
+    current: 0,
+    alive: [],
+    escapedOrder: [],
+    history: [],
+    guesses: 0,
+    input: '',
+    lastResult: null
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') { audioCtx.resume().catch(() => {}); }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    const a = ensureAudio();
+    if (!a) return;
+    try {
+      const t0 = a.currentTime + (delay || 0);
+      const osc = a.createOscillator();
+      const g = a.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.08), t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(a.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function noiseBurst(dur, vol) {
+    const a = ensureAudio();
+    if (!a) return;
+    try {
+      const frameCount = Math.floor(a.sampleRate * dur);
+      const buffer = a.createBuffer(1, frameCount, a.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < frameCount; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / frameCount, 1.6);
+      }
+      const src = a.createBufferSource();
+      src.buffer = buffer;
+      const filter = a.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, a.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(160, a.currentTime + dur);
+      const g = a.createGain();
+      g.gain.setValueAtTime(vol || 0.3, a.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(a.destination);
+      src.start();
+    } catch (e) {}
+  }
+  function soundClick() { tone(520, 0.045, 'square', 0.045); }
+  function soundStart() {
+    tone(330, 0.09, 'square', 0.06);
+    tone(440, 0.1, 'square', 0.06, null, 0.1);
+    tone(660, 0.14, 'triangle', 0.07, null, 0.2);
+  }
+  function soundUp() {
+    tone(440, 0.09, 'triangle', 0.09);
+    tone(660, 0.13, 'triangle', 0.09, null, 0.08);
+  }
+  function soundDown() {
+    tone(520, 0.09, 'triangle', 0.09);
+    tone(340, 0.14, 'triangle', 0.09, null, 0.08);
+  }
+  function soundEscape() {
+    const notes = [523, 659, 784, 1046];
+    notes.forEach((f, k) => tone(f, 0.1, 'triangle', 0.08, null, k * 0.07));
+  }
+  function soundSuspense() {
+    tone(70, 0.11, 'sine', 0.14);
+    tone(58, 0.12, 'sine', 0.12, null, 0.16);
+    tone(70, 0.11, 'sine', 0.14, null, 0.32);
+  }
+  function soundExplode() {
+    noiseBurst(0.85, 0.4);
+    tone(150, 0.55, 'sawtooth', 0.22, 32);
+    tone(70, 0.55, 'sine', 0.3);
+    tone(48, 0.45, 'sine', 0.24, null, 0.08);
+  }
+  function vibrate(pattern) {
+    if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
+  }
+
+  function syncMuteBtn() {
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    els.muteBtn.setAttribute('aria-label', settings.muted ? '소리 켜기' : '소리 끄기');
+  }
+  els.muteBtn.addEventListener('click', () => {
+    settings.muted = !settings.muted;
+    saveSettings();
+    syncMuteBtn();
+    if (!settings.muted) soundClick();
+  });
+
+  // ---------- helpers ----------
+  function playerName(i) {
+    const v = (settings.names[i] || '').trim();
+    return v || ('참가자' + (i + 1));
+  }
+  function randInt(lo, hi) {
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  function nextAliveAfter(idx) {
+    const n = settings.players;
+    for (let k = 1; k <= n; k++) {
+      const cand = (idx + k) % n;
+      if (state.alive[cand]) return cand;
+    }
+    return idx;
+  }
+  function aliveIndexes() {
+    const out = [];
+    for (let i = 0; i < settings.players; i++) if (state.alive[i]) out.push(i);
+    return out;
+  }
+
+  // ---------- setup render ----------
+  function syncSetupUI() {
+    els.rangeSeg.querySelectorAll('.seg-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.range) === settings.range);
+    });
+    els.modeSeg.querySelectorAll('.seg-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === settings.mode);
+    });
+    els.pNum.textContent = String(settings.players);
+    els.modeDesc.textContent = settings.mode === 'boom'
+      ? '💥 정답을 맞힌 사람이 바로 폭탄! 한 판 종료'
+      : '🏃 정답을 맞히면 안전하게 탈출! 마지막까지 남은 한 명이 꽝!';
+  }
+
+  function renderNameInputs() {
+    els.namesGrid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.type = 'text';
+      inp.maxLength = 10;
+      inp.value = settings.names[i] || '';
+      inp.placeholder = '참가자' + (i + 1);
+      inp.setAttribute('aria-label', '참가자 ' + (i + 1) + ' 이름');
+      inp.addEventListener('input', () => {
+        settings.names[i] = inp.value;
+        saveSettings();
+      });
+      els.namesGrid.appendChild(inp);
+    }
+  }
+
+  function renderHistory() {
+    els.historyList.innerHTML = '';
+    if (!history.length) {
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = '아직 기록이 없어요. 첫 게임을 시작해 보세요!';
+      els.historyList.appendChild(li);
+      return;
+    }
+    history.forEach((h) => {
+      const li = document.createElement('li');
+      const d = new Date(h.date);
+      const ds = (d.getMonth() + 1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      const left = document.createElement('span');
+      left.textContent = ds + ' · ' + (h.mode || '') + ' · 정답 ' + h.secret + ' · ' + h.guesses + '번';
+      const right = document.createElement('span');
+      right.className = 'h-loser';
+      right.textContent = h.loser + ' 꽝';
+      li.appendChild(left);
+      li.appendChild(right);
+      els.historyList.appendChild(li);
+    });
+  }
+
+  // ---------- play render ----------
+  function renderHistoryChips() {
+    els.historyChips.innerHTML = '';
+    if (!state.history.length) {
+      const c = document.createElement('span');
+      c.className = 'chip empty';
+      c.textContent = '아직 부른 숫자가 없어요';
+      els.historyChips.appendChild(c);
+      return;
+    }
+    state.history.forEach((h) => {
+      const c = document.createElement('span');
+      c.className = 'chip ' + h.dir;
+      const arrow = h.dir === 'up' ? '↑' : (h.dir === 'down' ? '↓' : '💥');
+      c.textContent = playerName(h.i) + ' ' + h.n + ' ' + arrow;
+      els.historyChips.appendChild(c);
+    });
+    els.historyChips.scrollLeft = els.historyChips.scrollWidth;
+  }
+
+  function renderInput() {
+    els.numDisplay.textContent = state.input === '' ? '?' : state.input;
+    els.numDisplay.classList.toggle('empty', state.input === '');
+  }
+
+  function updateAll() {
+    els.rangeLow.textContent = String(state.low);
+    els.rangeHigh.textContent = String(state.high);
+    els.candCount.textContent = '남은 후보 ' + (state.high - state.low + 1) + '개';
+    const idx = state.current % settings.players;
+    els.turnName.textContent = playerName(idx);
+    els.turnDot.style.background = COLORS[idx % COLORS.length];
+    els.turnDot.style.color = COLORS[idx % COLORS.length];
+    els.guessSlider.min = String(state.low);
+    els.guessSlider.max = String(state.high);
+    els.guessSlider.value = String(state.low);
+    els.sliderMin.textContent = String(state.low);
+    els.sliderMax.textContent = String(state.high);
+    renderHistoryChips();
+    renderInput();
+    if (state.mode === 'escape') {
+      els.escapedLine.classList.remove('hidden');
+      els.escapedLine.textContent = state.escapedOrder.length
+        ? '🎉 탈출: ' + state.escapedOrder.map(playerName).join(' → ')
+        : '🎉 아직 탈출한 사람이 없어요';
+    } else {
+      els.escapedLine.classList.add('hidden');
+    }
+  }
+
+  function flashRange(kind) {
+    els.rangeBox.classList.remove('up', 'down', 'escape', 'hit');
+    void els.rangeBox.offsetWidth;
+    if (kind) els.rangeBox.classList.add(kind);
+  }
+
+  function showMsg(kind, text) {
+    els.msgBox.className = 'msg-box' + (kind ? ' ' + kind : '');
+    els.msgBox.textContent = text;
+  }
+
+  function resetInput() {
+    state.input = '';
+    els.guessSlider.value = String(state.low);
+    els.hintLine.textContent = '';
+    els.numDisplay.classList.remove('error');
+    renderInput();
+  }
+
+  function showHint(text) {
+    els.hintLine.textContent = text;
+    els.numDisplay.classList.remove('error');
+    void els.numDisplay.offsetWidth;
+    els.numDisplay.classList.add('error');
+  }
+
+  // ---------- game flow ----------
+  function startGame() {
+    ensureAudio();
+    state.mode = settings.mode;
+    state.maxRange = settings.range;
+    state.low = 1;
+    state.high = state.maxRange;
+    state.secret = randInt(1, state.maxRange);
+    state.alive = [];
+    for (let i = 0; i < settings.players; i++) state.alive.push(true);
+    state.escapedOrder = [];
+    state.history = [];
+    state.guesses = 0;
+    state.input = '';
+    state.lastResult = null;
+    state.current = Math.floor(Math.random() * settings.players);
+    state.phase = 'playing';
+
+    els.playChip.textContent = '1 ~ ' + state.maxRange + ' · ' + (state.mode === 'boom' ? '맞히면 꽝' : '맞히면 탈출');
+    els.resultOverlay.classList.add('hidden');
+    els.resultCard.classList.remove('pop');
+    els.copyOk.textContent = '';
+    els.copyBtn.textContent = '📋 카톡용 결과 복사';
+    els.playView.classList.remove('hidden', 'shake');
+    els.msgBox.className = 'msg-box';
+    els.msgBox.textContent = '숫자를 입력하고 입력!을 누르세요';
+    els.hintLine.textContent = '';
+    els.numDisplay.classList.remove('error');
+    flashRange('');
+    document.body.classList.add('lock');
+    updateAll();
+    soundStart();
+  }
+
+  function submitGuess() {
+    if (state.phase !== 'playing') return;
+    ensureAudio();
+    if (state.input === '') {
+      showHint('키패드로 숫자를 입력하거나 슬라이더를 움직여요');
+      return;
+    }
+    const num = parseInt(state.input, 10);
+    if (!Number.isFinite(num)) {
+      showHint('숫자를 다시 입력하세요');
+      return;
+    }
+    if (num < state.low || num > state.high) {
+      showHint(state.low + ' ~ ' + state.high + ' 사이 숫자만 부를 수 있어요');
+      return;
+    }
+    state.guesses += 1;
+    const who = state.current;
+
+    if (num === state.secret) {
+      state.history.push({ i: who, n: num, dir: 'hit' });
+      if (state.mode === 'boom') {
+        explode(who);
+      } else {
+        escapePlayer(who);
+      }
+      return;
+    }
+
+    let dir;
+    if (num < state.secret) {
+      dir = 'up';
+      state.low = num + 1;
+    } else {
+      dir = 'down';
+      state.high = num - 1;
+    }
+    state.history.push({ i: who, n: num, dir: dir });
+    if (dir === 'up') soundUp(); else soundDown();
+    vibrate(15);
+    showMsg(dir, dir === 'up' ? 'UP! ⬆️ 정답은 더 커요!' : 'DOWN! ⬇️ 정답은 더 작아요!');
+    state.current = nextAliveAfter(who);
+    resetInput();
+    updateAll();
+    flashRange(dir);
+    if (state.high - state.low <= 3) {
+      setTimeout(soundSuspense, 260);
+    }
+  }
+
+  function escapePlayer(who) {
+    state.alive[who] = false;
+    state.escapedOrder.push(who);
+    soundEscape();
+    vibrate([30, 30, 70]);
+    const remaining = aliveIndexes();
+    if (remaining.length <= 1) {
+      finishEscape(remaining.length ? remaining[0] : who);
+      return;
+    }
+    state.current = nextAliveAfter(who);
+    state.secret = randInt(state.low, state.high);
+    state.history = [];
+    resetInput();
+    showMsg('escape', '🎉 ' + playerName(who) + ' 탈출 성공! 새 정답으로 계속!');
+    updateAll();
+    flashRange('escape');
+  }
+
+  function explode(who) {
+    state.phase = 'result';
+    soundExplode();
+    vibrate([140, 60, 240]);
+    els.playView.classList.remove('shake');
+    void els.playView.offsetWidth;
+    els.playView.classList.add('shake');
+    setTimeout(() => els.playView.classList.remove('shake'), 700);
+    flashRange('hit');
+    showMsg('', '💥 폭탄 터짐!');
+    renderHistoryChips();
+
+    const name = playerName(who);
+    state.lastResult = { loser: who, kind: 'boom' };
+
+    const names = [];
+    for (let i = 0; i < settings.players; i++) names.push(playerName(i));
+    els.resultTitle.innerHTML = '';
+    const span = document.createElement('span');
+    span.textContent = name;
+    els.resultTitle.appendChild(span);
+    els.resultTitle.appendChild(document.createTextNode(' 폭탄 당첨!'));
+    els.resultSub.textContent = '🎯 정답: ' + state.secret + ' (1~' + state.maxRange + ')\n📊 총 ' + state.guesses + '번 만에 터짐\n👥 참가자: ' + names.join(', ');
+    openResult();
+
+    history.unshift({
+      date: Date.now(),
+      mode: '맞히면 꽝',
+      loser: name,
+      secret: state.secret,
+      guesses: state.guesses,
+      players: settings.players
+    });
+    history = history.slice(0, 8);
+    saveHistory();
+    renderHistory();
+  }
+
+  function finishEscape(loserIdx) {
+    state.phase = 'result';
+    soundExplode();
+    vibrate([140, 60, 240]);
+    els.playView.classList.remove('shake');
+    void els.playView.offsetWidth;
+    els.playView.classList.add('shake');
+    setTimeout(() => els.playView.classList.remove('shake'), 700);
+    flashRange('hit');
+    showMsg('', '💥 마지막 한 명이 꽝!');
+
+    const name = playerName(loserIdx);
+    state.lastResult = { loser: loserIdx, kind: 'escape' };
+
+    els.resultTitle.innerHTML = '';
+    const span = document.createElement('span');
+    span.textContent = name;
+    els.resultTitle.appendChild(span);
+    els.resultTitle.appendChild(document.createTextNode(' 꽝!'));
+    const escText = state.escapedOrder.length ? state.escapedOrder.map(playerName).join(' → ') : '없음';
+    els.resultSub.textContent = '🎉 탈출 순서: ' + escText + '\n🎯 마지막 정답: ' + state.secret + '\n📊 총 ' + state.guesses + '번 입력';
+    openResult();
+
+    history.unshift({
+      date: Date.now(),
+      mode: '맞히면 탈출',
+      loser: name,
+      secret: state.secret,
+      guesses: state.guesses,
+      players: settings.players
+    });
+    history = history.slice(0, 8);
+    saveHistory();
+    renderHistory();
+  }
+
+  function openResult() {
+    els.copyOk.textContent = '';
+    els.copyBtn.textContent = '📋 카톡용 결과 복사';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+  }
+
+  function endToSetup() {
+    state.phase = 'setup';
+    els.playView.classList.add('hidden');
+    els.playView.classList.remove('shake');
+    els.resultOverlay.classList.add('hidden');
+    document.body.classList.remove('lock');
+    renderHistory();
+  }
+
+  // ---------- input handlers ----------
+  function appendDigit(d) {
+    if (state.phase !== 'playing') return;
+    const maxDigits = String(state.maxRange).length;
+    if (state.input.length >= maxDigits) return;
+    if (state.input === '' && d === '0') return;
+    state.input = state.input + d;
+    els.hintLine.textContent = '';
+    els.numDisplay.classList.remove('error');
+    const v = parseInt(state.input, 10);
+    if (Number.isFinite(v) && v >= state.low && v <= state.high) {
+      els.guessSlider.value = String(v);
+    }
+    renderInput();
+    soundClick();
+  }
+
+  els.keypad.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.key') : null;
+    if (!btn) return;
+    const k = btn.dataset.key;
+    if (k === 'ok') {
+      submitGuess();
+    } else if (k === 'back') {
+      if (state.phase !== 'playing') return;
+      state.input = state.input.slice(0, -1);
+      els.hintLine.textContent = '';
+      els.numDisplay.classList.remove('error');
+      const v = parseInt(state.input, 10);
+      if (Number.isFinite(v) && v >= state.low && v <= state.high) {
+        els.guessSlider.value = String(v);
+      } else {
+        els.guessSlider.value = String(state.low);
+      }
+      renderInput();
+    } else if (/^[0-9]$/.test(k || '')) {
+      appendDigit(k);
+    }
+  });
+
+  els.guessSlider.addEventListener('input', () => {
+    if (state.phase !== 'playing') return;
+    state.input = els.guessSlider.value;
+    if (Number(state.input) < state.low || Number(state.input) > state.high) state.input = String(state.low);
+    els.hintLine.textContent = '';
+    els.numDisplay.classList.remove('error');
+    renderInput();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (state.phase !== 'playing') return;
+    if (els.playView.classList.contains('hidden')) return;
+    if (/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+      appendDigit(e.key);
+    } else if (e.key === 'Backspace') {
+      e.preventDefault();
+      state.input = state.input.slice(0, -1);
+      els.hintLine.textContent = '';
+      renderInput();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      submitGuess();
+    }
+  });
+
+  // ---------- setup events ----------
+  els.rangeSeg.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    const r = Number(btn.dataset.range);
+    if (![50, 100, 200].includes(r) || r === settings.range) return;
+    settings.range = r;
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+  });
+
+  els.modeSeg.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    const m = btn.dataset.mode;
+    if (!['boom', 'escape'].includes(m) || m === settings.mode) return;
+    settings.mode = m;
+    saveSettings();
+    syncSetupUI();
+    soundClick();
+  });
+
+  els.pMinus.addEventListener('click', () => {
+    if (settings.players <= 2) return;
+    settings.players -= 1;
+    saveSettings();
+    syncSetupUI();
+    renderNameInputs();
+    soundClick();
+  });
+  els.pPlus.addEventListener('click', () => {
+    if (settings.players >= 10) return;
+    settings.players += 1;
+    saveSettings();
+    syncSetupUI();
+    renderNameInputs();
+    soundClick();
+  });
+
+  els.startBtn.addEventListener('click', () => {
+    soundClick();
+    startGame();
+  });
+
+  els.quitBtn.addEventListener('click', endToSetup);
+  els.againBtn.addEventListener('click', () => {
+    soundClick();
+    startGame();
+  });
+  els.setupBtn.addEventListener('click', endToSetup);
+
+  // ---------- copy result ----------
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    } catch (e) { cb(); }
+  }
+  els.copyBtn.addEventListener('click', () => {
+    if (state.phase !== 'result' || !state.lastResult) return;
+    const names = [];
+    for (let i = 0; i < settings.players; i++) names.push(playerName(i));
+    const loserName = playerName(state.lastResult.loser);
+    let text = '[🔢 숫자 업다운 폭탄 결과]\n' +
+      '💥 폭탄 당첨: ' + loserName + '\n' +
+      '🎯 정답: ' + state.secret + ' (1~' + state.maxRange + ' · ' + (state.mode === 'boom' ? '맞히면 꽝' : '맞히면 탈출') + ' 모드)\n' +
+      '📊 총 입력: ' + state.guesses + '번 · 참가자 ' + settings.players + '명 (' + names.join(', ') + ')';
+    if (state.mode === 'escape' && state.escapedOrder.length) {
+      text += '\n🎉 탈출 순서: ' + state.escapedOrder.map(playerName).join(' → ');
+    }
+    text += '\n\n너도 해보기: ' + location.href;
+    const done = () => {
+      els.copyBtn.textContent = '복사 완료! ✅';
+      els.copyOk.textContent = '카톡에 붙여넣기 하세요';
+      setTimeout(() => {
+        els.copyBtn.textContent = '📋 카톡용 결과 복사';
+        els.copyOk.textContent = '';
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  // ---------- init ----------
+  syncMuteBtn();
+  syncSetupUI();
+  renderNameInputs();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
