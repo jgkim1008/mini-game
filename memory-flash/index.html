@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>색깔 기억 퍼즐 — 사이먼 네온 순서 기억 도파민 아케이드</title>
+<meta name="description" content="네온 패드가 깜빡이는 순서를 기억하고 그대로 따라 누르세요! 라운드마다 빨라지는 사이먼식 순서 기억 게임 — 4패드 기본·6패드 하드, 콤보 FEVER에서 2배 점수·펜타토닉 사운드·파티클·화면 흔들림! 최고 라운드·점수 저장되는 무료 웹 아케이드.">
+<meta name="keywords" content="색깔 기억 게임, 사이먼 게임, 순서 기억, 기억력 게임, 두뇌 게임, 반응속도 게임, 도파민 게임, 무료 웹게임, 아케이드 게임, 미니게임">
+<meta property="og:title" content="🌈 색깔 기억 퍼즐 — 네온 순서 기억 아케이드">
+<meta property="og:description" content="깜빡이는 네온 패드의 순서를 기억하라! 라운드마다 빨라지고, FEVER에서 2배 점수와 파티클이 터진다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/memory-flash/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/memory-flash/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8C%88%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "색깔 기억 퍼즐",
+  "url": "https://jgkim1008.github.io/mini-game/memory-flash/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "네온 패드가 깜빡이는 순서를 기억해 따라 누르는 사이먼식 1인용 순서 기억 아케이드. 4패드 기본·6패드 하드, FEVER 2배 점수",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(167, 139, 250, 0.16), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 12px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  .best-box {
+    margin-top: 10px; padding: 11px 12px; border-radius: 13px; text-align: center;
+    background: rgba(255, 212, 71, 0.09); border: 1px solid rgba(255, 212, 71, 0.3);
+    color: var(--gold); font-size: 12.5px; font-weight: 800; line-height: 1.7;
+  }
+  .best-box b { color: #fff; font-size: 14px; }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+
+  .game-card { position: relative; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .game-card.fever {
+    animation: feverHue 2.4s linear infinite;
+  }
+  @keyframes feverHue {
+    0% { border-color: #ff4fa3; box-shadow: 0 0 30px rgba(255, 79, 163, 0.45); }
+    33% { border-color: #22f2ff; box-shadow: 0 0 30px rgba(34, 242, 255, 0.45); }
+    66% { border-color: #ffd447; box-shadow: 0 0 30px rgba(255, 212, 71, 0.45); }
+    100% { border-color: #a3e635; box-shadow: 0 0 30px rgba(163, 230, 53, 0.45); }
+  }
+  .game-card.shake { animation: cardShake 0.4s linear; }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-8px, 3px); }
+    30% { transform: translate(7px, -3px); }
+    45% { transform: translate(-5px, 2px); }
+    60% { transform: translate(4px, -2px); }
+    80% { transform: translate(-2px, 1px); }
+  }
+
+  .hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .hud-item strong.fever { color: var(--pink); text-shadow: 0 0 12px rgba(255, 79, 163, 0.8); }
+
+  .status-pill {
+    margin: 10px 0 4px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 15px; font-weight: 900; line-height: 1.35;
+    background: rgba(34, 242, 255, 0.1); border: 1px solid rgba(34, 242, 255, 0.4); color: var(--cyan);
+  }
+  .status-pill.fever { background: rgba(255, 79, 163, 0.14); border-color: rgba(255, 79, 163, 0.55); color: #ff8dc4; }
+
+  .fever-banner {
+    margin-top: 8px; padding: 8px 10px; border-radius: 11px; text-align: center;
+    font-size: 13px; font-weight: 900; color: #2a1500;
+    background: linear-gradient(90deg, #ffd447, #ff4fa3, #22f2ff, #a3e635);
+    background-size: 300% 100%; animation: rainbowSlide 1.6s linear infinite;
+  }
+  @keyframes rainbowSlide { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+
+  .pad-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    max-width: 380px; margin: 14px auto 6px;
+  }
+  .pad-grid.six { grid-template-columns: repeat(3, 1fr); gap: 9px; max-width: 430px; }
+  .pad {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 22px; border: 2px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer; padding: 0; overflow: hidden; font-family: inherit;
+    transition: transform 0.1s ease, filter 0.1s ease, box-shadow 0.12s ease;
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.25), 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+  .pad::after {
+    content: ''; position: absolute; inset: 12%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5), transparent 62%);
+    opacity: 0.55; pointer-events: none;
+  }
+  .pad:active { transform: scale(0.96); }
+  .pad-0 { background: linear-gradient(145deg, #5ef2a0, #16a85a); --glow: rgba(94, 242, 160, 0.85); }
+  .pad-1 { background: linear-gradient(145deg, #ff7d95, #d92548); --glow: rgba(255, 77, 109, 0.85); }
+  .pad-2 { background: linear-gradient(145deg, #ffe680, #d9a400); --glow: rgba(255, 212, 71, 0.85); }
+  .pad-3 { background: linear-gradient(145deg, #7db8ff, #1f68d6); --glow: rgba(77, 155, 255, 0.85); }
+  .pad-4 { background: linear-gradient(145deg, #c4b0ff, #6d4bd8); --glow: rgba(167, 139, 250, 0.85); }
+  .pad-5 { background: linear-gradient(145deg, #7ff8ff, #00b3c4); --glow: rgba(34, 242, 255, 0.85); }
+  .pad.lit {
+    filter: brightness(1.6) saturate(1.15);
+    transform: scale(1.05);
+    box-shadow: 0 0 34px var(--glow), 0 0 66px var(--glow);
+  }
+  .pad.off { filter: saturate(0.55) brightness(0.62); }
+
+  .pop-text {
+    position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+    font-size: 30px; font-weight: 900; color: var(--gold); opacity: 0; pointer-events: none; z-index: 5;
+    white-space: nowrap; text-shadow: 0 0 20px rgba(255, 212, 71, 0.9);
+  }
+  .pop-text.show { animation: popUp 0.75s ease-out forwards; }
+  @keyframes popUp {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    25% { opacity: 1; transform: translate(-50%, -58%) scale(1.14); }
+    100% { opacity: 0; transform: translate(-50%, -92%) scale(1); }
+  }
+
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+  .spark { position: absolute; width: 10px; height: 10px; border-radius: 50%; animation: sparkFly 0.75s ease-out forwards; }
+  @keyframes sparkFly {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
+  }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #d6dcf0; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--cyan); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* Result overlay */
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 8, 18, 0.86); backdrop-filter: blur(3px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 20px; padding: 22px 18px 18px;
+    background: linear-gradient(160deg, rgba(34, 242, 255, 0.2), rgba(21, 25, 43, 0.98) 56%);
+    border: 1.5px solid rgba(34, 242, 255, 0.5); text-align: center;
+  }
+  .result-card.pop { animation: popIn 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 50px; line-height: 1; }
+  .result-title { margin: 6px 0 4px; font-size: 23px; font-weight: 900; color: var(--gold); }
+  .result-sub { font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .result-stats div { padding: 8px 4px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); }
+  .result-stats span { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🌈 색깔 기억 퍼즐</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">네온 패드가 깜빡이는 <strong>순서를 기억</strong>하고 그대로 따라 누르세요. 라운드가 오를수록 빨라지고, <strong>FEVER</strong>에서 2배 점수가 터집니다!</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">모드</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-pads="4" type="button">🟩 4패드 기본</button>
+        <button class="seg-btn" data-pads="6" type="button">🔥 6패드 하드</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote">4개 패드로 시작! 라운드가 오를수록 깜빡임이 빨라지고, 4라운드부터 FEVER 2배 점수.</p>
+    <div class="best-box" id="bestBox">최고 기록 · 아직 기록이 없어요!</div>
+    <button id="startBtn" class="btn btn-big" type="button">🧠 기억 퍼즐 시작!</button>
+  </section>
+
+  <section class="card game-card hidden" id="gameCard" aria-label="색깔 기억 퍼즐 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>라운드</span><strong id="roundEl">1</strong></div>
+      <div class="hud-item"><span>점수</span><strong id="scoreEl">0</strong></div>
+      <div class="hud-item"><span>콤보</span><strong id="comboEl">0</strong></div>
+    </div>
+    <div id="statusPill" class="status-pill">👀 순서를 기억하세요...</div>
+    <div class="fever-banner hidden" id="feverBanner">🔥 FEVER — 콤보 3연속 클리어! 2배 점수 폭발!</div>
+    <div class="pad-grid" id="padGrid">
+      <button class="pad pad-0" id="pad0" data-pad="0" type="button" aria-label="초록 패드"></button>
+      <button class="pad pad-1" id="pad1" data-pad="1" type="button" aria-label="빨강 패드"></button>
+      <button class="pad pad-2" id="pad2" data-pad="2" type="button" aria-label="노랑 패드"></button>
+      <button class="pad pad-3" id="pad3" data-pad="3" type="button" aria-label="파랑 패드"></button>
+      <button class="pad pad-4 hidden" id="pad4" data-pad="4" type="button" aria-label="보라 패드"></button>
+      <button class="pad pad-5 hidden" id="pad5" data-pad="5" type="button" aria-label="하늘 패드"></button>
+    </div>
+    <div class="pop-text" id="popText"></div>
+    <div class="fx-layer" id="fxLayer"></div>
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>🌈 색깔 기억 퍼즐 게임 방법</h2>
+    <p>1. <strong>모드</strong>를 고르고 시작합니다. <strong>4패드 기본</strong>은 초록·빨강·노랑·파랑 4개, <strong>6패드 하드</strong>는 보라·하늘 패드가 추가된 3×2 배치로 더 어렵습니다.</p>
+    <p>2. 라운드가 시작되면 패드들이 <strong>하나씩 깜빡이며 소리</strong>가 납니다. 순서를 잘 기억하세요. 라운드마다 순서가 하나씩 길어지고 깜빡임 간격이 짧아집니다.</p>
+    <p>3. 깜빡임이 끝나면 <strong>순서대로 패드</strong>를 누릅니다. 맞히면 소리가 나고, 틀리면 그 자리에서 게임 종료! 라운드를 모두 맞히면 다음 라운드로 넘어갑니다.</p>
+    <p>4. 점수는 라운드 × 10점. <strong>4라운드부터 FEVER</strong>가 켜져 점수가 <strong>2배</strong>가 되고, 클리어할 때마다 무지개 글로우·파티클·화면 흔들림·FEVER 사운드가 터집니다. 라운드를 연속으로 클리어할수록 콤보가 쌓입니다.</p>
+    <p>5. 모드별 <strong>최고 라운드·최고 점수</strong>는 이 기기에 저장되고, 결과는 <strong>📋 결과 복사</strong>로 카톡에 공유할 수 있어요.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 사이먼 게임과 무엇이 다른가요?</strong><br>기본 규칙은 같은 순서 기억 게임이에요. 색깔 기억 퍼즐은 라운드별로 자동 가속되고, 콤보 FEVER에서 점수 2배와 화면 연출이 터지며, 펜타토닉 음계로 패드마다 다른 음이 나는 것이 특징입니다.</p>
+    <p><strong>Q. FEVER는 언제 켜지나요?</strong><br>4라운드에 들어서면 켜집니다. 1~3라운드를 깔끔하게 클리어했다면 4라운드부터 점수가 2배! 3라운드 이하에서는 점수가 그대로예요.</p>
+    <p><strong>Q. 패드를 잘못 누르면 어떻게 되나요?</strong><br>즉시 게임이 종료되고, 방금 눌렀어야 했던 패드를 알려 줍니다. 다시 하기 버튼으로 바로 재도전할 수 있어요.</p>
+    <p><strong>Q. 소리나 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 무음으로 바꿀 수 있어요. 무음이어도 게임은 그대로 진행됩니다.</p>
+    <p><strong>Q. 기록은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🌈</div>
+    <div class="result-title" id="resultTitle">게임 종료!</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 모드 선택으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'memoryflash_settings_v1';
+  const LS_BEST = 'memoryflash_best_v1';
+  const PADS = [
+    { color: '#5ef2a0', tone: 261.63 },
+    { color: '#ff4d6d', tone: 293.66 },
+    { color: '#ffd447', tone: 329.63 },
+    { color: '#4d9bff', tone: 392.00 },
+    { color: '#c4b0ff', tone: 440.00 },
+    { color: '#7ff8ff', tone: 523.25 }
+  ];
+  const FEVER_FROM = 4;
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'),
+    gameCard: $('gameCard'),
+    modeSeg: $('modeSeg'),
+    modeNote: $('modeNote'),
+    bestBox: $('bestBox'),
+    startBtn: $('startBtn'),
+    roundEl: $('roundEl'),
+    scoreEl: $('scoreEl'),
+    comboEl: $('comboEl'),
+    statusPill: $('statusPill'),
+    feverBanner: $('feverBanner'),
+    padGrid: $('padGrid'),
+    popText: $('popText'),
+    fxLayer: $('fxLayer'),
+    quitBtn: $('quitBtn'),
+    resultOverlay: $('resultOverlay'),
+    resultCard: $('resultCard'),
+    resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'),
+    resultSub: $('resultSub'),
+    resultStats: $('resultStats'),
+    resultBest: $('resultBest'),
+    copyBtn: $('copyBtn'),
+    againBtn: $('againBtn'),
+    setupBtn: $('setupBtn'),
+    copyOk: $('copyOk')
+  };
+
+  const padEls = [$('pad0'), $('pad1'), $('pad2'), $('pad3'), $('pad4'), $('pad5')];
+  const segMode = els.modeSeg.querySelectorAll('.seg-btn');
+
+  // ---------- persisted ----------
+  const settings = { pads: 4, muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (Number(raw.pads) === 4 || Number(raw.pads) === 6) settings.pads = Number(raw.pads);
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  const bests = { '4': { round: 0, score: 0 }, '6': { round: 0, score: 0 } };
+  try {
+    const rb = JSON.parse(localStorage.getItem(LS_BEST) || 'null');
+    if (rb && typeof rb === 'object') {
+      ['4', '6'].forEach(function (k) {
+        if (rb[k] && typeof rb[k] === 'object') {
+          bests[k].round = Math.max(0, Number(rb[k].round) || 0);
+          bests[k].score = Math.max(0, Number(rb[k].score) || 0);
+        }
+      });
+    }
+  } catch (e) {}
+  function saveBests() {
+    try { localStorage.setItem(LS_BEST, JSON.stringify(bests)); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'setup', // setup | showing | input | clearing | over
+    roundId: 0,
+    pads: 4,
+    seq: [],
+    inputIdx: 0,
+    round: 0,
+    score: 0,
+    combo: 0,
+    fever: false,
+    copyText: '',
+    newRecord: false
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended' && audioCtx.resume) {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function playClear() {
+    tone(523.25, 0.09, 'triangle', 0.11);
+    tone(659.25, 0.09, 'triangle', 0.11, 0.07);
+    tone(783.99, 0.14, 'triangle', 0.11, 0.14);
+  }
+  function playFever() {
+    const seq = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+    for (let i = 0; i < seq.length; i++) {
+      tone(seq[i], 0.12, 'sawtooth', 0.07, i * 0.055);
+      tone(seq[i], 0.12, 'triangle', 0.1, i * 0.055);
+    }
+    tone(1046.5, 0.4, 'triangle', 0.13, seq.length * 0.055);
+  }
+  function playWrong() {
+    tone(196, 0.2, 'sawtooth', 0.12);
+    tone(155.56, 0.28, 'sawtooth', 0.12, 0.14);
+    tone(110, 0.4, 'square', 0.1, 0.3);
+  }
+  function vibrate(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+
+  // ---------- menu UI ----------
+  function renderBestBox() {
+    const b4 = bests['4'];
+    const b6 = bests['6'];
+    if (b4.round === 0 && b6.round === 0) {
+      els.bestBox.textContent = '최고 기록 · 아직 기록이 없어요. 첫 도전을 시작해 보세요!';
+      return;
+    }
+    els.bestBox.innerHTML =
+      '🏆 최고 기록 · 4패드 <b>라운드 ' + b4.round + ' · ' + b4.score + '점</b>' +
+      ' &nbsp;|&nbsp; 6패드 <b>라운드 ' + b6.round + ' · ' + b6.score + '점</b>';
+  }
+
+  function syncMenuUI() {
+    for (let i = 0; i < segMode.length; i++) {
+      segMode[i].classList.toggle('active', Number(segMode[i].dataset.pads) === settings.pads);
+    }
+    els.modeNote.textContent = settings.pads === 6
+      ? '6개 패드(보라·하늘 추가) 하드 모드! 순서가 더 헷갈리고 라운드마다 빨라집니다.'
+      : '4개 패드로 시작! 라운드가 오를수록 깜빡임이 빨라지고, 4라운드부터 FEVER 2배 점수.';
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    renderBestBox();
+  }
+
+  for (let i = 0; i < segMode.length; i++) {
+    segMode[i].addEventListener('click', (function (btn) {
+      return function () {
+        settings.pads = Number(btn.dataset.pads);
+        saveSettings();
+        syncMenuUI();
+      };
+    })(segMode[i]));
+  }
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    saveSettings();
+    if (!settings.muted) tone(660, 0.08, 'sine', 0.1);
+  });
+
+  // ---------- visuals ----------
+  function setPadsEnabled(on) {
+    for (let i = 0; i < 6; i++) {
+      padEls[i].disabled = !on;
+      padEls[i].classList.toggle('off', !on && !padEls[i].classList.contains('hidden'));
+    }
+  }
+
+  function flashPad(idx, dur) {
+    const el = padEls[idx];
+    if (!el) return;
+    el.classList.add('lit');
+    const p = PADS[idx];
+    const d = Math.max(0.12, (dur || 180) / 1000 * 0.85);
+    if (state.fever) {
+      tone(p.tone * 2, d, 'triangle', 0.11);
+      tone(p.tone, d, 'sawtooth', 0.05);
+    } else {
+      tone(p.tone, d, 'triangle', 0.14);
+    }
+    setTimeout(function () { el.classList.remove('lit'); }, dur || 180);
+  }
+
+  function burst(strong) {
+    const layer = els.fxLayer;
+    if (!layer) return;
+    const id = state.roundId;
+    const count = strong ? 20 : 10;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * 140;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.left = '50%';
+      s.style.top = '48%';
+      s.style.background = PADS[i % PADS.length].color;
+      layer.appendChild(s);
+      setTimeout(function () { if (id === state.roundId && s.parentNode) s.remove(); }, 780);
+    }
+  }
+
+  function shakeCard() {
+    els.gameCard.classList.remove('shake');
+    void els.gameCard.offsetWidth;
+    els.gameCard.classList.add('shake');
+  }
+
+  function setStatus(text, fever) {
+    els.statusPill.textContent = text;
+    els.statusPill.classList.toggle('fever', !!fever);
+  }
+
+  function setFever(on) {
+    state.fever = !!on;
+    els.gameCard.classList.toggle('fever', !!on);
+    els.feverBanner.classList.toggle('hidden', !on);
+    els.comboEl.classList.toggle('fever', !!on);
+  }
+
+  // ---------- game flow ----------
+  function startRound() {
+    state.roundId++;
+    state.pads = settings.pads;
+    state.seq = [Math.floor(Math.random() * state.pads)];
+    state.inputIdx = 0;
+    state.round = 0;
+    state.score = 0;
+    state.combo = 0;
+    state.fever = false;
+    state.newRecord = false;
+    state.copyText = '';
+
+    els.menuCard.classList.add('hidden');
+    els.gameCard.classList.remove('hidden');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.gameCard.classList.remove('fever', 'shake');
+    els.feverBanner.classList.add('hidden');
+    els.comboEl.classList.remove('fever');
+    els.scoreEl.textContent = '0';
+    els.comboEl.textContent = '0';
+    els.popText.textContent = '';
+    els.popText.classList.remove('show');
+
+    els.padGrid.classList.toggle('six', state.pads === 6);
+    for (let i = 0; i < 6; i++) {
+      const used = i < state.pads;
+      padEls[i].classList.toggle('hidden', !used);
+      padEls[i].classList.remove('lit', 'off');
+      padEls[i].disabled = !used;
+    }
+    setPadsEnabled(false);
+    tone(523.25, 0.1, 'triangle', 0.1);
+    nextRound();
+  }
+
+  function nextRound() {
+    const id = state.roundId;
+    state.round++;
+    els.roundEl.textContent = String(state.round);
+    if (state.round >= FEVER_FROM) setFever(true);
+    state.seq.push(Math.floor(Math.random() * state.pads));
+    state.inputIdx = 0;
+    setPadsEnabled(false);
+    playSequence();
+  }
+
+  function playSequence() {
+    state.phase = 'showing';
+    const id = state.roundId;
+    const interval = Math.max(230, 640 - (state.round - 1) * 34);
+    const flashDur = Math.max(140, Math.round(interval * 0.58));
+    if (state.fever) setStatus('🔥 FEVER 라운드 ' + state.round + ' — 순서를 기억하세요!', true);
+    else setStatus('👀 라운드 ' + state.round + ' · 순서를 기억하세요...');
+    setPadsEnabled(false);
+
+    const seqCopy = state.seq.slice();
+    for (let i = 0; i < seqCopy.length; i++) {
+      (function (k) {
+        setTimeout(function () {
+          if (id !== state.roundId || state.phase !== 'showing') return;
+          flashPad(seqCopy[k], flashDur);
+        }, 500 + k * interval);
+      })(i);
+    }
+    setTimeout(function () {
+      if (id !== state.roundId || state.phase !== 'showing') return;
+      beginInput();
+    }, 500 + seqCopy.length * interval + 140);
+  }
+
+  function beginInput() {
+    state.phase = 'input';
+    state.inputIdx = 0;
+    setPadsEnabled(true);
+    if (state.fever) setStatus('🔥 FEVER! 순서대로 누르세요! (' + state.seq.length + '개)', true);
+    else setStatus('👆 순서대로 누르세요! (' + state.seq.length + '개)');
+  }
+
+  function padTap(idx) {
+    if (state.phase !== 'input') return;
+    if (idx >= state.pads) return;
+    const expected = state.seq[state.inputIdx];
+    flashPad(idx, 170);
+    if (idx !== expected) {
+      wrongTap();
+      return;
+    }
+    state.inputIdx++;
+    if (state.inputIdx >= state.seq.length) clearRound();
+  }
+
+  function clearRound() {
+    state.phase = 'clearing';
+    setPadsEnabled(false);
+    const id = state.roundId;
+    const cleared = state.round;
+    const isFever = cleared >= FEVER_FROM;
+    const gain = cleared * 10 * (isFever ? 2 : 1);
+    state.score += gain;
+    state.combo = cleared;
+    els.scoreEl.textContent = String(state.score);
+    els.comboEl.textContent = String(state.combo);
+
+    els.popText.textContent = '+' + gain + (isFever ? ' 🔥' : '');
+    els.popText.classList.remove('show');
+    void els.popText.offsetWidth;
+    els.popText.classList.add('show');
+
+    if (isFever) {
+      playFever();
+      burst(true);
+      shakeCard();
+      vibrate([40, 30, 60]);
+      setStatus('🔥 FEVER! 라운드 ' + cleared + ' 클리어! +' + gain + '점', true);
+    } else {
+      playClear();
+      burst(false);
+      vibrate(30);
+      setStatus('✨ 라운드 ' + cleared + ' 클리어! +' + gain + '점');
+      if (cleared === FEVER_FROM - 1) {
+        setTimeout(function () {
+          if (id === state.roundId && state.phase === 'clearing') {
+            tone(880, 0.12, 'triangle', 0.12);
+            tone(1046.5, 0.16, 'triangle', 0.12, 0.09);
+          }
+        }, 450);
+      }
+    }
+
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      nextRound();
+    }, 950);
+  }
+
+  function wrongTap() {
+    const id = state.roundId;
+    state.phase = 'over';
+    setPadsEnabled(false);
+    playWrong();
+    vibrate([120, 60, 120]);
+    shakeCard();
+    els.popText.textContent = '❌';
+    els.popText.classList.remove('show');
+    void els.popText.offsetWidth;
+    els.popText.classList.add('show');
+    const correctPad = state.seq[state.inputIdx];
+    setStatus('❌ 아쉽다! 정답은 ' + (correctPad + 1) + '번 패드였어요', state.fever);
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      flashPad(correctPad, 340);
+    }, 240);
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      finishGame();
+    }, 1050);
+  }
+
+  function buildCopyText(cleared, isNewRecord) {
+    const modeLabel = state.pads === 6 ? '6패드 하드' : '4패드 기본';
+    const b = bests[String(state.pads)];
+    const lines = [];
+    lines.push('🌈 색깔 기억 퍼즐 결과');
+    lines.push(modeLabel + ' · 라운드 ' + cleared + ' 도달 · ' + state.score + '점');
+    if (isNewRecord) lines.push('🎉 새 기록!');
+    lines.push('최고 기록: 라운드 ' + b.round + ' · ' + b.score + '점');
+    lines.push('👉 https://jgkim1008.github.io/mini-game/memory-flash/');
+    return lines.join('\n');
+  }
+
+  function finishGame() {
+    state.phase = 'over';
+    const cleared = Math.max(0, state.round - 1);
+    const key = String(state.pads);
+    const b = bests[key];
+    let isNew = false;
+    if (cleared > b.round) {
+      b.round = cleared;
+      b.score = state.score;
+      isNew = true;
+    } else if (cleared === b.round && state.score > b.score) {
+      b.score = state.score;
+      isNew = true;
+    }
+    if (isNew) saveBests();
+    state.newRecord = isNew;
+
+    els.resultEmoji.textContent = isNew ? '🏆' : '🧠';
+    els.resultTitle.textContent = cleared > 0 ? '라운드 ' + cleared + ' 도달!' : '아쉽게 탈락!';
+    els.resultSub.textContent = isNew
+      ? '🎉 새 기록! ' + (state.pads === 6 ? '6패드 하드' : '4패드 기본') + ' 최고 기록을 갱신했어요.'
+      : (state.pads === 6 ? '6패드 하드' : '4패드 기본') + ' 최고 기록: 라운드 ' + b.round + ' · ' + b.score + '점';
+
+    els.resultStats.innerHTML =
+      '<div><span>도달 라운드</span><b>' + cleared + '</b></div>' +
+      '<div><span>점수</span><b>' + state.score + '</b></div>' +
+      '<div><span>콤보</span><b>' + cleared + '</b></div>';
+
+    els.resultBest.textContent = '최고 기록 · 4패드 라운드 ' + bests['4'].round + ' (' + bests['4'].score + '점) · 6패드 라운드 ' + bests['6'].round + ' (' + bests['6'].score + '점)';
+    state.copyText = buildCopyText(cleared, isNew);
+    els.copyOk.textContent = '';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+  }
+
+  function backToMenu() {
+    state.roundId++;
+    state.phase = 'setup';
+    els.resultOverlay.classList.add('hidden');
+    els.gameCard.classList.add('hidden');
+    els.gameCard.classList.remove('fever', 'shake');
+    els.menuCard.classList.remove('hidden');
+    for (let i = 0; i < 6; i++) padEls[i].classList.remove('lit', 'off');
+    syncMenuUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () {
+          fallbackCopy(text);
+          showOk();
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.startBtn.addEventListener('click', startRound);
+  els.againBtn.addEventListener('click', startRound);
+  els.setupBtn.addEventListener('click', backToMenu);
+  els.quitBtn.addEventListener('click', backToMenu);
+  els.copyBtn.addEventListener('click', copyResult);
+
+  for (let i = 0; i < 6; i++) {
+    padEls[i].addEventListener('click', (function (idx) {
+      return function () { padTap(idx); };
+    })(i));
+  }
+
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>

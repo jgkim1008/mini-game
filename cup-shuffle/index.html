@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>제비뽑기 컵 셔플 — 1초 컷 커피 폭탄 내기 게임</title>
+<meta name="description" content="꽝 컵을 확인하고 섞인 컵을 따라가라! 컵 3~5개·셔플 속도 느림~광속, 참가자 2~5명이 차례로 컵을 고르는 1초 컷 커피 내기 게임. 컵 들어올리기 애니메이션·폭죽·효과음·전적 저장·카톡 결과 복사까지 무료로.">
+<meta name="keywords" content="제비뽑기 게임, 컵 셔플, 컵 섞기 게임, 커피 내기 게임, 점심 내기, 회사 내기, 대학교 MT 게임, 벌칙 뽑기, 셸 게임, 무료 웹게임, 미니게임">
+<meta property="og:title" content="🥤 제비뽑기 컵 셔플 — 1초 컷 커피 폭탄 내기">
+<meta property="og:description" content="컵 3~5개를 광속으로 섞는다! 꽝 컵을 기억하고 따라가라. 커피 폭탄에 당첨된 사람은 커피 쏘기.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/cup-shuffle/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/cup-shuffle/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%A5%A4%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "제비뽑기 컵 셔플",
+  "url": "https://jgkim1008.github.io/mini-game/cup-shuffle/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "컵 3~5개 중 꽝(커피 폭탄) 컵을 공개한 뒤 속도별로 섞고, 참가자가 차례로 컵을 고르는 1초 컷 커피 내기 무료 웹 게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(124, 140, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a98bff;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(255, 79, 163, 0.13), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .row + .row { border-top: 1px dashed rgba(124, 140, 255, 0.16); }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 12px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+
+  .stepper { display: flex; align-items: center; gap: 10px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; line-height: 1; padding: 0;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-num { min-width: 28px; text-align: center; font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0 4px; }
+  .name-input {
+    width: 100%; min-height: 42px; padding: 0 11px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit; outline: none;
+  }
+  .name-input:focus { border-color: var(--cyan); }
+  .name-input::placeholder { color: #6f7aa0; }
+
+  .recent-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 13px;
+    background: rgba(255, 212, 71, 0.08); border: 1px solid rgba(255, 212, 71, 0.28);
+    font-size: 12.5px; color: var(--muted); line-height: 1.7;
+  }
+  .recent-box strong { color: var(--gold); font-size: 13px; display: block; margin-bottom: 2px; }
+  .recent-line b { color: var(--ink); }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+
+  /* ---------- HUD & stage ---------- */
+  .hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+  .status-pill {
+    margin: 12px 0 4px; padding: 11px 12px; border-radius: 14px; text-align: center;
+    font-size: 15px; font-weight: 900; line-height: 1.35;
+    background: rgba(34, 242, 255, 0.1); border: 1px solid rgba(34, 242, 255, 0.4); color: var(--cyan);
+  }
+  .status-pill.hot { background: rgba(255, 79, 163, 0.14); border-color: rgba(255, 79, 163, 0.55); color: #ff8dc4; }
+
+  .stage-wrap { position: relative; }
+  .stage-wrap.shake { animation: stageShake 0.45s linear; }
+  @keyframes stageShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-9px, 3px); }
+    30% { transform: translate(8px, -4px); }
+    45% { transform: translate(-6px, 2px); }
+    60% { transform: translate(5px, -2px); }
+    75% { transform: translate(-3px, 1px); }
+  }
+  .cup-stage { position: relative; height: 178px; margin: 4px 0 2px; overflow: visible; }
+  .cup-wrap { position: absolute; bottom: 8px; height: 160px; transition: left 0.18s ease-in-out; }
+  .cup-item {
+    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 68px; height: 60px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; background: #101528; border: 1.5px dashed var(--line);
+  }
+  .cup {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 68px; height: 92px; padding: 0; border: none; cursor: pointer;
+    font-family: inherit; border-radius: 12px 12px 22px 22px;
+    background: linear-gradient(160deg, #ff4fa3, #a98bff 58%, #5c45c9);
+    box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2), 0 8px 18px rgba(0, 0, 0, 0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.2s ease;
+    touch-action: manipulation;
+  }
+  .cup::before {
+    content: ''; position: absolute; top: 7px; left: 12%; right: 12%; height: 6px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.38);
+  }
+  .cup-emoji { font-size: 30px; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+  .cup-wrap.revealed .cup { transform: translateX(-50%) translateY(-68px) rotate(-10deg); }
+  .cup-wrap.hop .cup { transform: translateX(-50%) translateY(-14px) scale(1.06); }
+  .cup-wrap.pickable .cup { animation: cupPulse 1.1s ease-in-out infinite; }
+  @keyframes cupPulse {
+    0%, 100% { box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2), 0 8px 18px rgba(0, 0, 0, 0.4); }
+    50% { box-shadow: 0 0 0 4px rgba(34, 242, 255, 0.5), 0 8px 20px rgba(34, 242, 255, 0.35); }
+  }
+  .cup:active { filter: brightness(1.12); }
+
+  .burst-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; z-index: 5; }
+  .spark {
+    position: absolute; width: 9px; height: 9px; border-radius: 50%;
+    animation: sparkFly 0.7s ease-out forwards;
+  }
+  @keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
+
+  .turn-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .turn-chip {
+    padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: var(--surface2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .turn-chip.current { background: rgba(34, 242, 255, 0.16); border-color: var(--cyan); color: var(--cyan); }
+  .turn-chip.done { background: rgba(163, 230, 53, 0.12); border-color: rgba(163, 230, 53, 0.45); color: var(--lime); }
+  .turn-chip.bomb { background: rgba(255, 77, 109, 0.18); border-color: var(--red); color: #ff8da0; }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #d6dcf0; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--cyan); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* Result overlay */
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 8, 18, 0.86); backdrop-filter: blur(3px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 20px; padding: 22px 18px 18px;
+    background: linear-gradient(160deg, rgba(34, 242, 255, 0.2), rgba(21, 25, 43, 0.98) 56%);
+    border: 1.5px solid rgba(34, 242, 255, 0.5); text-align: center;
+  }
+  .result-card.pop { animation: popIn 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 50px; line-height: 1; }
+  .result-title { margin: 6px 0 4px; font-size: 23px; font-weight: 900; color: var(--gold); }
+  .result-sub { font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .result-stats div { padding: 8px 4px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); }
+  .result-stats span { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 15px; font-weight: 900; }
+  .pick-log { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .pick-log b { color: var(--ink); }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+    .names-grid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🥤 제비뽑기 컵 셔플</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">컵 속 <strong>커피 폭탄</strong>을 기억하고, 광속으로 섞여도 따라가라! 1초 컷 커피 내기.</p>
+
+  <section class="card" id="setupCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">컵 개수</span>
+      <div class="seg" id="cupsSeg">
+        <button class="seg-btn" data-cups="3" type="button">3개</button>
+        <button class="seg-btn" data-cups="4" type="button">4개</button>
+        <button class="seg-btn" data-cups="5" type="button">5개</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">셔플 속도</span>
+      <div class="seg" id="speedSeg">
+        <button class="seg-btn" data-speed="slow" type="button">느림</button>
+        <button class="seg-btn" data-speed="normal" type="button">보통</button>
+        <button class="seg-btn" data-speed="fast" type="button">매우 빠름</button>
+        <button class="seg-btn" data-speed="speed" type="button">광속 ⚡</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">참가자 (컵 수만큼 최대)</span>
+      <div class="stepper">
+        <button id="pMinus" class="step-btn" type="button" aria-label="참가자 빼기">−</button>
+        <span id="pCount" class="step-num">3</span>
+        <button id="pPlus" class="step-btn" type="button" aria-label="참가자 더하기">+</button>
+      </div>
+    </div>
+    <div id="namesGrid" class="names-grid"></div>
+    <div id="recentBox" class="recent-box hidden"></div>
+    <button id="startBtn" class="btn btn-big" type="button">🥤 컵 섞기 시작!</button>
+  </section>
+
+  <section class="card hidden" id="gameCard" aria-label="컵 셔플 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>컵</span><strong id="hudCups">3개</strong></div>
+      <div class="hud-item"><span>속도</span><strong id="hudSpeed">보통</strong></div>
+      <div class="hud-item"><span>남은 참가자</span><strong id="hudLeft">3명</strong></div>
+    </div>
+    <div id="statusPill" class="status-pill">꽝 컵을 확인하세요!</div>
+    <div id="stageWrap" class="stage-wrap">
+      <div id="cupStage" class="cup-stage">
+        <div class="cup-wrap" id="cw0"><span class="cup-item" id="cupItem0">🍀</span><button class="cup" id="cupBtn0" type="button" aria-label="컵 1"><span class="cup-emoji">🥤</span></button></div>
+        <div class="cup-wrap hidden" id="cw1"><span class="cup-item" id="cupItem1">🍀</span><button class="cup" id="cupBtn1" type="button" aria-label="컵 2"><span class="cup-emoji">🥤</span></button></div>
+        <div class="cup-wrap hidden" id="cw2"><span class="cup-item" id="cupItem2">🍀</span><button class="cup" id="cupBtn2" type="button" aria-label="컵 3"><span class="cup-emoji">🥤</span></button></div>
+        <div class="cup-wrap hidden" id="cw3"><span class="cup-item" id="cupItem3">🍀</span><button class="cup" id="cupBtn3" type="button" aria-label="컵 4"><span class="cup-emoji">🥤</span></button></div>
+        <div class="cup-wrap hidden" id="cw4"><span class="cup-item" id="cupItem4">🍀</span><button class="cup" id="cupBtn4" type="button" aria-label="컵 5"><span class="cup-emoji">🥤</span></button></div>
+      </div>
+      <div id="burstLayer" class="burst-layer"></div>
+    </div>
+    <div id="turnList" class="turn-list"></div>
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>🥤 제비뽑기 컵 셔플 게임 방법</h2>
+    <p>1. 위에서 <strong>컵 개수(3~5개)</strong>, <strong>셔플 속도(느림 / 보통 / 매우 빠름 / 광속)</strong>, <strong>참가자 수(2~5명)</strong>와 이름을 정하고 <strong>컵 섞기 시작!</strong>을 누릅니다.</p>
+    <p>2. 잠깐 컵이 들리며 <strong>☕ 커피 폭탄</strong>이 든 꽝 컵을 알려줍니다. 이 위치를 잘 기억하세요!</p>
+    <p>3. 컵들이 속도에 따라 활발하게 섞입니다. 섞이기가 끝나면 참가자들이 차례대로 컵 하나씩을 고릅니다. 🍀 안전한 컵을 고르면 통과, ☕ 폭탄 컵을 고르면 <strong>커피 폭탄 당첨</strong> — 그 사람이 커피를 쏩니다!</p>
+    <p>4. 마지막까지 아무도 폭탄을 안 골랐다면 <strong>모두 안전</strong>! 꽝 컵 위치가 공개됩니다.</p>
+    <p>5. 결과 화면에서 <strong>📋 결과 복사</strong>로 카톡에 공유하거나, <strong>🔁 한 판 더</strong>로 같은 멤버와 바로 다시 할 수 있어요. 최근 전적과 설정은 이 기기에 자동 저장됩니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 참가자가 컵 개수보다 많으면 어떡하나요?</strong><br>한 판에 한 명씩 컵을 하나씩만 고르기 때문에 참가자 수는 컵 개수까지만 넣을 수 있어요. 인원이 더 많다면 컵을 5개로 늘리거나, 여러 판으로 나눠서 하세요.</p>
+    <p><strong>Q. 광속 모드도 눈으로 따라갈 수 있나요?</strong><br>네! 섞는 횟수가 많고 컵 이동이 빨라서 어렵지만, 컵이 바뀔 때마다 살짝 튀어 오르기 때문에 집중하면 따라갈 수 있습니다. 잘 안 보이면 느림·보통 모드로 시작해 보세요.</p>
+    <p><strong>Q. 꽝은 한 판에 몇 개인가요?</strong><br>커피 폭탄 컵은 항상 1개입니다. 컵을 고를 때마다 바로 공개되니 안전한 컵을 먼저 고르면 나머지 사람들의 확률이 점점 올라갑니다.</p>
+    <p><strong>Q. 소리나 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 무음으로 바꿀 수 있고, 진동은 휴대폰에서만 울립니다.</p>
+    <p><strong>Q. 이름과 전적은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">☕</div>
+    <div class="result-title" id="resultTitle">커피 폭탄!</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="pick-log" id="resultPicks"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 한 판 더</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'cupshuffle_settings_v1';
+  const LS_HIST = 'cupshuffle_history_v1';
+  const MAX_CUPS = 5;
+  const SPEEDS = {
+    slow:   { label: '느림',      swaps: 7,  step: 320 },
+    normal: { label: '보통',      swaps: 11, step: 200 },
+    fast:   { label: '매우 빠름', swaps: 15, step: 125 },
+    speed:  { label: '광속',      swaps: 22, step: 70 }
+  };
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    muteBtn: $('muteBtn'),
+    setupCard: $('setupCard'),
+    gameCard: $('gameCard'),
+    cupsSeg: $('cupsSeg'),
+    speedSeg: $('speedSeg'),
+    pMinus: $('pMinus'),
+    pPlus: $('pPlus'),
+    pCount: $('pCount'),
+    namesGrid: $('namesGrid'),
+    recentBox: $('recentBox'),
+    startBtn: $('startBtn'),
+    hudCups: $('hudCups'),
+    hudSpeed: $('hudSpeed'),
+    hudLeft: $('hudLeft'),
+    statusPill: $('statusPill'),
+    stageWrap: $('stageWrap'),
+    cupStage: $('cupStage'),
+    burstLayer: $('burstLayer'),
+    turnList: $('turnList'),
+    quitBtn: $('quitBtn'),
+    resultOverlay: $('resultOverlay'),
+    resultCard: $('resultCard'),
+    resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'),
+    resultSub: $('resultSub'),
+    resultStats: $('resultStats'),
+    resultPicks: $('resultPicks'),
+    copyBtn: $('copyBtn'),
+    againBtn: $('againBtn'),
+    setupBtn: $('setupBtn'),
+    copyOk: $('copyOk')
+  };
+
+  const wraps = [];
+  const cupBtns = [];
+  const cupItems = [];
+  for (let i = 0; i < MAX_CUPS; i++) {
+    wraps.push($('cw' + i));
+    cupBtns.push($('cupBtn' + i));
+    cupItems.push($('cupItem' + i));
+  }
+  const segCups = els.cupsSeg.querySelectorAll('.seg-btn');
+  const segSpeed = els.speedSeg.querySelectorAll('.seg-btn');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      if (c === '&') return '&amp;';
+      if (c === '<') return '&lt;';
+      if (c === '>') return '&gt;';
+      if (c === '"') return '&quot;';
+      return '&#39;';
+    });
+  }
+
+  // ---------- persisted settings ----------
+  const settings = { cups: 3, speed: 'normal', players: 3, names: [], muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (Number(raw.cups) >= 3 && Number(raw.cups) <= MAX_CUPS) settings.cups = Number(raw.cups);
+      if (raw.speed && SPEEDS[raw.speed]) settings.speed = raw.speed;
+      if (Number(raw.players) >= 2) settings.players = Math.min(MAX_CUPS, Math.max(2, Number(raw.players)));
+      if (Array.isArray(raw.names)) settings.names = raw.names.map(function (n) { return String(n || '').slice(0, 10); });
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+  if (settings.players > settings.cups) settings.players = settings.cups;
+
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  function loadHistory() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_HIST) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+  function saveHistoryEntry(entry) {
+    const list = loadHistory();
+    list.unshift(entry);
+    try { localStorage.setItem(LS_HIST, JSON.stringify(list.slice(0, 8))); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'setup',
+    roundId: 0,
+    cups: 3,
+    speed: 'normal',
+    players: [],
+    bomb: 0,
+    order: [0, 1, 2, 3, 4],
+    slotW: 30,
+    gap: 2.5,
+    turn: 0,
+    picked: {},
+    picks: [],
+    loserIdx: -1,
+    copyText: ''
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended' && audioCtx.resume) {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function playTick(k) {
+    tone(480 + (k % 4) * 70, 0.05, 'triangle', 0.06);
+  }
+  function playLift() {
+    tone(330, 0.09, 'sine', 0.11);
+    tone(494, 0.11, 'sine', 0.09, 0.06);
+  }
+  function playSafe() {
+    tone(523.25, 0.1, 'triangle', 0.1);
+    tone(659.25, 0.1, 'triangle', 0.1, 0.08);
+    tone(783.99, 0.16, 'triangle', 0.1, 0.16);
+  }
+  function playExplosion() {
+    const ctx = ensureAudio();
+    if (ctx) {
+      try {
+        if (ctx.createBuffer && ctx.createBufferSource) {
+          const len = Math.floor(ctx.sampleRate * 0.5);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.32, ctx.currentTime);
+          src.connect(g);
+          g.connect(ctx.destination);
+          src.start();
+        }
+      } catch (e) {}
+    }
+    tone(140, 0.32, 'sawtooth', 0.24);
+    tone(72, 0.5, 'square', 0.18, 0.05);
+  }
+  function vibrate(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+
+  // ---------- setup UI ----------
+  function syncSetupUI() {
+    for (let i = 0; i < segCups.length; i++) {
+      segCups[i].classList.toggle('active', Number(segCups[i].dataset.cups) === settings.cups);
+    }
+    for (let i = 0; i < segSpeed.length; i++) {
+      segSpeed[i].classList.toggle('active', segSpeed[i].dataset.speed === settings.speed);
+    }
+    els.pCount.textContent = String(settings.players);
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    renderNames();
+    renderRecent();
+  }
+
+  function renderNames() {
+    const grid = els.namesGrid;
+    grid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'name-input';
+      inp.maxLength = 10;
+      inp.placeholder = '참가자 ' + (i + 1);
+      inp.value = settings.names[i] || '';
+      inp.setAttribute('aria-label', '참가자 ' + (i + 1) + ' 이름');
+      inp.addEventListener('input', (function (idx, input) {
+        return function () {
+          settings.names[idx] = String(input.value || '').slice(0, 10);
+          saveSettings();
+        };
+      })(i, inp));
+      grid.appendChild(inp);
+    }
+  }
+
+  function renderRecent() {
+    const list = loadHistory();
+    if (!list.length) {
+      els.recentBox.classList.add('hidden');
+      els.recentBox.innerHTML = '';
+      return;
+    }
+    let html = '<strong>📜 최근 전적</strong>';
+    for (let i = 0; i < Math.min(5, list.length); i++) {
+      const h = list[i];
+      let d = '';
+      try {
+        const dt = new Date(h.ts || 0);
+        d = (dt.getMonth() + 1) + '/' + dt.getDate();
+      } catch (e) { d = ''; }
+      const res = h.loser ? ('☕ ' + esc(h.loser)) : '🎉 모두 안전';
+      html += '<div class="recent-line">' + d + ' · 컵 ' + esc(h.cups) + '개 · ' + esc(h.speed) + ' · ' + esc(h.players ? h.players.length : 0) + '명 · <b>' + res + '</b></div>';
+    }
+    els.recentBox.innerHTML = html;
+    els.recentBox.classList.remove('hidden');
+  }
+
+  for (let i = 0; i < segCups.length; i++) {
+    segCups[i].addEventListener('click', (function (btn) {
+      return function () {
+        settings.cups = Number(btn.dataset.cups);
+        if (settings.players > settings.cups) settings.players = settings.cups;
+        saveSettings();
+        syncSetupUI();
+      };
+    })(segCups[i]));
+  }
+  for (let i = 0; i < segSpeed.length; i++) {
+    segSpeed[i].addEventListener('click', (function (btn) {
+      return function () {
+        settings.speed = btn.dataset.speed;
+        saveSettings();
+        syncSetupUI();
+      };
+    })(segSpeed[i]));
+  }
+  els.pMinus.addEventListener('click', function () {
+    settings.players = Math.max(2, settings.players - 1);
+    saveSettings();
+    syncSetupUI();
+  });
+  els.pPlus.addEventListener('click', function () {
+    settings.players = Math.min(settings.cups, settings.players + 1);
+    saveSettings();
+    syncSetupUI();
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    saveSettings();
+    if (!settings.muted) tone(660, 0.08, 'sine', 0.1);
+  });
+
+  function getPlayerNames() {
+    const out = [];
+    for (let i = 0; i < settings.players; i++) {
+      const child = els.namesGrid.children[i];
+      let v = child && child.value ? String(child.value).trim() : '';
+      if (!v) v = '참가자 ' + (i + 1);
+      out.push(v.slice(0, 10));
+    }
+    return out;
+  }
+
+  // ---------- stage helpers ----------
+  function wrapEl(cupIdx) { return wraps[cupIdx]; }
+
+  function placeCup(cupIdx, slot, instant) {
+    const w = wrapEl(cupIdx);
+    if (!w) return;
+    w.style.width = state.slotW + '%';
+    if (instant) w.style.transitionDuration = '0ms';
+    w.style.left = (slot * (state.slotW + state.gap)) + '%';
+    if (instant) {
+      setTimeout(function () { w.style.transitionDuration = ''; }, 30);
+    }
+  }
+
+  function layoutStage() {
+    const n = state.cups;
+    const gap = 2.5;
+    const w = (100 - gap * (n - 1)) / n;
+    state.slotW = w;
+    state.gap = gap;
+    for (let s = 0; s < n; s++) placeCup(state.order[s], s, true);
+  }
+
+  function setStatus(text, hot) {
+    els.statusPill.textContent = text;
+    els.statusPill.classList.toggle('hot', !!hot);
+  }
+
+  function setPickable(on) {
+    for (let i = 0; i < state.cups; i++) {
+      const allow = on && !state.picked[i];
+      wraps[i].classList.toggle('pickable', allow);
+    }
+  }
+
+  function renderTurns() {
+    let html = '';
+    const names = state.players;
+    for (let i = 0; i < names.length; i++) {
+      let cls = 'turn-chip';
+      let mark = '⏳';
+      if (i === state.loserIdx) { cls += ' bomb'; mark = '💥'; }
+      else if (i < state.turn || state.phase === 'over') { cls += ' done'; mark = '🍀'; }
+      else if (i === state.turn) { cls += ' current'; mark = '👉'; }
+      html += '<span class="' + cls + '">' + mark + ' ' + esc(names[i]) + '</span>';
+    }
+    els.turnList.innerHTML = html;
+  }
+
+  function burst() {
+    const layer = els.burstLayer;
+    if (!layer) return;
+    const colors = ['#ffd447', '#ff4fa3', '#22f2ff', '#a3e635', '#ff8d4d'];
+    const id = state.roundId;
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 50 + Math.random() * 95;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.left = '50%';
+      s.style.top = '55%';
+      s.style.background = colors[i % colors.length];
+      layer.appendChild(s);
+      setTimeout(function () { if (id === state.roundId && s.parentNode) s.remove(); }, 760);
+    }
+  }
+
+  // ---------- round flow ----------
+  function startRound() {
+    state.roundId++;
+    state.players = getPlayerNames();
+    state.cups = settings.cups;
+    state.speed = settings.speed;
+    state.bomb = Math.floor(Math.random() * state.cups);
+    state.order = [0, 1, 2, 3, 4];
+    state.turn = 0;
+    state.picked = {};
+    state.picks = [];
+    state.loserIdx = -1;
+    state.phase = 'peek';
+    state.copyText = '';
+
+    els.setupCard.classList.add('hidden');
+    els.gameCard.classList.remove('hidden');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.hudCups.textContent = state.cups + '개';
+    els.hudSpeed.textContent = SPEEDS[state.speed].label;
+    els.hudLeft.textContent = state.players.length + '명';
+
+    for (let i = 0; i < MAX_CUPS; i++) {
+      const used = i < state.cups;
+      wraps[i].classList.toggle('hidden', !used);
+      wraps[i].classList.remove('revealed', 'hop', 'pickable');
+      cupItems[i].textContent = (i === state.bomb) ? '☕' : '🍀';
+      cupBtns[i].disabled = !used;
+    }
+    layoutStage();
+    renderTurns();
+    setStatus('👀 꽝 컵을 확인하세요!');
+    tone(523.25, 0.1, 'sine', 0.1);
+    playPeek();
+  }
+
+  function playPeek() {
+    const id = state.roundId;
+    const bombWrap = wraps[state.bomb];
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      bombWrap.classList.add('revealed');
+      setStatus('☕ 여기에 커피 폭탄! 잘 기억하세요');
+      setStatus('☕ 여기에 커피 폭탄! 잘 기억하세요', true);
+      tone(659.25, 0.16, 'sine', 0.12);
+    }, 300);
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      bombWrap.classList.remove('revealed');
+      tone(300, 0.1, 'sine', 0.08);
+    }, 1800);
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      startShuffle();
+    }, 2200);
+  }
+
+  function startShuffle() {
+    state.phase = 'shuffle';
+    setStatus('🌀 컵을 섞는 중...');
+    setPickable(false);
+    const id = state.roundId;
+    const cfg = SPEEDS[state.speed];
+    let k = 0;
+
+    function doSwap() {
+      if (id !== state.roundId) return;
+      if (k >= cfg.swaps) {
+        finishShuffle();
+        return;
+      }
+      k++;
+      let a = Math.floor(Math.random() * state.cups);
+      let b = Math.floor(Math.random() * state.cups);
+      let safety = 0;
+      while (b === a && safety++ < 20) b = Math.floor(Math.random() * state.cups);
+      if (b === a) b = (a + 1) % state.cups;
+
+      const cupA = state.order[a];
+      const cupB = state.order[b];
+      state.order[a] = cupB;
+      state.order[b] = cupA;
+      placeCup(cupA, a, false);
+      placeCup(cupB, b, false);
+
+      const wA = wrapEl(cupA);
+      const wB = wrapEl(cupB);
+      wA.style.transitionDuration = Math.max(45, Math.round(cfg.step * 0.78)) + 'ms';
+      wB.style.transitionDuration = Math.max(45, Math.round(cfg.step * 0.78)) + 'ms';
+      wA.classList.add('hop');
+      wB.classList.add('hop');
+      setTimeout(function () {
+        if (id !== state.roundId) return;
+        wA.classList.remove('hop');
+        wB.classList.remove('hop');
+      }, Math.round(cfg.step * 0.62));
+      playTick(k);
+      setTimeout(doSwap, cfg.step);
+    }
+    doSwap();
+  }
+
+  function finishShuffle() {
+    state.phase = 'pick';
+    setPickable(true);
+    setStatus('👉 ' + state.players[0] + '님 차례 — 컵을 고르세요!');
+    tone(783.99, 0.1, 'triangle', 0.1);
+    tone(1046.5, 0.14, 'triangle', 0.1, 0.09);
+  }
+
+  function revealBomb() {
+    wraps[state.bomb].classList.add('revealed');
+    tone(440, 0.12, 'sine', 0.1);
+  }
+
+  function pickCup(cupIdx) {
+    if (state.phase !== 'pick') return;
+    if (cupIdx >= state.cups) return;
+    if (state.picked[cupIdx]) return;
+
+    const id = state.roundId;
+    state.phase = 'reveal';
+    state.picked[cupIdx] = true;
+    setPickable(false);
+    const w = wraps[cupIdx];
+    w.classList.add('revealed');
+    w.classList.remove('pickable');
+    playLift();
+
+    const current = state.players[state.turn];
+    const turnIdx = state.turn;
+
+    setTimeout(function () {
+      if (id !== state.roundId) return;
+      if (cupIdx === state.bomb) {
+        state.loserIdx = turnIdx;
+        state.picks.push({ name: current, cup: cupIdx + 1, bomb: true });
+        playExplosion();
+        vibrate([90, 50, 150]);
+        els.stageWrap.classList.add('shake');
+        setTimeout(function () {
+          if (id === state.roundId) els.stageWrap.classList.remove('shake');
+        }, 520);
+        burst();
+        setStatus('💥 ' + current + '님 커피 폭탄!', true);
+        els.hudLeft.textContent = '0명';
+        renderTurns();
+        setTimeout(function () {
+          if (id !== state.roundId) return;
+          finishRound();
+        }, 1000);
+      } else {
+        state.picks.push({ name: current, cup: cupIdx + 1, bomb: false });
+        playSafe();
+        setStatus('🍀 ' + current + '님 안전!');
+        state.turn++;
+        renderTurns();
+        els.hudLeft.textContent = Math.max(0, state.players.length - state.turn) + '명';
+        setTimeout(function () {
+          if (id !== state.roundId) return;
+          if (state.turn >= state.players.length) {
+            state.loserIdx = -1;
+            revealBomb();
+            setStatus('🎉 모두 안전! 꽝 컵은 ' + (state.bomb + 1) + '번!');
+            setTimeout(function () {
+              if (id !== state.roundId) return;
+              finishRound();
+            }, 950);
+          } else {
+            state.phase = 'pick';
+            setPickable(true);
+            setStatus('👉 ' + state.players[state.turn] + '님 차례 — 컵을 고르세요!');
+          }
+        }, 850);
+      }
+    }, 480);
+  }
+
+  function buildCopyText() {
+    const loser = state.loserIdx >= 0 ? state.players[state.loserIdx] : null;
+    const sp = SPEEDS[state.speed];
+    const lines = [];
+    lines.push('🥤 제비뽑기 컵 셔플 결과');
+    lines.push('컵 ' + state.cups + '개 · 셔플 ' + sp.label + ' · ' + state.players.length + '명');
+    lines.push('참가: ' + state.players.join(', '));
+    if (loser) lines.push('☕ 커피 폭탄: ' + loser + '님! 커피 쏘세요~');
+    else lines.push('🎉 모두 안전! 꽝 컵은 ' + (state.bomb + 1) + '번이었어요.');
+    if (state.picks.length) {
+      const seq = state.picks.map(function (p) {
+        return p.name + '→' + p.cup + '번' + (p.bomb ? '(꽝)' : '');
+      }).join(' / ');
+      lines.push('선택: ' + seq);
+    }
+    lines.push('👉 https://jgkim1008.github.io/mini-game/cup-shuffle/');
+    return lines.join('\n');
+  }
+
+  function finishRound() {
+    state.phase = 'over';
+    renderTurns();
+    setPickable(false);
+    const loser = state.loserIdx >= 0 ? state.players[state.loserIdx] : null;
+    const sp = SPEEDS[state.speed];
+
+    saveHistoryEntry({
+      ts: Date.now(),
+      cups: state.cups,
+      speed: sp.label,
+      loser: loser,
+      bomb: state.bomb + 1,
+      players: state.players.slice()
+    });
+
+    if (loser) {
+      els.resultEmoji.textContent = '☕';
+      els.resultTitle.textContent = loser + '님 커피 폭탄!';
+      els.resultSub.textContent = '커피는 당신의 몫! 다른 분들은 안전했습니다 🍀';
+    } else {
+      els.resultEmoji.textContent = '🎉';
+      els.resultTitle.textContent = '모두 안전!';
+      els.resultSub.textContent = '아무도 꽝을 안 뽑았어요. 꽝 컵은 ' + (state.bomb + 1) + '번 컵이었습니다.';
+    }
+    els.resultStats.innerHTML =
+      '<div><span>컵</span><b>' + state.cups + '개</b></div>' +
+      '<div><span>속도</span><b>' + esc(sp.label) + '</b></div>' +
+      '<div><span>참가</span><b>' + state.players.length + '명</b></div>';
+
+    let picksHtml = '';
+    if (state.picks.length) {
+      const parts = state.picks.map(function (p) {
+        return '<b>' + esc(p.name) + '</b> → ' + p.cup + '번 ' + (p.bomb ? '☕' : '🍀');
+      });
+      picksHtml = '선택 순서: ' + parts.join(' · ');
+    }
+    els.resultPicks.innerHTML = picksHtml;
+
+    state.copyText = buildCopyText();
+    els.copyOk.textContent = '';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+  }
+
+  function backToSetup() {
+    state.roundId++;
+    state.phase = 'setup';
+    els.resultOverlay.classList.add('hidden');
+    els.gameCard.classList.add('hidden');
+    els.setupCard.classList.remove('hidden');
+    syncSetupUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || buildCopyText();
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () {
+          fallbackCopy(text);
+          showOk();
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.startBtn.addEventListener('click', startRound);
+  els.againBtn.addEventListener('click', startRound);
+  els.setupBtn.addEventListener('click', backToSetup);
+  els.quitBtn.addEventListener('click', backToSetup);
+  els.copyBtn.addEventListener('click', copyResult);
+
+  for (let i = 0; i < MAX_CUPS; i++) {
+    cupBtns[i].addEventListener('click', (function (idx) {
+      return function () { pickCup(idx); };
+    })(i));
+  }
+
+  syncSetupUI();
+})();
+</script>
+</body>
+</html>
