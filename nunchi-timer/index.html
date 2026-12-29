@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>눈치 게임 — 타이밍 동시 클릭 탈락 &amp; 숫자 외치기 내기</title>
+<meta name="description" content="2~10명이 한 폰으로 즐기는 눈치 게임! 제한 시간 안에 개인 패드를 눈치껏 탭하다 같은 순간에 겹치면 동시 탈락(꽝), 끝까지 참으면 꼴찌 꽝! 오프라인에서 숫자 외치기 릴레이를 심판하는 릴레이 모드까지 — 회사 점심·커피 내기, 대학 MT·동아리 벌칙 게임으로 딱 좋은 무료 웹게임.">
+<meta name="keywords" content="눈치 게임, 눈치게임 내기, 동시 클릭 게임, 숫자 외치기 게임, 회사 내기 게임, 커피 내기, MT 게임, 동아리 게임, 파티 게임, 무료 웹게임, 미니게임">
+<meta property="og:title" content="👀 눈치 게임 — 타이밍 동시 클릭 탈락 내기">
+<meta property="og:description" content="한 폰으로 2~10명 눈치 대결! 겹치면 동시 탈락, 참으면 꼴찌 꽝. 숫자 외치기 릴레이 심판 모드까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/nunchi-timer/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/nunchi-timer/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%91%80%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "눈치 게임",
+  "url": "https://jgkim1008.github.io/mini-game/nunchi-timer/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "2~10명이 한 폰으로 즐기는 눈치 게임. 타이밍 눈치(동시 탭 탈락)와 숫자 외치기 릴레이 심판 모드가 있는 회사·대학 내기용 무료 웹게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; font-family: inherit; line-height: 1;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-val { min-width: 54px; text-align: center; font-size: 17px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .name-input {
+    width: 100%; min-height: 42px; padding: 0 10px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+  }
+  .name-input:focus { outline: none; border-color: var(--cyan); }
+
+  .best-box {
+    margin-top: 10px; padding: 11px 12px; border-radius: 13px; text-align: center;
+    background: rgba(255, 212, 71, 0.09); border: 1px solid rgba(255, 212, 71, 0.3);
+    color: var(--gold); font-size: 12.5px; font-weight: 800; line-height: 1.7;
+  }
+  .hist-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 13px;
+    background: rgba(34, 242, 255, 0.06); border: 1px solid rgba(34, 242, 255, 0.2);
+    font-size: 12.5px; color: #c9d2ef; line-height: 1.65;
+  }
+  .hist-box .hist-title { font-weight: 900; color: var(--cyan); font-size: 12px; margin-bottom: 2px; }
+  .hist-line { padding: 1px 0; }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-danger { background: linear-gradient(135deg, #ff4d6d, #ff4fa3); color: #fff; box-shadow: 0 6px 18px rgba(255, 77, 109, 0.32); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+  .btn:disabled, .btn.disabled { opacity: 0.42; }
+
+  .game-card { position: relative; overflow: hidden; }
+  .game-card.shake { animation: cardShake 0.42s linear; }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-9px, 3px); }
+    30% { transform: translate(8px, -4px); }
+    45% { transform: translate(-6px, 2px); }
+    60% { transform: translate(5px, -2px); }
+    80% { transform: translate(-3px, 1px); }
+  }
+  .game-card.boom-flash { animation: boomFlash 0.5s ease-out; }
+  @keyframes boomFlash {
+    0% { box-shadow: 0 0 0 rgba(255, 77, 109, 0); }
+    30% { box-shadow: 0 0 42px rgba(255, 77, 109, 0.85), inset 0 0 30px rgba(255, 77, 109, 0.35); }
+    100% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); }
+  }
+
+  .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .hud-item strong.num { color: var(--gold); }
+  .hud-item strong.time { color: var(--cyan); }
+
+  .status-pill {
+    margin: 10px 0 6px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 14.5px; font-weight: 900; line-height: 1.35;
+    background: rgba(34, 242, 255, 0.1); border: 1px solid rgba(34, 242, 255, 0.4); color: var(--cyan);
+  }
+  .status-pill.warn { background: rgba(255, 212, 71, 0.13); border-color: rgba(255, 212, 71, 0.5); color: var(--gold); }
+  .status-pill.boom { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.55); color: #ff8b9f; }
+
+  .timer-wrap { margin: 4px 0 10px; }
+  .timer-track { height: 12px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; }
+  .timer-fill {
+    height: 100%; width: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--lime), var(--cyan), var(--violet));
+    transition: width 0.08s linear;
+  }
+
+  .pad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .pad-grid.many { gap: 7px; }
+  .pad {
+    position: relative; min-height: 104px; border-radius: 18px; cursor: pointer; padding: 8px 6px;
+    border: 2px solid rgba(255, 255, 255, 0.16); font-family: inherit; color: var(--ink);
+    background: linear-gradient(150deg, #2b3358, #1a2038);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.25), 0 6px 14px rgba(0, 0, 0, 0.3);
+    transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    user-select: none; touch-action: manipulation;
+  }
+  .pad-grid.many .pad { min-height: 74px; border-radius: 15px; }
+  .pad .pad-name { font-size: 16px; font-weight: 900; }
+  .pad .pad-tag { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.2px; }
+  .pad.hot { border-color: rgba(34, 242, 255, 0.75); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.25), 0 0 20px rgba(34, 242, 255, 0.35); }
+  .pad.hot .pad-tag { color: var(--cyan); }
+  .pad.pressed {
+    background: linear-gradient(150deg, #12c6d8, #1f5fe0); border-color: #b9fbff; transform: scale(0.97);
+    color: #04202a;
+  }
+  .pad.pressed .pad-tag { color: #06323f; }
+  .pad.boom {
+    background: linear-gradient(150deg, #ff4d6d, #8b1030); border-color: #ffd0d9;
+    animation: padBoom 0.45s linear;
+  }
+  .pad.boom .pad-tag { color: #ffe0e6; }
+  @keyframes padBoom {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.09) rotate(-3deg); }
+    55% { transform: scale(0.95) rotate(3deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .pad.out {
+    background: linear-gradient(150deg, #5a617e, #2c3148); border-color: #8f96b5;
+    filter: saturate(0.6);
+  }
+  .pad.dead { opacity: 0.28; filter: grayscale(0.8); }
+
+  .big-count {
+    position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+    font-size: 76px; font-weight: 900; color: var(--gold); opacity: 0; pointer-events: none; z-index: 8;
+    text-shadow: 0 0 26px rgba(255, 212, 71, 0.9); white-space: nowrap;
+  }
+  .big-count.show { animation: countPop 0.55s ease-out forwards; }
+  @keyframes countPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+  }
+  .pop-text {
+    position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+    font-size: 26px; font-weight: 900; color: var(--gold); opacity: 0; pointer-events: none; z-index: 7;
+    white-space: nowrap; text-shadow: 0 0 20px rgba(255, 212, 71, 0.9);
+  }
+  .pop-text.show { animation: popUp 0.85s ease-out forwards; }
+  @keyframes popUp {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    22% { opacity: 1; transform: translate(-50%, -58%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -96%) scale(1); }
+  }
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+  .spark { position: absolute; width: 11px; height: 11px; border-radius: 50%; animation: sparkFly 0.8s ease-out forwards; }
+  @keyframes sparkFly {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
+  }
+
+  /* Relay */
+  .relay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .pbtn {
+    min-height: 56px; border-radius: 15px; border: 2px solid rgba(255, 255, 255, 0.16);
+    background: var(--surface2); color: var(--ink); font-size: 15px; font-weight: 900;
+    font-family: inherit; cursor: pointer; padding: 6px 8px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .pbtn.picked { background: var(--gold); color: #2a1a00; border-color: #fff2b8; transform: scale(0.97); }
+  .pbtn.nospk { opacity: 0.34; text-decoration: line-through; }
+  .pbtn:active { transform: scale(0.96); }
+  .relay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .relay-actions .btn { min-height: 56px; font-size: 15px; }
+  .relay-log {
+    margin-top: 10px; padding: 9px 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.07); font-size: 12.5px; line-height: 1.65;
+    color: #c9d2ef; max-height: 150px; overflow-y: auto;
+  }
+  .relay-log .log-line { padding: 1px 0; }
+  .relay-log .log-line.boom { color: #ff8b9f; font-weight: 800; }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #d6dcf0; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--cyan); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 8, 18, 0.86); backdrop-filter: blur(3px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 20px; padding: 22px 18px 18px;
+    background: linear-gradient(160deg, rgba(34, 242, 255, 0.2), rgba(21, 25, 43, 0.98) 56%);
+    border: 1.5px solid rgba(34, 242, 255, 0.5); text-align: center;
+  }
+  .result-card.pop { animation: popIn 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 50px; line-height: 1; }
+  .result-title { margin: 6px 0 4px; font-size: 23px; font-weight: 900; color: var(--gold); }
+  .result-sub { font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.55; margin-bottom: 12px; word-break: keep-all; }
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .result-stats div { padding: 8px 4px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); }
+  .result-stats span { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+    .names-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>👀 눈치 게임</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">한 폰으로 <strong>2~10명 눈치 대결</strong>! 같은 순간에 겹치면 <strong>동시 탈락</strong>, 끝까지 참으면 <strong>꼴찌 꽝</strong>. 말로 하는 숫자 외치기는 릴레이 심판 모드로!</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">모드</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-mode="timing" type="button">⏱ 타이밍 눈치</button>
+        <button class="seg-btn" data-mode="relay" type="button">🔢 숫자 외치기</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <div class="row">
+      <span class="lbl">참가 인원</span>
+      <div class="stepper">
+        <button id="pMinus" class="step-btn" type="button" aria-label="인원 줄이기">−</button>
+        <span class="step-val" id="pCount">3명</span>
+        <button id="pPlus" class="step-btn" type="button" aria-label="인원 늘리기">＋</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+
+    <div class="row" id="winRow">
+      <span class="lbl">동시 판정 구간</span>
+      <div class="seg" id="winSeg">
+        <button class="seg-btn" data-win="450" type="button">0.45초</button>
+        <button class="seg-btn" data-win="350" type="button">0.35초</button>
+        <button class="seg-btn" data-win="250" type="button">0.25초</button>
+      </div>
+    </div>
+    <p class="mode-note" id="winNote"></p>
+
+    <button id="startBtn" class="btn btn-big" type="button">👀 눈치 게임 시작!</button>
+    <div class="hist-box" id="historyBox"></div>
+  </section>
+
+  <section class="card game-card hidden" id="timingCard" aria-label="타이밍 눈치 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>라운드</span><strong id="roundEl">1</strong></div>
+      <div class="hud-item"><span>생존</span><strong class="num" id="aliveEl">3명</strong></div>
+      <div class="hud-item"><span>남은 시간</span><strong class="time" id="timerEl">5.00초</strong></div>
+    </div>
+    <div id="statusPill" class="status-pill">눈치를 보세요...</div>
+    <div class="timer-wrap">
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    </div>
+    <div class="pad-grid" id="padGrid"></div>
+    <div class="big-count" id="bigCount"></div>
+    <div class="pop-text" id="popText"></div>
+    <div class="fx-layer" id="fxLayer"></div>
+    <button id="tQuitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card game-card hidden" id="relayCard" aria-label="숫자 외치기 릴레이 심판">
+    <div class="hud">
+      <div class="hud-item"><span>다음 숫자</span><strong class="num" id="numEl">1</strong></div>
+      <div class="hud-item"><span>생존</span><strong id="rAliveEl">3명</strong></div>
+      <div class="hud-item"><span>탈락</span><strong id="outEl">0명</strong></div>
+    </div>
+    <div id="rPill" class="status-pill">이번 숫자를 외친 사람을 누르세요</div>
+    <div class="relay-grid" id="relayGrid"></div>
+    <div class="mode-note" id="selInfo" style="text-align:center;font-weight:800;"></div>
+    <div class="relay-actions">
+      <button id="passBtn" class="btn btn-ghost" type="button">✅ 통과 +1</button>
+      <button id="boomBtn" class="btn btn-danger" type="button">💥 동시 탈락!</button>
+    </div>
+    <div class="relay-log" id="relayLog"></div>
+    <button id="rQuitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>👀 눈치 게임 방법</h2>
+
+    <h3>① 타이밍 눈치 (동시 클릭 탈락)</h3>
+    <p>1. 참가 인원(2~10명)과 이름을 정하고, <strong>동시 판정 구간</strong>(0.45초 / 0.35초 / 0.25초)을 고릅니다. 구간이 짧을수록 동시 탈락이 덜 나와요.</p>
+    <p>2. 라운드가 시작되면 3·2·1 카운트다운 비프음이 울리고, <strong>5초 동안</strong> 각자 자기 이름이 적힌 개인 패드를 <strong>딱 한 번만</strong> 탭합니다.</p>
+    <p>3. 다른 사람과 <strong>같은 판정 구간 안에 겹쳐 누르면(연속 탭 포함) 동시 탈락!</strong> 5초가 끝날 때까지 <strong>끝까지 안 누른 사람도 꼴찌 꽝</strong>이에요.</p>
+    <p>4. 살아남은 사람끼리 다음 라운드를 계속하고, <strong>최후의 1인이 남으면 승리</strong>, 전원 탈락하면 그 판은 무효(전원 꽝)입니다. 탈락한 순서대로 꼴찌 명단에 쌓입니다.</p>
+
+    <h3>② 숫자 외치기 (릴레이 심판)</h3>
+    <p>1. 오프라인에서 1부터 차례대로 숫자를 말로 외칩니다. 심판은 화면에서 <strong>이번 숫자를 외친 사람</strong>의 이름 버튼을 누릅니다.</p>
+    <p>2. 한 명이 외쳤으면 그 사람을 누르고 <strong>✅ 통과 +1</strong>! 다음 숫자로 넘어갑니다. 방금 외친 사람은 연속으로 못 불러요.</p>
+    <p>3. 두 명 이상이 같은 숫자를 동시에 외쳤으면 해당 인원을 모두 눌러 선택하고 <strong>💥 동시 탈락!</strong>를 누릅니다. 그 숫자는 그대로 두고 다시 외칩니다.</p>
+    <p>4. <strong>마지막에 남은 한 명이 꼴찌(커피 쏘기)</strong>! 결과는 <strong>📋 결과 복사</strong>로 카톡에 공유할 수 있어요. 설정과 최근 전적은 이 기기에 저장됩니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 한 폰으로 어떻게 여러 명이 하나요?</strong><br>화면을 테이블 가운데 두고 각자 자기 이름 패드에 손가락을 준비했다가, GO! 신호 뒤 눈치껏 한 번씩 누르면 됩니다.</p>
+    <p><strong>Q. 동시 탈락은 어떻게 판정되나요?</strong><br>탭한 시각의 차이가 설정한 판정 구간(0.45/0.35/0.25초)보다 짧으면 같은 그룹으로 묶여 모두 탈락합니다. 세 명이 연달아 겹쳐도 전부 동시 탈락이에요.</p>
+    <p><strong>Q. 아무도 안 누르면요?</strong><br>5초가 지나면 안 누른 사람 전부가 꼴찌 꽝이 됩니다. 눈치 싸움에서 참는 것도 위험해요!</p>
+    <p><strong>Q. 소리나 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 음소거할 수 있어요.</p>
+    <p><strong>Q. 기록은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-title" id="resultTitle">결과</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'nunchi_settings_v1';
+  const LS_HIST = 'nunchi_history_v1';
+  const ROUND_MS = 5000;
+  const COUNT_BASE = 450;
+  const COUNT_STEP = 600;
+  const COUNT_GO_AT = COUNT_BASE + COUNT_STEP * 3;      // 2250
+  const RUN_AT = COUNT_GO_AT + 350;                       // 2600
+  const MAX_PLAYERS = 10;
+  const MIN_PLAYERS = 2;
+  const DEFAULT_NAMES = ['지윤', '민수', '서연', '도윤', '하은', '준호', '지우', '예린', '시우', '하준'];
+  const PALETTE = ['#22f2ff', '#ff4fa3', '#ffd447', '#a3e635', '#a78bfa', '#ff8b5e'];
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'),
+    modeSeg: $('modeSeg'),
+    modeNote: $('modeNote'),
+    pMinus: $('pMinus'),
+    pPlus: $('pPlus'),
+    pCount: $('pCount'),
+    namesGrid: $('namesGrid'),
+    winRow: $('winRow'),
+    winSeg: $('winSeg'),
+    winNote: $('winNote'),
+    startBtn: $('startBtn'),
+    historyBox: $('historyBox'),
+    timingCard: $('timingCard'),
+    roundEl: $('roundEl'),
+    aliveEl: $('aliveEl'),
+    timerEl: $('timerEl'),
+    statusPill: $('statusPill'),
+    timerFill: $('timerFill'),
+    padGrid: $('padGrid'),
+    bigCount: $('bigCount'),
+    popText: $('popText'),
+    fxLayer: $('fxLayer'),
+    tQuitBtn: $('tQuitBtn'),
+    relayCard: $('relayCard'),
+    numEl: $('numEl'),
+    rAliveEl: $('rAliveEl'),
+    outEl: $('outEl'),
+    rPill: $('rPill'),
+    relayGrid: $('relayGrid'),
+    selInfo: $('selInfo'),
+    passBtn: $('passBtn'),
+    boomBtn: $('boomBtn'),
+    relayLog: $('relayLog'),
+    rQuitBtn: $('rQuitBtn'),
+    resultOverlay: $('resultOverlay'),
+    resultCard: $('resultCard'),
+    resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'),
+    resultSub: $('resultSub'),
+    resultStats: $('resultStats'),
+    resultBest: $('resultBest'),
+    copyBtn: $('copyBtn'),
+    againBtn: $('againBtn'),
+    setupBtn: $('setupBtn'),
+    copyOk: $('copyOk')
+  };
+
+  const modeBtns = els.modeSeg.querySelectorAll('.seg-btn');
+  const winBtns = els.winSeg.querySelectorAll('.seg-btn');
+
+  // ---------- persisted ----------
+  const settings = { mode: 'timing', players: 3, names: DEFAULT_NAMES.slice(0, 3), windowMs: 450, muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (raw.mode === 'timing' || raw.mode === 'relay') settings.mode = raw.mode;
+      const p = Math.round(Number(raw.players) || 3);
+      settings.players = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, p));
+      if (Array.isArray(raw.names)) {
+        settings.names = [];
+        for (let i = 0; i < settings.players; i++) {
+          const nm = raw.names[i];
+          settings.names.push(typeof nm === 'string' && nm.trim() ? nm.trim().slice(0, 12) : DEFAULT_NAMES[i] || ('참가자 ' + (i + 1)));
+        }
+      } else {
+        settings.names = DEFAULT_NAMES.slice(0, settings.players);
+      }
+      const w = Number(raw.windowMs);
+      if (w === 450 || w === 350 || w === 250) settings.windowMs = w;
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+  if (!settings.names || settings.names.length < settings.players) {
+    settings.names = (settings.names || []).slice();
+    while (settings.names.length < settings.players) settings.names.push(DEFAULT_NAMES[settings.names.length] || ('참가자 ' + (settings.names.length + 1)));
+  }
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  let historyList = [];
+  try {
+    const rh = JSON.parse(localStorage.getItem(LS_HIST) || 'null');
+    if (Array.isArray(rh)) historyList = rh.slice(0, 8);
+  } catch (e) {}
+  function saveHistory() {
+    try { localStorage.setItem(LS_HIST, JSON.stringify(historyList.slice(0, 8))); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'setup', // setup | count | run | eval | over | relay
+    gameId: 0,
+    roundId: 0,
+    mode: 'timing',
+    names: [],
+    alive: [],
+    losers: [],
+    round: 0,
+    roundLogs: [],
+    windowMs: 450,
+    taps: [],
+    runEndAt: 0,
+    relay: null,
+    copyText: ''
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended' && audioCtx.resume) {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function playBeep(hi) { tone(hi ? 880 : 523.25, 0.1, 'square', 0.08); }
+  function playGo() { tone(1046.5, 0.16, 'triangle', 0.13); tone(1318.5, 0.2, 'triangle', 0.1, 0.05); }
+  function playTap() { tone(659.25, 0.07, 'triangle', 0.12); }
+  function playPass() { tone(783.99, 0.09, 'triangle', 0.11); tone(987.77, 0.12, 'triangle', 0.11, 0.07); }
+  function playCollide() {
+    tone(220, 0.22, 'sawtooth', 0.14);
+    tone(174.61, 0.26, 'sawtooth', 0.13, 0.1);
+    tone(110, 0.4, 'square', 0.12, 0.24);
+    tone(82.41, 0.5, 'sawtooth', 0.1, 0.4);
+  }
+  function playOut() {
+    tone(329.63, 0.16, 'triangle', 0.1);
+    tone(246.94, 0.22, 'triangle', 0.1, 0.12);
+    tone(164.81, 0.35, 'sine', 0.1, 0.26);
+  }
+  function playWin() {
+    const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    for (let i = 0; i < seq.length; i++) tone(seq[i], 0.16, 'triangle', 0.12, i * 0.09);
+    tone(1567.98, 0.45, 'triangle', 0.11, seq.length * 0.09);
+  }
+  function playErr() { tone(196, 0.14, 'square', 0.08); }
+  function vibrate(p) {
+    try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {}
+  }
+
+  // ---------- helpers ----------
+  function clampNames() {
+    while (settings.names.length < settings.players) settings.names.push(DEFAULT_NAMES[settings.names.length] || ('참가자 ' + (settings.names.length + 1)));
+    if (settings.names.length > settings.players) settings.names.length = settings.players;
+  }
+  function readNames() {
+    clampNames();
+    const out = [];
+    for (let i = 0; i < settings.players; i++) {
+      const inp = els.namesGrid.children[i];
+      let nm = inp ? String(inp.value || '').trim() : '';
+      if (!nm) nm = settings.names[i] || DEFAULT_NAMES[i] || ('참가자 ' + (i + 1));
+      nm = nm.slice(0, 12);
+      out.push(nm);
+    }
+    return out;
+  }
+  function buildNamesGrid() {
+    clampNames();
+    els.namesGrid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.setAttribute('type', 'text');
+      inp.setAttribute('maxlength', '12');
+      inp.setAttribute('aria-label', '참가자 ' + (i + 1) + ' 이름');
+      inp.value = settings.names[i] || '';
+      (function (idx, input) {
+        input.addEventListener('input', function () {
+          settings.names[idx] = String(input.value || '').slice(0, 12);
+          saveSettings();
+        });
+      })(i, inp);
+      els.namesGrid.appendChild(inp);
+    }
+  }
+  function escapeText(s) { return String(s); }
+  function todayStr() {
+    const d = new Date();
+    const mm = d.getMonth() + 1;
+    const dd = d.getDate();
+    return mm + '/' + dd;
+  }
+
+  // ---------- menu UI ----------
+  function renderHistory() {
+    const box = els.historyBox;
+    box.innerHTML = '';
+    const title = document.createElement('div');
+    title.className = 'hist-title';
+    title.textContent = '📜 최근 전적';
+    box.appendChild(title);
+    if (!historyList.length) {
+      const empty = document.createElement('div');
+      empty.className = 'hist-line';
+      empty.textContent = '아직 전적이 없어요. 첫 눈치 대결을 시작해 보세요!';
+      box.appendChild(empty);
+      return;
+    }
+    for (let i = 0; i < Math.min(5, historyList.length); i++) {
+      const h = historyList[i];
+      const line = document.createElement('div');
+      line.className = 'hist-line';
+      if (h.mode === 'relay') {
+        line.textContent = '☕ ' + h.date + ' · 숫자 외치기 · 꼴찌 ' + (h.loser || '없음') + ' · 숫자 ' + h.lastNumber + '까지';
+      } else {
+        line.textContent = '🏆 ' + h.date + ' · 타이밍 · 승리 ' + (h.winner || '없음') + ' · 꽝 ' + (h.losers && h.losers.length ? h.losers.join(', ') : '없음') + ' · ' + h.rounds + '라운드';
+      }
+      box.appendChild(line);
+    }
+  }
+
+  function syncMenuUI() {
+    for (let i = 0; i < modeBtns.length; i++) {
+      modeBtns[i].classList.toggle('active', modeBtns[i].dataset.mode === settings.mode);
+    }
+    for (let i = 0; i < winBtns.length; i++) {
+      winBtns[i].classList.toggle('active', Number(winBtns[i].dataset.win) === settings.windowMs);
+    }
+    els.pCount.textContent = settings.players + '명';
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    const isTiming = settings.mode === 'timing';
+    els.winRow.classList.toggle('hidden', !isTiming);
+    els.winNote.classList.toggle('hidden', !isTiming);
+    if (isTiming) {
+      els.modeNote.textContent = '카운트다운 후 5초 안에 각자 패드를 딱 한 번! 같은 판정 구간에 겹치면 동시 탈락, 참으면 꼴찌 꽝.';
+      els.winNote.textContent = settings.windowMs === 250
+        ? '⚡ 0.25초 — 아주 짧은 구간! 동시 탈락이 드물어 한 번에 넘어가는 경우가 많아요.'
+        : settings.windowMs === 350
+          ? '🔥 0.35초 — 중간 난이도! 살짝만 겹쳐도 동시 탈락.'
+          : '😏 0.45초 — 너그러운 판정! 눈치싸움 고수들은 조금만 늦게 눌러도 돼요.';
+      els.startBtn.textContent = '👀 타이밍 눈치 시작!';
+    } else {
+      els.modeNote.textContent = '오프라인에서 숫자를 말로 외치면, 심판이 화면에서 외친 사람을 눌러 [통과] / [동시 탈락]을 기록합니다.';
+      els.winNote.textContent = '';
+      els.startBtn.textContent = '🔢 숫자 외치기 시작!';
+    }
+    renderHistory();
+  }
+
+  for (let i = 0; i < modeBtns.length; i++) {
+    modeBtns[i].addEventListener('click', (function (btn) {
+      return function () { settings.mode = btn.dataset.mode; saveSettings(); syncMenuUI(); };
+    })(modeBtns[i]));
+  }
+  for (let i = 0; i < winBtns.length; i++) {
+    winBtns[i].addEventListener('click', (function (btn) {
+      return function () { settings.windowMs = Number(btn.dataset.win); saveSettings(); syncMenuUI(); };
+    })(winBtns[i]));
+  }
+  els.pMinus.addEventListener('click', function () {
+    if (settings.players > MIN_PLAYERS) { settings.players--; clampNames(); saveSettings(); buildNamesGrid(); syncMenuUI(); }
+  });
+  els.pPlus.addEventListener('click', function () {
+    if (settings.players < MAX_PLAYERS) { settings.players++; clampNames(); saveSettings(); buildNamesGrid(); syncMenuUI(); }
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    saveSettings();
+    if (!settings.muted) tone(660, 0.08, 'sine', 0.1);
+  });
+
+  // ---------- shared visuals ----------
+  function sparkBurst(count, colors, cx, cy) {
+    const layer = els.fxLayer;
+    if (!layer) return;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 50 + Math.random() * 150;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.left = (cx !== undefined ? cx : 50) + '%';
+      s.style.top = (cy !== undefined ? cy : 45) + '%';
+      s.style.background = colors[i % colors.length];
+      layer.appendChild(s);
+      (function (node) { setTimeout(function () { if (node.parentNode) node.remove(); }, 840); })(s);
+    }
+  }
+  function shakeCard(card) {
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+  function flashBoom(card) {
+    card.classList.remove('boom-flash');
+    void card.offsetWidth;
+    card.classList.add('boom-flash');
+  }
+  function showPop(text) {
+    els.popText.textContent = text;
+    els.popText.classList.remove('show');
+    void els.popText.offsetWidth;
+    els.popText.classList.add('show');
+  }
+  function showCount(text) {
+    els.bigCount.textContent = text;
+    els.bigCount.classList.remove('show');
+    void els.bigCount.offsetWidth;
+    els.bigCount.classList.add('show');
+  }
+
+  // ============ TIMING MODE ============
+  let padEls = [];
+
+  function buildTimingPads() {
+    els.padGrid.innerHTML = '';
+    padEls = [];
+    const many = state.names.length > 6;
+    els.padGrid.classList.toggle('many', many);
+    for (let i = 0; i < state.names.length; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pad';
+      btn.setAttribute('data-idx', String(i));
+      btn.setAttribute('aria-label', state.names[i] + ' 패드');
+      const nm = document.createElement('span');
+      nm.className = 'pad-name';
+      nm.textContent = state.names[i];
+      const tag = document.createElement('span');
+      tag.className = 'pad-tag';
+      tag.textContent = '눌러!';
+      btn.appendChild(nm);
+      btn.appendChild(tag);
+      (function (idx, b) {
+        b.addEventListener('click', function () { onPadTap(idx); });
+      })(i, btn);
+      els.padGrid.appendChild(btn);
+      padEls.push(btn);
+    }
+  }
+
+  function resetPadsVisual() {
+    for (let i = 0; i < padEls.length; i++) {
+      padEls[i].classList.remove('hot', 'pressed', 'boom', 'out');
+      padEls[i].classList.toggle('dead', state.alive.indexOf(i) < 0);
+      const tag = padEls[i].children[1];
+      if (tag) tag.textContent = state.alive.indexOf(i) < 0 ? '탈락' : '눌러!';
+    }
+  }
+  function setPadHot(on) {
+    for (let i = 0; i < padEls.length; i++) {
+      if (state.alive.indexOf(i) < 0) continue;
+      padEls[i].classList.toggle('hot', !!on);
+      const tag = padEls[i].children[1];
+      if (tag && !padEls[i].classList.contains('pressed')) tag.textContent = on ? '지금!' : '눌러!';
+    }
+  }
+
+  function startTiming() {
+    state.mode = 'timing';
+    state.gameId++;
+    state.roundId++;
+    state.names = readNames();
+    state.windowMs = settings.windowMs;
+    state.alive = [];
+    for (let i = 0; i < state.names.length; i++) state.alive.push(i);
+    state.losers = [];
+    state.round = 0;
+    state.roundLogs = [];
+    state.taps = [];
+    state.phase = 'count';
+    state.copyText = '';
+
+    els.menuCard.classList.add('hidden');
+    els.relayCard.classList.add('hidden');
+    els.timingCard.classList.remove('hidden', 'shake', 'boom-flash');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.fxLayer.innerHTML = '';
+    buildTimingPads();
+    startTimingRound();
+  }
+
+  function startTimingRound() {
+    state.roundId++;
+    state.round++;
+    state.taps = [];
+    state.phase = 'count';
+    const rid = state.roundId;
+    els.roundEl.textContent = String(state.round);
+    els.aliveEl.textContent = state.alive.length + '명';
+    els.timerEl.textContent = (ROUND_MS / 1000).toFixed(2) + '초';
+    els.timerFill.style.width = '100%';
+    resetPadsVisual();
+    setPadHot(false);
+    setPill('👀 준비... 3초 뒤 시작!', 'warn');
+    setTimeout(function () {
+      if (rid !== state.roundId || state.phase !== 'count') return;
+      showCount('3');
+      playBeep(false);
+    }, COUNT_BASE);
+    const seq = [2, 1];
+    for (let k = 0; k < seq.length; k++) {
+      (function (num, delay) {
+        setTimeout(function () {
+          if (rid !== state.roundId || state.phase !== 'count') return;
+          showCount(String(num));
+          playBeep(false);
+        }, COUNT_BASE + k * COUNT_STEP + COUNT_STEP);
+      })(seq[k], k);
+    }
+    setTimeout(function () {
+      if (rid !== state.roundId || state.phase !== 'count') return;
+      showCount('GO!');
+      playGo();
+    }, COUNT_GO_AT);
+    setTimeout(function () {
+      if (rid !== state.roundId || state.phase !== 'count') return;
+      beginRun();
+    }, RUN_AT);
+  }
+
+  function beginRun() {
+    state.phase = 'run';
+    state.runEndAt = performance.now() + ROUND_MS;
+    setPill('🔥 지금! 눈치껏 한 번만 탭!', '');
+    setPadHot(true);
+    tickTimer();
+  }
+
+  function tickTimer() {
+    if (state.phase !== 'run') return;
+    const rid = state.roundId;
+    const remaining = state.runEndAt - performance.now();
+    const sec = Math.max(0, remaining) / 1000;
+    els.timerEl.textContent = sec.toFixed(2) + '초';
+    els.timerFill.style.width = Math.max(0, Math.min(100, (remaining / ROUND_MS) * 100)) + '%';
+    if (remaining <= 0) {
+      evaluateRound();
+      return;
+    }
+    setTimeout(function () {
+      if (rid !== state.roundId || state.phase !== 'run') return;
+      tickTimer();
+    }, 83);
+  }
+
+  function onPadTap(idx) {
+    if (state.phase !== 'run') return;
+    if (state.alive.indexOf(idx) < 0) return;
+    for (let i = 0; i < state.taps.length; i++) if (state.taps[i].i === idx) return;
+    const now = performance.now();
+    state.taps.push({ i: idx, t: now });
+    const pad = padEls[idx];
+    pad.classList.remove('hot');
+    pad.classList.add('pressed');
+    const tag = pad.children[1];
+    if (tag) tag.textContent = '눌림!';
+    playTap();
+    vibrate(18);
+    sparkBurst(5, [PALETTE[idx % PALETTE.length]], 20 + (idx % 2) * 55, 45);
+    if (state.taps.length >= state.alive.length) evaluateRound();
+  }
+
+  function setPill(text, kind) {
+    els.statusPill.textContent = text;
+    els.statusPill.classList.toggle('warn', kind === 'warn');
+    els.statusPill.classList.toggle('boom', kind === 'boom');
+  }
+
+  function evaluateRound() {
+    if (state.phase !== 'run') return;
+    state.phase = 'eval';
+    const taps = state.taps.slice().sort(function (a, b) { return a.t - b.t; });
+    const collide = {};
+    for (let a = 0; a < taps.length;) {
+      let b = a;
+      while (b + 1 < taps.length && (taps[b + 1].t - taps[b].t) < state.windowMs) b++;
+      if (b > a) {
+        for (let k = a; k <= b; k++) collide[taps[k].i] = true;
+      }
+      a = b + 1;
+    }
+    const tapped = {};
+    for (let i = 0; i < taps.length; i++) tapped[taps[i].i] = true;
+    const timeouts = {};
+    for (let i = 0; i < state.alive.length; i++) {
+      const idx = state.alive[i];
+      if (!tapped[idx]) timeouts[idx] = true;
+    }
+
+    const collideIdx = [];
+    const timeoutIdx = [];
+    const survivors = [];
+    for (let i = 0; i < state.alive.length; i++) {
+      const idx = state.alive[i];
+      if (collide[idx]) collideIdx.push(idx);
+      else if (timeouts[idx]) timeoutIdx.push(idx);
+      else survivors.push(idx);
+    }
+
+    setPadHot(false);
+    for (let i = 0; i < padEls.length; i++) padEls[i].classList.remove('hot');
+
+    const namesOf = function (arr) { return arr.map(function (i) { return state.names[i]; }); };
+
+    for (let i = 0; i < collideIdx.length; i++) {
+      const pad = padEls[collideIdx[i]];
+      pad.classList.remove('pressed');
+      pad.classList.add('boom');
+      const tag = pad.children[1];
+      if (tag) tag.textContent = '동시 탈락!';
+    }
+    for (let i = 0; i < timeoutIdx.length; i++) {
+      const pad = padEls[timeoutIdx[i]];
+      pad.classList.add('out');
+      const tag = pad.children[1];
+      if (tag) tag.textContent = '참다가 꽝';
+    }
+
+    const roundLosers = namesOf(collideIdx).concat(namesOf(timeoutIdx));
+    for (let i = 0; i < roundLosers.length; i++) state.losers.push(roundLosers[i]);
+    state.roundLogs.push({
+      round: state.round,
+      collide: namesOf(collideIdx),
+      timeout: namesOf(timeoutIdx),
+      survivors: namesOf(survivors)
+    });
+
+    if (collideIdx.length > 0) {
+      showPop('💥 동시 탈락!');
+      playCollide();
+      flashBoom(els.timingCard);
+      shakeCard(els.timingCard);
+      vibrate([90, 60, 120]);
+      sparkBurst(26, ['#ff4d6d', '#ffd447', '#ff4fa3', '#ffffff'], 50, 50);
+    } else if (timeoutIdx.length > 0) {
+      showPop('⏰ 참다가 꽝!');
+      playOut();
+      shakeCard(els.timingCard);
+      vibrate([60, 40, 90]);
+      sparkBurst(12, ['#98a2c8', '#ffd447'], 50, 45);
+    } else {
+      showPop('😮 모두 생존!');
+      playPass();
+      sparkBurst(14, ['#22f2ff', '#a3e635', '#a78bfa'], 50, 45);
+    }
+
+    const parts = [];
+    if (collideIdx.length) parts.push('💥 ' + namesOf(collideIdx).join('·') + ' 동시 탈락');
+    if (timeoutIdx.length) parts.push('⏰ ' + namesOf(timeoutIdx).join('·') + ' 참다가 꽝');
+    if (!parts.length) parts.push('😮 아무도 안 겹쳤다!');
+    parts.push(survivors.length ? ('생존 ' + namesOf(survivors).join('·')) : '생존 없음');
+    setPill(parts.join(' → '), collideIdx.length ? 'boom' : (timeoutIdx.length ? 'warn' : ''));
+
+    const rid = state.roundId;
+    setTimeout(function () {
+      if (rid !== state.roundId || state.phase !== 'eval') return;
+      if (survivors.length === 1) {
+        finishTiming(survivors[0]);
+      } else if (survivors.length === 0) {
+        finishTiming(null);
+      } else {
+        state.alive = survivors;
+        startTimingRound();
+      }
+    }, 1500);
+  }
+
+  function finishTiming(winnerIdx) {
+    state.phase = 'over';
+    const winnerName = winnerIdx !== null ? state.names[winnerIdx] : null;
+    const entry = {
+      date: todayStr(),
+      mode: 'timing',
+      winner: winnerName,
+      losers: state.losers.slice(),
+      rounds: state.round,
+      windowMs: state.windowMs
+    };
+    historyList.unshift(entry);
+    saveHistory();
+
+    if (winnerName !== null) {
+      els.resultEmoji.textContent = '🏆';
+      els.resultTitle.textContent = '🏆 ' + winnerName + ' 승리!';
+      els.resultSub.textContent = state.losers.length
+        ? '꼴찌(커피 쏘기): ' + state.losers.join(', ')
+        : '아무도 탈락하지 않았어요!';
+      playWin();
+      sparkBurst(34, ['#ffd447', '#22f2ff', '#ff4fa3', '#a3e635', '#a78bfa'], 50, 50);
+    } else {
+      els.resultEmoji.textContent = '💥';
+      els.resultTitle.textContent = '💥 전원 꽝!';
+      els.resultSub.textContent = '이번 판은 전원 탈락 — 꼴찌가 없네요. 한 판 더!';
+      playCollide();
+    }
+    els.resultStats.innerHTML =
+      '<div><span>라운드</span><b>' + state.round + '</b></div>' +
+      '<div><span>꽝 인원</span><b>' + state.losers.length + '명</b></div>' +
+      '<div><span>판정 구간</span><b>' + (state.windowMs / 1000).toFixed(2) + '초</b></div>';
+    els.resultBest.textContent = state.losers.length
+      ? '꼴찌 명단: ' + state.losers.join(' → ')
+      : '이번 판 꼴찌 없음';
+    state.copyText = buildTimingCopy(entry);
+    showResult();
+  }
+
+  function buildTimingCopy(entry) {
+    const lines = [];
+    lines.push('👀 눈치 게임 — 타이밍 눈치 결과');
+    lines.push('🏆 승리: ' + (entry.winner || '없음'));
+    lines.push('☕ 꼴찌: ' + (entry.losers.length ? entry.losers.join(', ') : '없음'));
+    lines.push('라운드 ' + entry.rounds + ' · 판정 ' + (entry.windowMs / 1000).toFixed(2) + '초');
+    lines.push('👉 https://jgkim1008.github.io/mini-game/nunchi-timer/');
+    return lines.join('\n');
+  }
+
+  // ============ RELAY MODE ============
+  let relayBtns = [];
+  function relayState() { return state.relay; }
+
+  function startRelay() {
+    state.mode = 'relay';
+    state.gameId++;
+    state.roundId++;
+    state.names = readNames();
+    state.phase = 'relay';
+    state.losers = [];
+    state.alive = [];
+    for (let i = 0; i < state.names.length; i++) state.alive.push(i);
+    state.relay = { next: 1, lastSpeaker: -1, selection: [], logs: [], revote: 0 };
+    state.copyText = '';
+
+    els.menuCard.classList.add('hidden');
+    els.timingCard.classList.add('hidden');
+    els.relayCard.classList.remove('hidden', 'shake', 'boom-flash');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.fxLayer.innerHTML = '';
+    setPill('1을 외칠 사람을 누르고 통과를 눌러요!', '');
+    renderRelay();
+  }
+
+  function setRelayPill(text, kind) {
+    els.rPill.textContent = text;
+    els.rPill.classList.toggle('warn', kind === 'warn');
+    els.rPill.classList.toggle('boom', kind === 'boom');
+  }
+
+  function renderRelay() {
+    const rs = state.relay;
+    if (!rs) return;
+    els.numEl.textContent = String(rs.next);
+    els.rAliveEl.textContent = state.alive.length + '명';
+    els.outEl.textContent = state.losers.length + '명';
+
+    els.relayGrid.innerHTML = '';
+    relayBtns = [];
+    for (let i = 0; i < state.alive.length; i++) {
+      const idx = state.alive[i];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pbtn';
+      btn.setAttribute('data-idx', String(idx));
+      const nm = document.createElement('span');
+      nm.textContent = state.names[idx];
+      btn.appendChild(nm);
+      if (rs.selection.indexOf(idx) >= 0) btn.classList.add('picked');
+      if (idx === rs.lastSpeaker) btn.classList.add('nospk');
+      (function (pidx, b) {
+        b.addEventListener('click', function () { onRelayPick(pidx); });
+      })(idx, btn);
+      els.relayGrid.appendChild(btn);
+      relayBtns.push(btn);
+    }
+
+    let pickedNames = [];
+    for (let i = 0; i < rs.selection.length; i++) pickedNames.push(state.names[rs.selection[i]]);
+    if (!pickedNames.length) {
+      els.selInfo.textContent = '👇 ' + rs.next + '을(를) 외친 사람을 누르세요';
+    } else {
+      els.selInfo.textContent = '선택됨: ' + pickedNames.join(', ') + ' (' + pickedNames.length + '명)';
+    }
+    els.passBtn.disabled = pickedNames.length !== 1;
+    els.passBtn.classList.toggle('disabled', pickedNames.length !== 1);
+    els.boomBtn.disabled = pickedNames.length < 2;
+    els.boomBtn.classList.toggle('disabled', pickedNames.length < 2);
+
+    renderRelayLog();
+  }
+
+  function renderRelayLog() {
+    const rs = state.relay;
+    els.relayLog.innerHTML = '';
+    const logs = rs.logs;
+    if (!logs.length) {
+      const empty = document.createElement('div');
+      empty.className = 'log-line';
+      empty.textContent = '기록이 여기에 차곡차곡 쌓여요.';
+      els.relayLog.appendChild(empty);
+      return;
+    }
+    for (let i = logs.length - 1; i >= 0; i--) {
+      const line = document.createElement('div');
+      line.className = 'log-line' + (logs[i].boom ? ' boom' : '');
+      line.textContent = logs[i].text;
+      els.relayLog.appendChild(line);
+    }
+  }
+
+  function onRelayPick(idx) {
+    if (state.phase !== 'relay') return;
+    const rs = state.relay;
+    if (!rs) return;
+    if (state.alive.indexOf(idx) < 0) return;
+    if (idx === rs.lastSpeaker) {
+      setRelayPill('😅 방금 외친 사람은 연속으로 못 불러요!', 'warn');
+      shakeCard(els.relayCard);
+      playErr();
+      return;
+    }
+    const pos = rs.selection.indexOf(idx);
+    if (pos >= 0) rs.selection.splice(pos, 1);
+    else rs.selection.push(idx);
+    playTap();
+    vibrate(15);
+    renderRelay();
+  }
+
+  function onRelayPass() {
+    if (state.phase !== 'relay') return;
+    const rs = state.relay;
+    if (!rs || rs.selection.length !== 1) return;
+    const speaker = rs.selection[0];
+    const num = rs.next;
+    rs.logs.push({ text: num + ' → ' + state.names[speaker] + ' ✅', boom: false });
+    rs.lastSpeaker = speaker;
+    rs.next = num + 1;
+    rs.selection = [];
+    setRelayPill('✅ ' + state.names[speaker] + ' 통과! 다음은 ' + rs.next + '!', '');
+    playPass();
+    sparkBurst(8, [PALETTE[speaker % PALETTE.length], '#ffffff'], 50, 40);
+    renderRelay();
+  }
+
+  function onRelayBoom() {
+    if (state.phase !== 'relay') return;
+    const rs = state.relay;
+    if (!rs || rs.selection.length < 2) return;
+    const out = rs.selection.slice();
+    const outNames = out.map(function (i) { return state.names[i]; });
+    rs.logs.push({ text: '💥 ' + rs.next + ' 동시 외침 → ' + outNames.join(', ') + ' 탈락!', boom: true });
+    for (let i = 0; i < out.length; i++) {
+      state.losers.push(outNames[i]);
+    }
+    state.alive = state.alive.filter(function (i) { return out.indexOf(i) < 0; });
+    rs.selection = [];
+    rs.lastSpeaker = -1;
+
+    showPop('💥 동시 탈락!');
+    playCollide();
+    flashBoom(els.relayCard);
+    shakeCard(els.relayCard);
+    vibrate([90, 60, 120]);
+    sparkBurst(26, ['#ff4d6d', '#ffd447', '#ff4fa3', '#ffffff'], 50, 45);
+    renderRelay();
+
+    if (state.alive.length === 1) {
+      const loserIdx = state.alive[0];
+      setRelayPill('☕ ' + state.names[loserIdx] + ' 꼴찌 확정!', 'boom');
+      const rid = state.roundId;
+      setTimeout(function () {
+        if (rid !== state.roundId || state.phase !== 'relay') return;
+        finishRelay(loserIdx);
+      }, 1300);
+    } else if (state.alive.length === 0) {
+      setRelayPill('💥 전원 탈락!', 'boom');
+      const rid = state.roundId;
+      setTimeout(function () {
+        if (rid !== state.roundId || state.phase !== 'relay') return;
+        finishRelay(null);
+      }, 1300);
+    } else {
+      setRelayPill('💥 ' + outNames.join('·') + ' 탈락! ' + rs.next + '을 다시 외치세요!', 'boom');
+    }
+  }
+
+  function finishRelay(loserIdx) {
+    state.phase = 'over';
+    const loserName = loserIdx !== null ? state.names[loserIdx] : null;
+    const rs = state.relay;
+    const entry = {
+      date: todayStr(),
+      mode: 'relay',
+      loser: loserName,
+      eliminated: state.losers.slice(),
+      lastNumber: Math.max(0, rs.next - 1)
+    };
+    historyList.unshift(entry);
+    saveHistory();
+
+    if (loserName !== null) {
+      els.resultEmoji.textContent = '☕';
+      els.resultTitle.textContent = '☕ ' + loserName + ' 꼴찌!';
+      els.resultSub.textContent = state.losers.length
+        ? '탈락 순서: ' + state.losers.join(' → ') + ' · 마지막 생존자가 꼴찌!'
+        : '아무도 탈락하지 않고 마지막까지 남았어요!';
+      playWin();
+      sparkBurst(32, ['#ffd447', '#22f2ff', '#ff4fa3', '#a3e635'], 50, 50);
+    } else {
+      els.resultEmoji.textContent = '💥';
+      els.resultTitle.textContent = '💥 전원 동시 탈락!';
+      els.resultSub.textContent = '모두 같은 순간에 외쳤어요. 한 판 더!';
+      playCollide();
+    }
+    els.resultStats.innerHTML =
+      '<div><span>마지막 숫자</span><b>' + entry.lastNumber + '</b></div>' +
+      '<div><span>탈락 인원</span><b>' + state.losers.length + '명</b></div>' +
+      '<div><span>참가 인원</span><b>' + state.names.length + '명</b></div>';
+    els.resultBest.textContent = state.losers.length ? '탈락자: ' + state.losers.join(', ') : '탈락자 없음';
+    const lines = [];
+    lines.push('👀 눈치 게임 — 숫자 외치기 릴레이 결과');
+    lines.push('☕ 꼴찌(커피 쏘기): ' + (loserName || '없음'));
+    lines.push('탈락 순서: ' + (state.losers.length ? state.losers.join(' → ') : '없음'));
+    lines.push('숫자 ' + entry.lastNumber + '까지 · 참가 ' + state.names.length + '명');
+    lines.push('👉 https://jgkim1008.github.io/mini-game/nunchi-timer/');
+    state.copyText = lines.join('\n');
+    showResult();
+  }
+
+  // ---------- result overlay ----------
+  function showResult() {
+    els.copyOk.textContent = '';
+    els.againBtn.textContent = state.mode === 'timing' ? '🔁 다시 하기' : '🔁 다시 하기';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+  }
+
+  function againGame() {
+    els.resultOverlay.classList.add('hidden');
+    if (state.mode === 'timing') startTiming();
+    else startRelay();
+  }
+
+  function backToMenu() {
+    state.phase = 'setup';
+    state.roundId++;
+    state.gameId++;
+    state.relay = null;
+    els.resultOverlay.classList.add('hidden');
+    els.timingCard.classList.add('hidden', 'shake', 'boom-flash');
+    els.relayCard.classList.add('hidden', 'shake', 'boom-flash');
+    els.menuCard.classList.remove('hidden');
+    syncMenuUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () {
+          fallbackCopy(text);
+          showOk();
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.startBtn.addEventListener('click', function () {
+    if (settings.mode === 'relay') startRelay();
+    else startTiming();
+  });
+  els.passBtn.addEventListener('click', onRelayPass);
+  els.boomBtn.addEventListener('click', onRelayBoom);
+  els.tQuitBtn.addEventListener('click', backToMenu);
+  els.rQuitBtn.addEventListener('click', backToMenu);
+  els.copyBtn.addEventListener('click', copyResult);
+  els.againBtn.addEventListener('click', againGame);
+  els.setupBtn.addEventListener('click', backToMenu);
+
+  buildNamesGrid();
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>

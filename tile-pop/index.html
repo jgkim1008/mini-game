@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>타일 팝 러시 — 30초 네온 타일 터뜨리기 도파민 아케이드</title>
+<meta name="description" content="4×4·5×5 그리드에 순간적으로 튀어나오는 네온 타일을 빠르게 탭해 터뜨리는 30초 타임어택 아케이드! 일반 타일(+10), 골드 2X(+25), 시간 보너스(+2초), 폭탄(-5·콤보 리셋)을 피해 콤보 10+ FEVER 2배 점수에 도전하세요. 무료 웹게임.">
+<meta name="keywords" content="타일 팝, 타일 터뜨리기, 30초 아케이드, 도파민 게임, 순발력 게임, 탭 게임, 네온 게임, 피버 모드, 무료 웹게임, 미니게임, 아케이드 게임">
+<meta property="og:title" content="💥 타일 팝 러시 — 30초 네온 타일 터뜨리기 아케이드">
+<meta property="og:description" content="튀어나오는 네온 타일을 탭으로 터뜨려라! 콤보 10+ FEVER 2배 점수, 30초 타임어택.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/tile-pop/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/tile-pop/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%92%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "타일 팝 러시",
+  "url": "https://jgkim1008.github.io/mini-game/tile-pop/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "4×4·5×5 그리드에 튀어나오는 네온 타일을 탭으로 터뜨리는 30초 타임어택 도파민 아케이드. 콤보 10+ FEVER 2배 점수",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 12px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  .best-box {
+    margin-top: 10px; padding: 11px 12px; border-radius: 13px; text-align: center;
+    background: rgba(255, 212, 71, 0.09); border: 1px solid rgba(255, 212, 71, 0.3);
+    color: var(--gold); font-size: 12.5px; font-weight: 800; line-height: 1.7;
+  }
+  .best-box b { color: #fff; font-size: 14px; }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+
+  .game-card { position: relative; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .game-card.fever { animation: feverHue 2.2s linear infinite; }
+  @keyframes feverHue {
+    0% { border-color: #ff4fa3; box-shadow: 0 0 30px rgba(255, 79, 163, 0.5); }
+    33% { border-color: #22f2ff; box-shadow: 0 0 30px rgba(34, 242, 255, 0.5); }
+    66% { border-color: #ffd447; box-shadow: 0 0 30px rgba(255, 212, 71, 0.5); }
+    100% { border-color: #a3e635; box-shadow: 0 0 30px rgba(163, 230, 53, 0.5); }
+  }
+  .game-card.shake { animation: cardShake 0.4s linear; }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-8px, 3px); }
+    30% { transform: translate(7px, -3px); }
+    45% { transform: translate(-5px, 2px); }
+    60% { transform: translate(4px, -2px); }
+    80% { transform: translate(-2px, 1px); }
+  }
+
+  .hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .hud-item strong.score { color: var(--gold); }
+  .hud-item strong.time { color: var(--cyan); }
+  .hud-item strong.fever { color: var(--pink); text-shadow: 0 0 12px rgba(255, 79, 163, 0.85); }
+
+  .timer-track { height: 10px; margin: 8px 0 4px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; }
+  .timer-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--cyan), var(--violet)); transition: width 0.08s linear; }
+
+  .fever-banner {
+    margin: 8px 0 4px; padding: 8px 10px; border-radius: 11px; text-align: center;
+    font-size: 13px; font-weight: 900; color: #2a1500;
+    background: linear-gradient(90deg, #ffd447, #ff4fa3, #22f2ff, #a3e635);
+    background-size: 300% 100%; animation: rainbowSlide 1.4s linear infinite;
+  }
+  @keyframes rainbowSlide { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 10px; }
+  .grid.five { grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .cell {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 16px; border: 1.5px solid rgba(255, 255, 255, 0.08);
+    background: #141930; cursor: pointer; padding: 0; font-family: inherit;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: rgba(255, 255, 255, 0.1);
+    overflow: visible; touch-action: manipulation;
+    transition: background 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
+  }
+  .grid.five .cell { border-radius: 13px; font-size: 12px; }
+  .cell::before { content: ''; position: absolute; inset: 22%; border-radius: 50%; background: rgba(255, 255, 255, 0.04); }
+  .cell.active { color: #04202a; animation: tileIn 0.16s cubic-bezier(0.2, 1.7, 0.4, 1); }
+  .cell.active::before { display: none; }
+  .cell.tile-normal { background: linear-gradient(150deg, #6ff7ff, #12b6d6 65%, #0a6f95); border-color: #c8fdff; box-shadow: 0 0 18px rgba(34, 242, 255, 0.65), inset 0 -4px 0 rgba(0, 0, 0, 0.25); }
+  .cell.tile-gold { background: linear-gradient(150deg, #fff0a3, #ffc426 60%, #c98600); border-color: #fff6cc; box-shadow: 0 0 22px rgba(255, 212, 71, 0.85), inset 0 -4px 0 rgba(0, 0, 0, 0.2); color: #3a2400; }
+  .cell.tile-time { background: linear-gradient(150deg, #d7ff8e, #6ddb3f 60%, #2a8f1c); border-color: #ecffc9; box-shadow: 0 0 20px rgba(163, 230, 53, 0.8), inset 0 -4px 0 rgba(0, 0, 0, 0.2); color: #10260a; }
+  .cell.tile-bomb { background: linear-gradient(150deg, #ff7b91, #c4102f 65%, #5e0316); border-color: #ffd0d9; box-shadow: 0 0 20px rgba(255, 77, 109, 0.75), inset 0 -4px 0 rgba(0, 0, 0, 0.3); color: #fff; }
+  .cell.popped { animation: tilePop 0.3s ease-out forwards; }
+  @keyframes tileIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes tilePop { 0% { transform: scale(1.08); filter: brightness(1.6); } 100% { transform: scale(0.9); filter: brightness(1); } }
+
+  .float-text {
+    position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+    font-size: 17px; font-weight: 900; color: #fff; pointer-events: none; z-index: 5; white-space: nowrap;
+    text-shadow: 0 0 12px rgba(34, 242, 255, 0.9); animation: floatUp 0.65s ease-out forwards;
+  }
+  .float-text.gold { color: var(--gold); text-shadow: 0 0 12px rgba(255, 212, 71, 0.95); font-size: 19px; }
+  .float-text.bad { color: #ff8b9f; text-shadow: 0 0 12px rgba(255, 77, 109, 0.95); }
+  .float-text.time { color: var(--lime); text-shadow: 0 0 12px rgba(163, 230, 53, 0.95); }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -40%) scale(0.7); }
+    25% { opacity: 1; transform: translate(-50%, -70%) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
+  }
+
+  .pop-text {
+    position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%);
+    font-size: 30px; font-weight: 900; color: var(--gold); opacity: 0; pointer-events: none; z-index: 7;
+    white-space: nowrap; text-shadow: 0 0 20px rgba(255, 212, 71, 0.9);
+  }
+  .pop-text.show { animation: popUp 0.85s ease-out forwards; }
+  @keyframes popUp {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    22% { opacity: 1; transform: translate(-50%, -58%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -96%) scale(1); }
+  }
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+  .spark { position: absolute; width: 9px; height: 9px; border-radius: 50%; animation: sparkFly 0.7s ease-out forwards; }
+  @keyframes sparkFly {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
+  }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #d6dcf0; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--cyan); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 8, 18, 0.86); backdrop-filter: blur(3px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 20px; padding: 22px 18px 18px;
+    background: linear-gradient(160deg, rgba(34, 242, 255, 0.2), rgba(21, 25, 43, 0.98) 56%);
+    border: 1.5px solid rgba(34, 242, 255, 0.5); text-align: center;
+  }
+  .result-card.pop { animation: popIn 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 50px; line-height: 1; }
+  .result-title { margin: 6px 0 4px; font-size: 23px; font-weight: 900; color: var(--gold); }
+  .result-sub { font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .result-stats div { padding: 8px 4px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); }
+  .result-stats span { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+    .grid { gap: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>💥 타일 팝 러시</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub"><strong>30초</strong> 동안 튀어나오는 네온 타일을 빠르게 탭! 골드 <strong>2X</strong>·시간 보너스 <strong>+2초</strong>를 줍고, 콤보 <strong>10+</strong>에서 <strong>FEVER 2배 점수</strong>가 터집니다.</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">모드</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-grid="4" type="button">🟦 4×4 일반</button>
+        <button class="seg-btn" data-grid="5" type="button">🔥 5×5 하드</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+    <div class="best-box" id="bestBox"></div>
+    <button id="startBtn" class="btn btn-big" type="button">💥 타일 팝 시작!</button>
+  </section>
+
+  <section class="card game-card hidden" id="gameCard" aria-label="타일 팝 러시 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>점수</span><strong class="score" id="scoreEl">0</strong></div>
+      <div class="hud-item"><span>남은 시간</span><strong class="time" id="timerEl">30.0초</strong></div>
+      <div class="hud-item"><span>콤보</span><strong id="comboEl">0</strong></div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timeFill"></div></div>
+    <div class="fever-banner hidden" id="feverBanner">🔥 FEVER! 콤보 10+ — 점수 2배 &amp; 네온 오버드라이브!</div>
+    <div class="grid" id="grid"></div>
+    <div class="pop-text" id="popText"></div>
+    <div class="fx-layer" id="fxLayer"></div>
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>💥 타일 팝 러시 게임 방법</h2>
+    <p>1. <strong>4×4 일반</strong> 또는 <strong>5×5 하드</strong> 모드를 고르고 시작하면 <strong>30초</strong> 타이머가 흐릅니다. 빈 칸에 네온 타일이 순간적으로 튀어나오면 빠르게 탭해서 터뜨리세요.</p>
+    <p>2. <strong>🟦 일반 타일(+10점)</strong>, <strong>🟡 골드 2X 타일(+25점)</strong>, <strong>🟢 시간 보너스(+2초)</strong>가 있고, <strong>💣 폭탄</strong>을 누르면 <strong>−5점 &amp; 콤보 초기화</strong>에 화면이 흔들립니다. 하드 모드는 폭탄이 더 자주 나와요.</p>
+    <p>3. 타일을 연속으로 터뜨리면 <strong>콤보</strong>가 쌓이고, 콤보마다 펜타토닉 음계가 점점 높아집니다. <strong>콤보 10+</strong>가 되면 <strong>🔥 FEVER</strong> 모드가 켜져 점수가 <strong>2배</strong>가 되고 네온 보더가 번쩍입니다.</p>
+    <p>4. 타일을 놓쳐서 사라져도 콤보는 끊기지 않지만, 폭탄을 누르면 콤보와 FEVER가 리셋돼요. 시간이 0이 되면 결과가 나오고 모드별 <strong>최고 점수·최고 콤보</strong>가 저장됩니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. FEVER는 정확히 언제 켜지나요?</strong><br>콤보가 10 이상이 되는 순간부터 켜집니다. FEVER 상태에서는 모든 타일 점수가 2배(일반 20점, 골드 50점)가 되고, 폭탄을 누르면 콤보가 0으로 초기화되며 꺼집니다.</p>
+    <p><strong>Q. 시간 보너스 타일은 몇 초를 주나요?</strong><br>+2초입니다. 남은 시간이 5초여도 골드를 터뜨려 계속 이어갈 수 있어요.</p>
+    <p><strong>Q. 하드 모드는 무엇이 다른가요?</strong><br>5×5라 칸이 더 많고 타일 수명이 짧으며, 폭탄 등장 확률이 높습니다. 대신 점수 노릴 구간이 훨씬 짜릿해요.</p>
+    <p><strong>Q. 소리나 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 음소거할 수 있어요.</p>
+    <p><strong>Q. 최고 기록은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">💥</div>
+    <div class="result-title" id="resultTitle">타임 업!</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 모드 선택으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'tilepop_settings_v1';
+  const LS_BEST = 'tilepop_best_v1';
+  const GAME_MS = 30000;
+  const FEVER_COMBO = 10;
+  const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+  const MODES = {
+    '4': { n: 4, name: '4×4 일반', life: 950, spawnMin: 400, spawnMax: 600, maxTiles: 3, bombW: 0.16, goldW: 0.13, timeW: 0.08 },
+    '5': { n: 5, name: '5×5 하드', life: 800, spawnMin: 320, spawnMax: 480, maxTiles: 4, bombW: 0.27, goldW: 0.13, timeW: 0.08 }
+  };
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'),
+    modeSeg: $('modeSeg'),
+    modeNote: $('modeNote'),
+    bestBox: $('bestBox'),
+    startBtn: $('startBtn'),
+    gameCard: $('gameCard'),
+    scoreEl: $('scoreEl'),
+    timerEl: $('timerEl'),
+    comboEl: $('comboEl'),
+    timeFill: $('timeFill'),
+    feverBanner: $('feverBanner'),
+    grid: $('grid'),
+    popText: $('popText'),
+    fxLayer: $('fxLayer'),
+    quitBtn: $('quitBtn'),
+    resultOverlay: $('resultOverlay'),
+    resultCard: $('resultCard'),
+    resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'),
+    resultSub: $('resultSub'),
+    resultStats: $('resultStats'),
+    resultBest: $('resultBest'),
+    copyBtn: $('copyBtn'),
+    againBtn: $('againBtn'),
+    setupBtn: $('setupBtn'),
+    copyOk: $('copyOk')
+  };
+  const modeBtns = els.modeSeg.querySelectorAll('.seg-btn');
+
+  // ---------- persisted ----------
+  const settings = { grid: 4, muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (Number(raw.grid) === 4 || Number(raw.grid) === 5) settings.grid = Number(raw.grid);
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  const bests = { '4': { score: 0, combo: 0 }, '5': { score: 0, combo: 0 } };
+  try {
+    const rb = JSON.parse(localStorage.getItem(LS_BEST) || 'null');
+    if (rb && typeof rb === 'object') {
+      ['4', '5'].forEach(function (k) {
+        if (rb[k] && typeof rb[k] === 'object') {
+          bests[k].score = Math.max(0, Number(rb[k].score) || 0);
+          bests[k].combo = Math.max(0, Number(rb[k].combo) || 0);
+        }
+      });
+    }
+  } catch (e) {}
+  function saveBests() {
+    try { localStorage.setItem(LS_BEST, JSON.stringify(bests)); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'setup', // setup | play | over
+    runSeq: 0,
+    tileSeq: 0,
+    grid: 4,
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    fever: false,
+    hits: 0,
+    bombs: 0,
+    endAt: 0,
+    tiles: {},
+    cellEls: [],
+    copyText: ''
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended' && audioCtx.resume) {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function playNote(combo) {
+    const idx = Math.max(0, (combo - 1)) % NOTES.length;
+    const f = NOTES[idx];
+    if (state.fever) {
+      tone(f, 0.1, 'triangle', 0.12);
+      tone(f * 2, 0.08, 'square', 0.04, 0.015);
+    } else {
+      tone(f, 0.1, 'triangle', 0.12);
+    }
+  }
+  function playGold() {
+    tone(659.25, 0.09, 'triangle', 0.11);
+    tone(987.77, 0.14, 'triangle', 0.12, 0.05);
+    tone(1318.51, 0.18, 'triangle', 0.1, 0.1);
+  }
+  function playTime() {
+    tone(783.99, 0.08, 'triangle', 0.1);
+    tone(1046.5, 0.08, 'triangle', 0.1, 0.05);
+    tone(1318.51, 0.12, 'triangle', 0.1, 0.1);
+  }
+  function playBomb() {
+    tone(196, 0.18, 'sawtooth', 0.14);
+    tone(146.83, 0.24, 'sawtooth', 0.13, 0.09);
+    tone(98, 0.4, 'square', 0.12, 0.2);
+  }
+  function playFever() {
+    const seq = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+    for (let i = 0; i < seq.length; i++) {
+      tone(seq[i], 0.12, 'sawtooth', 0.06, i * 0.05);
+      tone(seq[i], 0.12, 'triangle', 0.1, i * 0.05);
+    }
+    tone(1046.5, 0.4, 'triangle', 0.13, seq.length * 0.05);
+  }
+  function playStart() { tone(440, 0.1, 'triangle', 0.1); tone(660, 0.12, 'triangle', 0.1, 0.08); }
+  function playEnd() {
+    const seq = [783.99, 659.25, 587.33, 523.25, 440];
+    for (let i = 0; i < seq.length; i++) tone(seq[i], 0.16, 'triangle', 0.11, i * 0.08);
+  }
+  function vibrate(p) {
+    try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {}
+  }
+
+  // ---------- menu UI ----------
+  function renderBestBox() {
+    const b4 = bests['4'];
+    const b5 = bests['5'];
+    if (b4.score === 0 && b5.score === 0) {
+      els.bestBox.textContent = '최고 기록 · 아직 기록이 없어요. 첫 30초에 도전해 보세요!';
+      return;
+    }
+    els.bestBox.innerHTML =
+      '🏆 최고 기록 · 4×4 <b>' + b4.score + '점 · 콤보 ' + b4.combo + '</b>' +
+      ' &nbsp;|&nbsp; 5×5 <b>' + b5.score + '점 · 콤보 ' + b5.combo + '</b>';
+  }
+
+  function syncMenuUI() {
+    for (let i = 0; i < modeBtns.length; i++) {
+      modeBtns[i].classList.toggle('active', Number(modeBtns[i].dataset.grid) === settings.grid);
+    }
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    els.modeNote.textContent = settings.grid === 5
+      ? '5×5 하드! 칸이 더 많고 타일 수명이 짧으며 💣 폭탄이 더 자주 나옵니다.'
+      : '4×4 일반! 타일이 0.95초가량 머물고 폭탄 확률 16%. 콤보 10+에서 FEVER 2배!';
+    renderBestBox();
+  }
+
+  for (let i = 0; i < modeBtns.length; i++) {
+    modeBtns[i].addEventListener('click', (function (btn) {
+      return function () {
+        settings.grid = Number(btn.dataset.grid);
+        saveSettings();
+        syncMenuUI();
+      };
+    })(modeBtns[i]));
+  }
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    saveSettings();
+    if (!settings.muted) tone(660, 0.08, 'sine', 0.1);
+  });
+
+  // ---------- visuals ----------
+  function sparkBurst(count, colors, cx, cy) {
+    const layer = els.fxLayer;
+    if (!layer) return;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 26 + Math.random() * 62;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.left = cx + '%';
+      s.style.top = cy + '%';
+      s.style.background = colors[i % colors.length];
+      layer.appendChild(s);
+      (function (node) { setTimeout(function () { if (node.parentNode) node.remove(); }, 740); })(s);
+    }
+  }
+  function cellCenterPct(idx) {
+    try {
+      const cell = state.cellEls[idx];
+      const cr = cell.getBoundingClientRect();
+      const gr = els.grid.getBoundingClientRect();
+      if (!gr.width || !gr.height) return { x: 50, y: 45 };
+      const x = ((cr.left + cr.width / 2) - gr.left) / gr.width * 100;
+      const y = ((cr.top + cr.height / 2) - gr.top) / gr.height * 100;
+      return { x: Math.max(6, Math.min(94, x + 10)), y: Math.max(6, Math.min(94, y + 16)) };
+    } catch (e) {
+      return { x: 50, y: 45 };
+    }
+  }
+  function shakeCard() {
+    els.gameCard.classList.remove('shake');
+    void els.gameCard.offsetWidth;
+    els.gameCard.classList.add('shake');
+  }
+  function showPop(text) {
+    els.popText.textContent = text;
+    els.popText.classList.remove('show');
+    void els.popText.offsetWidth;
+    els.popText.classList.add('show');
+  }
+  function setFever(on) {
+    state.fever = !!on;
+    els.gameCard.classList.toggle('fever', !!on);
+    els.feverBanner.classList.toggle('hidden', !on);
+    els.comboEl.classList.toggle('fever', !!on);
+  }
+  function updateHUD() {
+    els.scoreEl.textContent = String(state.score);
+    els.comboEl.textContent = String(state.combo);
+  }
+
+  // ---------- grid ----------
+  function buildGrid(n) {
+    els.grid.innerHTML = '';
+    els.grid.classList.toggle('five', n === 5);
+    state.cellEls = [];
+    for (let i = 0; i < n * n; i++) {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cell';
+      cell.setAttribute('data-idx', String(i));
+      cell.setAttribute('aria-label', '타일 칸 ' + (i + 1));
+      (function (idx, c) {
+        c.addEventListener('click', function () { onCellTap(idx); });
+      })(i, cell);
+      els.grid.appendChild(cell);
+      state.cellEls.push(cell);
+    }
+  }
+
+  function clearTile(idx) {
+    const cell = state.cellEls[idx];
+    if (cell) {
+      cell.textContent = '';
+      cell.classList.remove('active', 'tile-normal', 'tile-gold', 'tile-time', 'tile-bomb', 'popped');
+    }
+    delete state.tiles[idx];
+  }
+
+  function spawnTile(seq) {
+    if (seq !== state.runSeq || state.phase !== 'play') return;
+    const m = MODES[String(state.grid)];
+    let activeCount = 0;
+    const free = [];
+    for (let i = 0; i < state.cellEls.length; i++) {
+      if (state.tiles[i]) activeCount++;
+      else free.push(i);
+    }
+    if (activeCount >= m.maxTiles || !free.length) return;
+    const idx = free[Math.floor(Math.random() * free.length)];
+    const r = Math.random();
+    let type = 'normal';
+    if (r < m.bombW) type = 'bomb';
+    else if (r < m.bombW + m.goldW) type = 'gold';
+    else if (r < m.bombW + m.goldW + m.timeW) type = 'time';
+
+    const token = { type: type, id: ++state.tileSeq };
+    state.tiles[idx] = token;
+    const cell = state.cellEls[idx];
+    cell.classList.remove('popped');
+    cell.classList.add('active', 'tile-' + type);
+    cell.textContent = type === 'normal' ? '+10' : (type === 'gold' ? '2X' : (type === 'time' ? '+2초' : '💣'));
+
+    const elapsed = GAME_MS - Math.max(0, state.endAt - performance.now());
+    const progress = Math.max(0, Math.min(1, elapsed / GAME_MS));
+    const life = m.life * (1 - 0.2 * progress);
+    setTimeout(function () {
+      if (seq !== state.runSeq || state.phase !== 'play') return;
+      if (state.tiles[idx] === token) clearTile(idx);
+    }, life);
+  }
+
+  function scheduleSpawn(seq) {
+    if (seq !== state.runSeq || state.phase !== 'play') return;
+    const m = MODES[String(state.grid)];
+    const delay = m.spawnMin + Math.random() * (m.spawnMax - m.spawnMin);
+    setTimeout(function () {
+      if (seq !== state.runSeq || state.phase !== 'play') return;
+      spawnTile(seq);
+      scheduleSpawn(seq);
+    }, delay);
+  }
+
+  function floatText(idx, text, cls) {
+    const cell = state.cellEls[idx];
+    if (!cell) return;
+    const s = document.createElement('span');
+    s.className = 'float-text' + (cls ? ' ' + cls : '');
+    s.textContent = text;
+    cell.appendChild(s);
+    setTimeout(function () {
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }, 680);
+  }
+
+  // ---------- gameplay ----------
+  function onCellTap(idx) {
+    if (state.phase !== 'play') return;
+    const token = state.tiles[idx];
+    if (!token) return;
+    const cell = state.cellEls[idx];
+    const type = token.type;
+    const seq = state.runSeq;
+    clearTile(idx);
+    cell.classList.add('popped');
+
+    if (type === 'bomb') {
+      state.bombs++;
+      state.combo = 0;
+      state.score = Math.max(0, state.score - 5);
+      if (state.fever) setFever(false);
+      playBomb();
+      vibrate([80, 50, 100]);
+      shakeCard();
+      floatText(idx, '−5 💣', 'bad');
+      showPop('💣 콤보 리셋!');
+      updateHUD();
+      return;
+    }
+
+    state.combo++;
+    state.hits++;
+    if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+    if (state.combo >= FEVER_COMBO && !state.fever) {
+      setFever(true);
+      playFever();
+      showPop('🔥 FEVER! 2배 점수!');
+      sparkBurst(20, ['#ffd447', '#ff4fa3', '#22f2ff', '#a3e635'], 50, 40);
+      vibrate([40, 30, 70]);
+    }
+
+    const mult = state.fever ? 2 : 1;
+    let gain = 0;
+    if (type === 'gold') {
+      gain = 25 * mult;
+      playGold();
+      floatText(idx, '+' + gain + ' 2X', 'gold');
+    } else if (type === 'time') {
+      gain = 10 * mult;
+      state.endAt += 2000;
+      playTime();
+      floatText(idx, '+' + gain + ' +2초', 'time');
+      showPop('⏱ +2초!');
+    } else {
+      gain = 10 * mult;
+      playNote(state.combo);
+      floatText(idx, '+' + gain, '');
+    }
+    state.score += gain;
+    updateHUD();
+    vibrate(14);
+
+    const c = cellCenterPct(idx);
+    const colors = type === 'gold' ? ['#ffd447', '#fff2b8', '#ffb52e'] : (type === 'time' ? ['#a3e635', '#d7ff8e', '#ffffff'] : ['#22f2ff', '#a78bfa', '#ffffff']);
+    sparkBurst(state.fever ? 10 : 6, colors, c.x, c.y);
+    void seq;
+  }
+
+  function tick(seq) {
+    if (seq !== state.runSeq || state.phase !== 'play') return;
+    const remaining = state.endAt - performance.now();
+    els.timerEl.textContent = Math.max(0, remaining / 1000).toFixed(1) + '초';
+    els.timeFill.style.width = Math.max(0, Math.min(100, (remaining / GAME_MS) * 100)) + '%';
+    if (remaining <= 0) {
+      endGame();
+      return;
+    }
+    setTimeout(function () { tick(seq); }, 80);
+  }
+
+  function startGame() {
+    state.runSeq++;
+    const seq = state.runSeq;
+    state.grid = settings.grid;
+    const m = MODES[String(state.grid)];
+    state.phase = 'play';
+    state.score = 0;
+    state.combo = 0;
+    state.maxCombo = 0;
+    state.fever = false;
+    state.hits = 0;
+    state.bombs = 0;
+    state.tiles = {};
+    state.tileSeq = 0;
+    state.endAt = performance.now() + GAME_MS;
+
+    els.menuCard.classList.add('hidden');
+    els.gameCard.classList.remove('hidden', 'shake');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.fxLayer.innerHTML = '';
+    els.popText.textContent = '';
+    setFever(false);
+    buildGrid(m.n);
+    updateHUD();
+    els.timerEl.textContent = '30.0초';
+    els.timeFill.style.width = '100%';
+    playStart();
+
+    tick(seq);
+    setTimeout(function () {
+      if (seq !== state.runSeq || state.phase !== 'play') return;
+      spawnTile(seq);
+    }, 280);
+    scheduleSpawn(seq);
+  }
+
+  function endGame() {
+    if (state.phase !== 'play') return;
+    state.phase = 'over';
+    state.runSeq++;
+    const idxs = [];
+    for (const k in state.tiles) if (Object.prototype.hasOwnProperty.call(state.tiles, k)) idxs.push(Number(k));
+    for (let i = 0; i < idxs.length; i++) clearTile(idxs[i]);
+    setFever(false);
+    els.timerEl.textContent = '0.0초';
+    els.timeFill.style.width = '0%';
+
+    const m = MODES[String(state.grid)];
+    const b = bests[String(state.grid)];
+    let isNew = false;
+    if (state.score > b.score) { b.score = state.score; isNew = true; }
+    if (state.maxCombo > b.combo) { b.combo = state.maxCombo; isNew = true; }
+    if (isNew) saveBests();
+
+    els.resultEmoji.textContent = isNew ? '🏆' : '💥';
+    els.resultTitle.textContent = isNew ? '🏆 새 최고 기록!' : '타임 업!';
+    els.resultSub.textContent = m.name + ' · ' + (isNew ? '최고 기록을 갱신했어요!' : '최고 기록: ' + b.score + '점 · 콤보 ' + b.combo);
+    els.resultStats.innerHTML =
+      '<div><span>점수</span><b>' + state.score + '</b></div>' +
+      '<div><span>최고 콤보</span><b>' + state.maxCombo + '</b></div>' +
+      '<div><span>터뜨린 타일</span><b>' + state.hits + '</b></div>';
+    els.resultBest.textContent = '최고 기록 · 4×4 ' + bests['4'].score + '점 (콤보 ' + bests['4'].combo + ') · 5×5 ' + bests['5'].score + '점 (콤보 ' + bests['5'].combo + ')';
+
+    const lines = [];
+    lines.push('💥 타일 팝 러시 결과 — ' + m.name);
+    lines.push('점수 ' + state.score + '점 · 최고 콤보 ' + state.maxCombo + ' · 터뜨린 타일 ' + state.hits + '개');
+    if (isNew) lines.push('🏆 새 최고 기록!');
+    lines.push('👉 https://jgkim1008.github.io/mini-game/tile-pop/');
+    state.copyText = lines.join('\n');
+
+    els.copyOk.textContent = '';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+    playEnd();
+    if (isNew) {
+      vibrate([50, 40, 80, 40, 120]);
+      sparkBurst(34, ['#ffd447', '#22f2ff', '#ff4fa3', '#a3e635', '#a78bfa', '#ffffff'], 50, 40);
+    }
+  }
+
+  function backToMenu() {
+    state.runSeq++;
+    state.phase = 'setup';
+    els.resultOverlay.classList.add('hidden');
+    els.gameCard.classList.add('hidden', 'shake');
+    setFever(false);
+    els.menuCard.classList.remove('hidden');
+    syncMenuUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () {
+          fallbackCopy(text);
+          showOk();
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.startBtn.addEventListener('click', startGame);
+  els.againBtn.addEventListener('click', startGame);
+  els.quitBtn.addEventListener('click', backToMenu);
+  els.setupBtn.addEventListener('click', backToMenu);
+  els.copyBtn.addEventListener('click', copyResult);
+
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>

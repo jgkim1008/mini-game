@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>밸런스 게임 토너먼트 — 2지선다 밸런스 월드컵 &amp; 소수파 꽝 내기</title>
+<meta name="description" content="직장·학교, 음식, 연애·우정, 상상 주제의 2지선다 밸런스 질문 72개로 즐기는 밸런스 게임! 4강·8강·16강 월드컵 토너먼트로 최고의 밸런스를 뽑거나, 2~10명이 폰을 돌려가며 몰래 고르는 소수파 꽝 내기까지 — 회사 점심·커피 내기, 대학 MT·동아리 게임용 무료 웹게임.">
+<meta name="keywords" content="밸런스 게임, 밸런스 월드컵, 2지선다 질문, 밸런스 토너먼트, 소수파 꽝, 회사 내기 게임, 커피 내기, MT 게임, 파티 게임, 무료 웹게임, 미니게임">
+<meta property="og:title" content="⚖️ 밸런스 게임 토너먼트 — 밸런스 월드컵 &amp; 소수파 꽝 내기">
+<meta property="og:description" content="72개 2지선다 밸런스 질문! 16강 토너먼트로 최고의 밸런스를 뽑거나, 폰 돌려 몰래 고르는 소수파 꽝 내기.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/balance-bracket/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/balance-bracket/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "밸런스 게임 토너먼트",
+  "url": "https://jgkim1008.github.io/mini-game/balance-bracket/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "2지선다 밸런스 질문 72개로 4강·8강·16강 월드컵 토너먼트와 2~10명 소수파 꽝 내기를 즐기는 회사·대학 내기용 무료 웹게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .divider { height: 1px; background: rgba(255, 255, 255, 0.08); margin: 8px 0; }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; font-family: inherit; line-height: 1;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-val { min-width: 54px; text-align: center; font-size: 17px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .name-input {
+    width: 100%; min-height: 42px; padding: 0 10px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+  }
+  .name-input:focus { outline: none; border-color: var(--cyan); }
+
+  .hist-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 13px;
+    background: rgba(34, 242, 255, 0.06); border: 1px solid rgba(34, 242, 255, 0.2);
+    font-size: 12.5px; color: #c9d2ef; line-height: 1.65;
+  }
+  .hist-box .hist-title { font-weight: 900; color: var(--cyan); font-size: 12px; margin-bottom: 2px; }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+
+  .game-card { position: relative; overflow: hidden; }
+  .game-card.shake { animation: cardShake 0.42s linear; }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-9px, 3px); }
+    30% { transform: translate(8px, -4px); }
+    45% { transform: translate(-6px, 2px); }
+    60% { transform: translate(5px, -2px); }
+    80% { transform: translate(-3px, 1px); }
+  }
+
+  .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
+
+  .status-pill {
+    margin: 10px 0 6px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 14.5px; font-weight: 900; line-height: 1.35;
+    background: rgba(34, 242, 255, 0.1); border: 1px solid rgba(34, 242, 255, 0.4); color: var(--cyan);
+  }
+  .status-pill.warn { background: rgba(255, 212, 71, 0.13); border-color: rgba(255, 212, 71, 0.5); color: var(--gold); }
+
+  .progress-track { height: 9px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; margin: 6px 0 12px; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--cyan), var(--violet)); transition: width 0.25s ease; }
+
+  /* Bracket option cards */
+  .vs-wrap { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .opt {
+    position: relative; width: 100%; min-height: 116px; padding: 20px 16px 18px; border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.16); cursor: pointer; font-family: inherit; color: var(--ink);
+    background: linear-gradient(150deg, #2a3160, #191e38 70%);
+    box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 8px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.14s cubic-bezier(0.2, 1.4, 0.4, 1), border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease, filter 0.2s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  }
+  .opt-b { background: linear-gradient(150deg, #4a2350, #221530 70%); }
+  .opt:active { transform: scale(0.97); }
+  .opt-badge {
+    display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+    border-radius: 50%; font-size: 15px; font-weight: 900; background: rgba(34, 242, 255, 0.18); color: var(--cyan);
+    border: 1px solid rgba(34, 242, 255, 0.45);
+  }
+  .opt-b .opt-badge { background: rgba(255, 79, 163, 0.18); color: #ff8dc4; border-color: rgba(255, 79, 163, 0.45); }
+  .opt-text { font-size: 18px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+  .opt.chosen {
+    border-color: var(--gold); transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(255, 212, 71, 0.55), inset 0 0 24px rgba(255, 212, 71, 0.14);
+  }
+  .opt.chosen .opt-badge { background: var(--gold); color: #2a1a00; border-color: #fff2b8; }
+  .opt.other { opacity: 0.32; filter: grayscale(0.5); transform: scale(0.96); }
+  .vs-mark { text-align: center; font-size: 13px; font-weight: 900; color: var(--muted); letter-spacing: 2px; margin: -2px 0; }
+
+  /* Minority cards */
+  .turn-box { text-align: center; padding: 6px 0 2px; }
+  .turn-name { font-size: 24px; font-weight: 900; color: var(--gold); }
+  .handoff { text-align: center; padding: 14px 6px 6px; }
+  .handoff-emoji { font-size: 46px; line-height: 1; }
+  .handoff-text { margin: 10px 0 4px; font-size: 15px; font-weight: 800; line-height: 1.5; color: #d6dcf0; }
+  .handoff-sub { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .q-label { font-size: 11px; font-weight: 900; color: var(--muted); letter-spacing: 1px; margin: 8px 0 8px; text-align: center; }
+  .q-text { margin: 0 0 12px; text-align: center; font-size: 14px; font-weight: 800; color: #d6dcf0; line-height: 1.5; word-break: keep-all; }
+
+  .pop-text {
+    position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%);
+    font-size: 26px; font-weight: 900; color: var(--gold); opacity: 0; pointer-events: none; z-index: 7;
+    white-space: nowrap; text-shadow: 0 0 20px rgba(255, 212, 71, 0.9);
+  }
+  .pop-text.show { animation: popUp 0.85s ease-out forwards; }
+  @keyframes popUp {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    22% { opacity: 1; transform: translate(-50%, -58%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -96%) scale(1); }
+  }
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+  .spark { position: absolute; width: 11px; height: 11px; border-radius: 50%; animation: sparkFly 0.8s ease-out forwards; }
+  @keyframes sparkFly {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
+  }
+
+  /* Guide */
+  .guide { line-height: 1.68; font-size: 13.5px; color: #d6dcf0; }
+  .guide h2 { margin: 0 0 8px; font-size: 17px; font-weight: 900; color: var(--cyan); }
+  .guide h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 900; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6, 8, 18, 0.86); backdrop-filter: blur(3px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 20px; padding: 22px 18px 18px;
+    background: linear-gradient(160deg, rgba(34, 242, 255, 0.2), rgba(21, 25, 43, 0.98) 56%);
+    border: 1.5px solid rgba(34, 242, 255, 0.5); text-align: center;
+  }
+  .result-card.pop { animation: popIn 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 50px; line-height: 1; }
+  .result-title { margin: 6px 0 4px; font-size: 22px; font-weight: 900; color: var(--gold); }
+  .result-sub { font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.55; margin-bottom: 12px; word-break: keep-all; }
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .result-stats div { padding: 8px 4px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); }
+  .result-stats span { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; word-break: keep-all; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 26px; }
+    .card { padding: 18px; }
+    .names-grid { grid-template-columns: repeat(3, 1fr); }
+    .vs-wrap { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .vs-mark { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>⚖️ 밸런스 게임 토너먼트</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">2지선다 밸런스 질문 <strong>72개</strong>! <strong>토너먼트</strong>로 최고의 밸런스를 뽑거나, 폰을 돌려가며 몰래 고르는 <strong>소수파 꽝 내기</strong>로 커피 쏠 사람을 가려요.</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">모드</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-mode="bracket" type="button">🏆 토너먼트</button>
+        <button class="seg-btn" data-mode="minority" type="button">☕ 소수파 꽝 내기</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <div class="divider"></div>
+    <div class="row">
+      <span class="lbl">주제</span>
+      <div class="seg" id="catSeg">
+        <button class="seg-btn" data-cat="all" type="button">전체</button>
+        <button class="seg-btn" data-cat="work" type="button">직장·학교</button>
+        <button class="seg-btn" data-cat="food" type="button">음식</button>
+        <button class="seg-btn" data-cat="love" type="button">연애·우정</button>
+        <button class="seg-btn" data-cat="fantasy" type="button">상상</button>
+      </div>
+    </div>
+    <p class="mode-note" id="catNote"></p>
+
+    <div id="bracketOpts">
+      <div class="row">
+        <span class="lbl">토너먼트 규모</span>
+        <div class="seg" id="sizeSeg">
+          <button class="seg-btn" data-size="4" type="button">4강</button>
+          <button class="seg-btn" data-size="8" type="button">8강</button>
+          <button class="seg-btn" data-size="16" type="button">16강</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="minorityOpts" class="hidden">
+      <div class="row">
+        <span class="lbl">참가 인원</span>
+        <div class="stepper">
+          <button id="pMinus" class="step-btn" type="button" aria-label="인원 줄이기">−</button>
+          <span class="step-val" id="pCount">4명</span>
+          <button id="pPlus" class="step-btn" type="button" aria-label="인원 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="names-grid" id="namesGrid"></div>
+      <div class="row">
+        <span class="lbl">동점일 때</span>
+        <div class="seg" id="tieSeg">
+          <button class="seg-btn" data-tie="revote" type="button">재투표</button>
+          <button class="seg-btn" data-tie="alive" type="button">전원 생존</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="startBtn" class="btn btn-big" type="button">⚖️ 밸런스 토너먼트 시작!</button>
+    <div class="hist-box" id="historyBox"></div>
+  </section>
+
+  <section class="card game-card hidden" id="bracketCard" aria-label="밸런스 토너먼트 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>라운드</span><strong id="bRound">16강</strong></div>
+      <div class="hud-item"><span>매치</span><strong id="bMatch">1 / 8</strong></div>
+      <div class="hud-item"><span>선택</span><strong id="bPicks">0 / 15</strong></div>
+    </div>
+    <div id="bPill" class="status-pill">더 좋아하는 쪽을 탭하세요!</div>
+    <div class="progress-track"><div class="progress-fill" id="bFill"></div></div>
+    <div class="vs-wrap">
+      <button class="opt opt-a" id="optionA" type="button">
+        <span class="opt-badge">A</span>
+        <span class="opt-text" id="textA"></span>
+      </button>
+      <div class="vs-mark">V S</div>
+      <button class="opt opt-b" id="optionB" type="button">
+        <span class="opt-badge">B</span>
+        <span class="opt-text" id="textB"></span>
+      </button>
+    </div>
+    <div class="pop-text" id="popText"></div>
+    <div class="fx-layer" id="fxLayer"></div>
+    <button id="bQuitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card game-card hidden" id="minorityCard" aria-label="소수파 꽝 내기 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>차례</span><strong id="mTurn">1 / 4</strong></div>
+      <div class="hud-item"><span>완료</span><strong id="mDone">0명</strong></div>
+      <div class="hud-item"><span>재투표</span><strong id="mRevote">0</strong></div>
+    </div>
+    <div id="mPill" class="status-pill">폰을 건네받고 준비됐으면 눌러요!</div>
+
+    <div class="handoff" id="handoffBox">
+      <div class="handoff-emoji" id="handoffEmoji">📱</div>
+      <div class="handoff-text" id="handoffText"></div>
+      <p class="handoff-sub">다른 사람이 화면을 보지 않게 조심하세요!</p>
+      <button id="readyBtn" class="btn btn-big" type="button">✅ 준비됐어요 — 몰래 고르기</button>
+    </div>
+
+    <div class="choose-box hidden" id="chooseBox">
+      <p class="q-label">— 이번 밸런스 질문 —</p>
+      <p class="q-text" id="mQ"></p>
+      <div class="vs-wrap">
+        <button class="opt opt-a" id="mA" type="button">
+          <span class="opt-badge">A</span>
+          <span class="opt-text" id="mTextA"></span>
+        </button>
+        <div class="vs-mark">V S</div>
+        <button class="opt opt-b" id="mB" type="button">
+          <span class="opt-badge">B</span>
+          <span class="opt-text" id="mTextB"></span>
+        </button>
+      </div>
+    </div>
+    <div class="pop-text" id="mPopText"></div>
+    <div class="fx-layer" id="mFxLayer"></div>
+    <button id="mQuitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>⚖️ 밸런스 게임 방법 — 토너먼트 &amp; 소수파 꽝 내기</h2>
+
+    <h3>① 토너먼트 (4강 / 8강 / 16강)</h3>
+    <p>1. 주제(전체 / 직장·학교 / 음식 / 연애·우정 / 상상)와 규모(4강·8강·16강)를 고르고 시작합니다. 질문 풀 <strong>72개</strong> 중에서 무작위로 대진이 짜여요.</p>
+    <p>2. 화면에 두 개의 밸런스 질문 카드가 나오면 <strong>더 좋아하는 쪽을 탭</strong>합니다. 카드가 반짝이며 승자가 다음 라운드로 올라갑니다.</p>
+    <p>3. 16강 → 8강 → 4강 → 결승을 거쳐 <strong>최종 우승 밸런스</strong>를 뽑으면 끝! 우승 질문과 선택 기록은 저장되고 <strong>📋 결과 복사</strong>로 카톡에 공유할 수 있어요.</p>
+
+    <h3>② 소수파 꽝 내기 (2~10명)</h3>
+    <p>1. 참가 인원과 이름을 정하고 시작합니다. 질문이 하나 나오면 <strong>폰을 돌려가며</strong> 각자 자기 차례에만 화면을 보고 <strong>A / B를 몰래</strong> 고릅니다.</p>
+    <p>2. 자기 차례가 되면 <strong>✅ 준비됐어요</strong>를 누르고 선택, 고르고 나면 폰을 다음 사람에게 넘깁니다.</p>
+    <p>3. 전원 선택이 끝나면 공개! <strong>표가 더 적은 쪽(소수파)이 꽝</strong>입니다. 동점이면 설정에 따라 <strong>재투표</strong>하거나 <strong>전원 생존</strong> 처리돼요.</p>
+    <p>4. 결과는 <strong>📋 결과 복사</strong>로 카톡 공유, <strong>➡ 다음 문제 뽑기</strong>로 같은 인원끼리 계속할 수 있어요. 꽝 횟수는 이 기기에 누적 저장됩니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 밸런스 질문은 몇 개인가요?</strong><br>직장·학교 18개, 음식 18개, 연애·우정 18개, 상상 18개 — 총 72개의 2지선다 밸런스 질문이 들어 있어요. 16강은 같은 주제 안에서도 충분히 돌아갑니다.</p>
+    <p><strong>Q. 소수파 꽝 내기에서 동점이 나오면요?</strong><br>설정에서 '재투표'를 고르면 같은 질문으로 다시 투표하고, '전원 생존'을 고르면 아무도 꽝이 되지 않습니다.</p>
+    <p><strong>Q. 폰을 넘길 때 앞사람 선택이 보이지 않나요?</strong><br>선택을 마치면 화면이 바로 넘김 안내로 바뀌고, 다음 사람이 '준비됐어요'를 눌러야 질문이 다시 나타납니다.</p>
+    <p><strong>Q. 소리나 진동이 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 음소거할 수 있어요.</p>
+    <p><strong>Q. 기록은 어디에 저장되나요?</strong><br>외부 서버가 아니라 현재 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-title" id="resultTitle">결과</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'balance_settings_v1';
+  const LS_HIST = 'balance_history_v1';
+  const LS_TALLY = 'balance_tally_v1';
+  const MAX_PLAYERS = 10;
+  const MIN_PLAYERS = 2;
+  const DEFAULT_NAMES = ['지윤', '민수', '서연', '도윤', '하은', '준호', '지우', '예린', '시우', '하준'];
+  const PALETTE = ['#22f2ff', '#ff4fa3', '#ffd447', '#a3e635', '#a78bfa', '#ff8b5e'];
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- 72 balance questions (4 categories x 18) ----------
+  const BANK = {
+    work: [
+      ['월급 10% 인상', '칼퇴 보장'],
+      ['평생 재택근무', '사무실 출근 + 점심 지원'],
+      ['회식 평생 0회', '연차 무제한'],
+      ['매주 수요일 휴가', '매일 30분 일찍 퇴근'],
+      ['개인 과제 100%', '팀 과제 100%'],
+      ['발표 잘하는 사람', '보고서 잘 쓰는 사람'],
+      ['조별과제 조장', '조별과제 발표자'],
+      ['공강 5시간', '오전 9시 수업'],
+      ['전공 A+ 3과목', '교양 A+ 10과목'],
+      ['회사 근처 자취', '1시간 통근 + 월세 0원'],
+      ['회식에서 노래방', '회식에서 볼링'],
+      ['좋은 상사 1명', '연봉 10% 인상'],
+      ['출근길 지하철 앉아서', '출근 시간 10분 단축'],
+      ['사내 카페 무료', '사내 헬스장 무료'],
+      ['동아리 MT 필참', '동아리 MT 불참 + 벌금'],
+      ['팀장 맡기', '팀원으로 편하게'],
+      ['야근 수당 2배', '야근 절대 없음'],
+      ['사수는 무뚝뚝한 고수', '사수는 친절한 초보']
+    ],
+    food: [
+      ['치킨', '피자'],
+      ['삼겹살', '소고기'],
+      ['짜장면', '짬뽕'],
+      ['떡볶이', '순대'],
+      ['김치찌개', '된장찌개'],
+      ['물냉면', '칼국수'],
+      ['탕수육 부먹', '탕수육 찍먹'],
+      ['민트초코', '초코 없는 민트'],
+      ['아메리카노', '카페라떼'],
+      ['파인애플 피자', '페퍼로니 피자'],
+      ['매운 불닭', '간장치킨'],
+      ['초코 아이스크림', '바닐라 아이스크림'],
+      ['국물 떡볶이', '로제 떡볶이'],
+      ['초밥', '라멘'],
+      ['부대찌개', '감자탕'],
+      ['빵 아침', '밥 아침'],
+      ['라면 + 밥', '라면 + 만두'],
+      ['콜라', '사이다']
+    ],
+    love: [
+      ['연인에게 연락은 즉시', '연인에게 연락은 하루 한 번'],
+      ['기념일을 챙기는 사람', '평소에 다정한 사람'],
+      ['친구 5명과 자주', '친구 1명과 깊게'],
+      ['데이트는 맛집 투어', '데이트는 집에서 영화'],
+      ['먼저 고백하는 쪽', '고백 받는 쪽'],
+      ['연인과 3박 4일 여행', '친구와 3박 4일 여행'],
+      ['비싼 선물 1개', '작은 선물 10개'],
+      ['싸우면 바로 푸는 스타일', '시간을 두고 푸는 스타일'],
+      ['주말 내내 붙어 있는 연애', '각자 시간을 존중하는 연애'],
+      ['친구 연애 상담 1시간', '친구 취업 상담 1시간'],
+      ['소개팅으로 첫만남', '친구 소개로 첫만남'],
+      ['연인과 통화 1시간', '연인과 문자 100개'],
+      ['썸 3개월', '고백은 즉시'],
+      ['연인에게 비밀 전부 공유', '연인에게도 비밀은 유지'],
+      ['연인과 장거리 연애', '연인과 같은 동네 연애'],
+      ['여름 데이트는 바다', '겨울 데이트는 스키장'],
+      ['호캉스', '캠핑'],
+      ['친구 생일 깜짝 파티', '친구 생일 조용히 밥 한 끼']
+    ],
+    fantasy: [
+      ['시간을 멈추는 능력', '투명인간 능력'],
+      ['하루에 10억 벌기', '평생 매달 1억 받기'],
+      ['과거 10년 전으로 가기', '미래 10년 후로 가기'],
+      ['하늘을 나는 능력', '순간이동 능력'],
+      ['초능력', '1000억 원'],
+      ['평생 유급 휴가', '평생 무료 배달'],
+      ['기억 삭제 능력', '마음 읽는 능력'],
+      ['로또 1등 즉시 당첨', '매일 1만원 평생 지급'],
+      ['동물과 대화', '외계인과 대화'],
+      ['평생 잠 안 자도 됨', '평생 밥 안 먹어도 됨'],
+      ['하루 1시간 일하고 월급 500만원', '하루 8시간 일하고 월급 2000만원'],
+      ['세계 최고 외모', '세계 최고 지능'],
+      ['월드클래스 축구선수', '글로벌 아이돌'],
+      ['모든 음식 무료', '모든 이동 무료'],
+      ['병원 안 가도 되는 몸', '절대 늙지 않는 몸'],
+      ['드래곤 한 마리', '거대 로봇 한 대'],
+      ['하늘을 나는 자동차', '바다 위를 달리는 자동차'],
+      ['게임 속 세계로 입장', '내가 게임 캐릭터로 변신']
+    ]
+  };
+  const CAT_LABEL = { all: '전체', work: '직장·학교', food: '음식', love: '연애·우정', fantasy: '상상' };
+  const CAT_KEYS = ['work', 'food', 'love', 'fantasy'];
+
+  function getPool(cat) {
+    const out = [];
+    const keys = cat === 'all' ? CAT_KEYS : [cat];
+    for (let k = 0; k < keys.length; k++) {
+      const arr = BANK[keys[k]] || [];
+      for (let i = 0; i < arr.length; i++) out.push({ a: arr[i][0], b: arr[i][1], cat: keys[k] });
+    }
+    return out;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'),
+    modeSeg: $('modeSeg'),
+    modeNote: $('modeNote'),
+    catSeg: $('catSeg'),
+    catNote: $('catNote'),
+    bracketOpts: $('bracketOpts'),
+    sizeSeg: $('sizeSeg'),
+    minorityOpts: $('minorityOpts'),
+    pMinus: $('pMinus'),
+    pPlus: $('pPlus'),
+    pCount: $('pCount'),
+    namesGrid: $('namesGrid'),
+    tieSeg: $('tieSeg'),
+    startBtn: $('startBtn'),
+    historyBox: $('historyBox'),
+    bracketCard: $('bracketCard'),
+    bRound: $('bRound'),
+    bMatch: $('bMatch'),
+    bPicks: $('bPicks'),
+    bPill: $('bPill'),
+    bFill: $('bFill'),
+    optionA: $('optionA'),
+    optionB: $('optionB'),
+    textA: $('textA'),
+    textB: $('textB'),
+    popText: $('popText'),
+    fxLayer: $('fxLayer'),
+    bQuitBtn: $('bQuitBtn'),
+    minorityCard: $('minorityCard'),
+    mTurn: $('mTurn'),
+    mDone: $('mDone'),
+    mRevote: $('mRevote'),
+    mPill: $('mPill'),
+    handoffBox: $('handoffBox'),
+    handoffEmoji: $('handoffEmoji'),
+    handoffText: $('handoffText'),
+    readyBtn: $('readyBtn'),
+    chooseBox: $('chooseBox'),
+    mQ: $('mQ'),
+    mA: $('mA'),
+    mB: $('mB'),
+    mTextA: $('mTextA'),
+    mTextB: $('mTextB'),
+    mPopText: $('mPopText'),
+    mFxLayer: $('mFxLayer'),
+    mQuitBtn: $('mQuitBtn'),
+    resultOverlay: $('resultOverlay'),
+    resultCard: $('resultCard'),
+    resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'),
+    resultSub: $('resultSub'),
+    resultStats: $('resultStats'),
+    resultBest: $('resultBest'),
+    copyBtn: $('copyBtn'),
+    againBtn: $('againBtn'),
+    setupBtn: $('setupBtn'),
+    copyOk: $('copyOk')
+  };
+
+  const modeBtns = els.modeSeg.querySelectorAll('.seg-btn');
+  const catBtns = els.catSeg.querySelectorAll('.seg-btn');
+  const sizeBtns = els.sizeSeg.querySelectorAll('.seg-btn');
+  const tieBtns = els.tieSeg.querySelectorAll('.seg-btn');
+
+  // ---------- persisted ----------
+  const settings = { mode: 'bracket', cat: 'all', size: 16, players: 4, names: DEFAULT_NAMES.slice(0, 4), tie: 'revote', muted: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (raw.mode === 'bracket' || raw.mode === 'minority') settings.mode = raw.mode;
+      if (raw.cat === 'all' || BANK[raw.cat]) settings.cat = raw.cat;
+      const sz = Number(raw.size);
+      if (sz === 4 || sz === 8 || sz === 16) settings.size = sz;
+      const p = Math.round(Number(raw.players) || 4);
+      settings.players = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, p));
+      if (Array.isArray(raw.names)) {
+        settings.names = [];
+        for (let i = 0; i < settings.players; i++) {
+          const nm = raw.names[i];
+          settings.names.push(typeof nm === 'string' && nm.trim() ? nm.trim().slice(0, 12) : (DEFAULT_NAMES[i] || ('참가자 ' + (i + 1))));
+        }
+      } else {
+        settings.names = DEFAULT_NAMES.slice(0, settings.players);
+      }
+      if (raw.tie === 'revote' || raw.tie === 'alive') settings.tie = raw.tie;
+      settings.muted = !!raw.muted;
+    }
+  } catch (e) {}
+  if (!settings.names) settings.names = DEFAULT_NAMES.slice(0, settings.players);
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  let historyList = [];
+  try {
+    const rh = JSON.parse(localStorage.getItem(LS_HIST) || 'null');
+    if (Array.isArray(rh)) historyList = rh.slice(0, 8);
+  } catch (e) {}
+  function saveHistory() {
+    try { localStorage.setItem(LS_HIST, JSON.stringify(historyList.slice(0, 8))); } catch (e) {}
+  }
+
+  let tally = {};
+  try {
+    const rt = JSON.parse(localStorage.getItem(LS_TALLY) || 'null');
+    if (rt && typeof rt === 'object') tally = rt;
+  } catch (e) {}
+  function saveTally() {
+    try { localStorage.setItem(LS_TALLY, JSON.stringify(tally)); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'setup', // setup | bracket | bracketPick | minority | over
+    gameId: 0,
+    pickSeq: 0,
+    mode: 'bracket',
+    cat: 'all',
+    size: 16,
+    names: [],
+    copyText: '',
+    bracket: null, // { cards, matchIdx, winners, size, done, ids, round }
+    minority: null // { question, choices, idx, revotes }
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended' && audioCtx.resume) {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function playPick(up) {
+    if (up) { tone(659.25, 0.09, 'triangle', 0.11); tone(880, 0.12, 'triangle', 0.11, 0.06); }
+    else { tone(523.25, 0.09, 'triangle', 0.11); tone(587.33, 0.12, 'triangle', 0.11, 0.06); }
+  }
+  function playChampion() {
+    const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+    for (let i = 0; i < seq.length; i++) {
+      tone(seq[i], 0.16, 'triangle', 0.12, i * 0.085);
+      tone(seq[i] / 2, 0.16, 'sawtooth', 0.04, i * 0.085);
+    }
+    tone(2093, 0.5, 'triangle', 0.1, seq.length * 0.085);
+  }
+  function playBoom() {
+    tone(233.08, 0.22, 'sawtooth', 0.13);
+    tone(174.61, 0.3, 'sawtooth', 0.12, 0.12);
+    tone(110, 0.45, 'square', 0.11, 0.28);
+    tone(82.41, 0.5, 'sawtooth', 0.09, 0.42);
+  }
+  function playReady() { tone(587.33, 0.08, 'triangle', 0.1); tone(783.99, 0.1, 'triangle', 0.1, 0.06); }
+  function playErr() { tone(196, 0.15, 'square', 0.09); }
+  function vibrate(p) {
+    try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {}
+  }
+
+  function clampNames() {
+    while (settings.names.length < settings.players) settings.names.push(DEFAULT_NAMES[settings.names.length] || ('참가자 ' + (settings.names.length + 1)));
+    if (settings.names.length > settings.players) settings.names.length = settings.players;
+  }
+  function readNames() {
+    clampNames();
+    const out = [];
+    for (let i = 0; i < settings.players; i++) {
+      const inp = els.namesGrid.children[i];
+      let nm = inp ? String(inp.value || '').trim() : '';
+      if (!nm) nm = settings.names[i] || DEFAULT_NAMES[i] || ('참가자 ' + (i + 1));
+      out.push(nm.slice(0, 12));
+    }
+    return out;
+  }
+  function buildNamesGrid() {
+    clampNames();
+    els.namesGrid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.setAttribute('type', 'text');
+      inp.setAttribute('maxlength', '12');
+      inp.setAttribute('aria-label', '참가자 ' + (i + 1) + ' 이름');
+      inp.value = settings.names[i] || '';
+      (function (idx, input) {
+        input.addEventListener('input', function () {
+          settings.names[idx] = String(input.value || '').slice(0, 12);
+          saveSettings();
+        });
+      })(i, inp);
+      els.namesGrid.appendChild(inp);
+    }
+  }
+  function todayStr() {
+    const d = new Date();
+    return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+
+  // ---------- visuals ----------
+  function sparkBurst(layer, count, colors, cx, cy) {
+    if (!layer) return;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 55 + Math.random() * 150;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.left = (cx !== undefined ? cx : 50) + '%';
+      s.style.top = (cy !== undefined ? cy : 45) + '%';
+      s.style.background = colors[i % colors.length];
+      layer.appendChild(s);
+      (function (node) { setTimeout(function () { if (node.parentNode) node.remove(); }, 840); })(s);
+    }
+  }
+  function shakeCard(card) {
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+  function showPop(el, text) {
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+  }
+
+  // ---------- menu UI ----------
+  function renderHistory() {
+    const box = els.historyBox;
+    box.innerHTML = '';
+    const title = document.createElement('div');
+    title.className = 'hist-title';
+    title.textContent = '📜 최근 기록';
+    box.appendChild(title);
+    if (!historyList.length) {
+      const empty = document.createElement('div');
+      empty.textContent = '아직 기록이 없어요. 첫 밸런스 대결을 시작해 보세요!';
+      box.appendChild(empty);
+      return;
+    }
+    for (let i = 0; i < Math.min(4, historyList.length); i++) {
+      const h = historyList[i];
+      const line = document.createElement('div');
+      if (h.mode === 'bracket') {
+        line.textContent = '🏆 ' + h.date + ' · ' + h.size + '강 우승: 「' + h.a + '」 vs 「' + h.b + '」';
+      } else {
+        line.textContent = '☕ ' + h.date + ' · 소수파 꽝: ' + (h.tie ? '전원 생존' : (h.losers && h.losers.length ? h.losers.join(', ') : '없음')) + ' (A ' + h.countA + ' : B ' + h.countB + ')';
+      }
+      box.appendChild(line);
+    }
+  }
+
+  function syncMenuUI() {
+    for (let i = 0; i < modeBtns.length; i++) modeBtns[i].classList.toggle('active', modeBtns[i].dataset.mode === settings.mode);
+    for (let i = 0; i < catBtns.length; i++) catBtns[i].classList.toggle('active', catBtns[i].dataset.cat === settings.cat);
+    for (let i = 0; i < sizeBtns.length; i++) sizeBtns[i].classList.toggle('active', Number(sizeBtns[i].dataset.size) === settings.size);
+    for (let i = 0; i < tieBtns.length; i++) tieBtns[i].classList.toggle('active', tieBtns[i].dataset.tie === settings.tie);
+    els.pCount.textContent = settings.players + '명';
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    const isBracket = settings.mode === 'bracket';
+    els.bracketOpts.classList.toggle('hidden', !isBracket);
+    els.minorityOpts.classList.toggle('hidden', isBracket);
+
+    const poolSize = getPool(settings.cat).length;
+    els.catNote.textContent = '질문 풀: ' + CAT_LABEL[settings.cat] + ' ' + poolSize + '개';
+    if (isBracket) {
+      els.modeNote.textContent = '질문 카드 두 장 중 더 좋아하는 쪽을 탭해 토너먼트로 최종 우승 밸런스를 뽑아요.';
+      els.startBtn.textContent = '🏆 밸런스 ' + settings.size + '강 토너먼트 시작!';
+    } else {
+      els.modeNote.textContent = '폰을 돌려가며 각자 몰래 A/B 선택 → 공개 후 표가 적은 소수파가 꽝! (동점 시 ' + (settings.tie === 'revote' ? '재투표' : '전원 생존') + ')';
+      els.startBtn.textContent = '☕ 소수파 꽝 내기 시작!';
+    }
+    renderHistory();
+  }
+
+  for (let i = 0; i < modeBtns.length; i++) {
+    modeBtns[i].addEventListener('click', (function (b) { return function () { settings.mode = b.dataset.mode; saveSettings(); syncMenuUI(); }; })(modeBtns[i]));
+  }
+  for (let i = 0; i < catBtns.length; i++) {
+    catBtns[i].addEventListener('click', (function (b) { return function () { settings.cat = b.dataset.cat; saveSettings(); syncMenuUI(); }; })(catBtns[i]));
+  }
+  for (let i = 0; i < sizeBtns.length; i++) {
+    sizeBtns[i].addEventListener('click', (function (b) { return function () { settings.size = Number(b.dataset.size); saveSettings(); syncMenuUI(); }; })(sizeBtns[i]));
+  }
+  for (let i = 0; i < tieBtns.length; i++) {
+    tieBtns[i].addEventListener('click', (function (b) { return function () { settings.tie = b.dataset.tie; saveSettings(); syncMenuUI(); }; })(tieBtns[i]));
+  }
+  els.pMinus.addEventListener('click', function () {
+    if (settings.players > MIN_PLAYERS) { settings.players--; clampNames(); saveSettings(); buildNamesGrid(); syncMenuUI(); }
+  });
+  els.pPlus.addEventListener('click', function () {
+    if (settings.players < MAX_PLAYERS) { settings.players++; clampNames(); saveSettings(); buildNamesGrid(); syncMenuUI(); }
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    saveSettings();
+    if (!settings.muted) tone(660, 0.08, 'sine', 0.1);
+  });
+
+  // ============ BRACKET MODE ============
+  function startBracket() {
+    state.mode = 'bracket';
+    state.gameId++;
+    state.pickSeq++;
+    state.cat = settings.cat;
+    state.size = settings.size;
+    const pool = shuffle(getPool(state.cat));
+    const cards = pool.slice(0, state.size);
+    state.bracket = { cards: cards, matchIdx: 0, winners: [], size: state.size, done: 0, total: state.size - 1, cat: state.cat };
+    state.phase = 'bracket';
+
+    els.menuCard.classList.add('hidden');
+    els.minorityCard.classList.add('hidden');
+    els.bracketCard.classList.remove('hidden', 'shake');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.fxLayer.innerHTML = '';
+    renderBracketMatch();
+  }
+
+  function roundLabel(n) {
+    if (n >= 16) return '16강';
+    if (n === 8) return '8강';
+    if (n === 4) return '4강';
+    if (n === 2) return '결승';
+    return n + '강';
+  }
+
+  function renderBracketMatch() {
+    const b = state.bracket;
+    if (!b) return;
+    const n = b.cards.length;
+    const matches = n / 2;
+    const qa = b.cards[b.matchIdx * 2];
+    const qb = b.cards[b.matchIdx * 2 + 1];
+    const seq = ++state.pickSeq;
+
+    els.bRound.textContent = roundLabel(n);
+    els.bMatch.textContent = (b.matchIdx + 1) + ' / ' + matches;
+    els.bPicks.textContent = b.done + ' / ' + b.total;
+    els.bFill.style.width = Math.round((b.done / b.total) * 100) + '%';
+    els.bPill.textContent = n === 2 ? '🔥 결승! 최종 우승 밸런스를 골라주세요!' : roundLabel(n) + ' — 더 좋아하는 쪽을 탭!';
+    els.textA.textContent = qa.a + ' / ' + qa.b;
+    els.textB.textContent = qb.a + ' / ' + qb.b;
+    els.optionA.classList.remove('chosen', 'other');
+    els.optionB.classList.remove('chosen', 'other');
+    els.optionA.disabled = false;
+    els.optionB.disabled = false;
+    els.optionA.dataset.seq = String(seq);
+    els.optionB.dataset.seq = String(seq);
+    els.bracketCard.classList.remove('shake');
+  }
+
+  function onBracketPick(side) {
+    if (state.phase !== 'bracket') return;
+    const b = state.bracket;
+    if (!b) return;
+    const btn = side === 'A' ? els.optionA : els.optionB;
+    if (btn.disabled) return;
+    if (btn.dataset.seq !== String(state.pickSeq)) return;
+    els.optionA.disabled = true;
+    els.optionB.disabled = true;
+    const chosenBtn = side === 'A' ? els.optionA : els.optionB;
+    const otherBtn = side === 'A' ? els.optionB : els.optionA;
+    chosenBtn.classList.add('chosen');
+    otherBtn.classList.add('other');
+    playPick(side === 'A');
+    vibrate(20);
+    sparkBurst(els.fxLayer, 12, side === 'A' ? ['#22f2ff', '#a3e635', '#ffffff'] : ['#ff4fa3', '#ffd447', '#ffffff'], side === 'A' ? 35 : 65, 45);
+
+    const seq = state.pickSeq;
+    const picked = b.cards[b.matchIdx * 2 + (side === 'A' ? 0 : 1)];
+    setTimeout(function () {
+      if (seq !== state.pickSeq || state.phase !== 'bracket') return;
+      b.winners.push(picked);
+      b.done++;
+      b.matchIdx++;
+      els.bPicks.textContent = b.done + ' / ' + b.total;
+      if (b.matchIdx >= b.cards.length / 2) {
+        if (b.winners.length === 1) {
+          finishBracket(b.winners[0]);
+          return;
+        }
+        b.cards = b.winners;
+        b.winners = [];
+        b.matchIdx = 0;
+        els.bPill.textContent = '🎉 ' + roundLabel(b.cards.length) + ' 진출 확정!';
+      }
+      renderBracketMatch();
+    }, 480);
+  }
+
+  function finishBracket(champ) {
+    state.phase = 'over';
+    const b = state.bracket;
+    const entry = { date: todayStr(), mode: 'bracket', cat: b.cat, size: b.size, a: champ.a, b: champ.b };
+    historyList.unshift(entry);
+    saveHistory();
+
+    els.resultEmoji.textContent = '🏆';
+    els.resultTitle.textContent = '🏆 우승 밸런스!';
+    els.resultSub.textContent = '「' + champ.a + '」 vs 「' + champ.b + '」';
+    els.resultStats.innerHTML =
+      '<div><span>규모</span><b>' + b.size + '강</b></div>' +
+      '<div><span>선택</span><b>' + b.total + '번</b></div>' +
+      '<div><span>주제</span><b>' + CAT_LABEL[b.cat] + '</b></div>';
+    els.resultBest.textContent = '🎉 ' + b.size + '개 질문 중 최종 우승! 결과를 카톡에 공유해 보세요.';
+    state.copyText = [
+      '⚖️ 밸런스 게임 토너먼트 — ' + b.size + '강 우승!',
+      '주제: ' + CAT_LABEL[b.cat],
+      '🏆 우승 밸런스: 「' + champ.a + '」 vs 「' + champ.b + '」',
+      '👉 https://jgkim1008.github.io/mini-game/balance-bracket/'
+    ].join('\n');
+    playChampion();
+    vibrate([50, 40, 70, 40, 90]);
+    sparkBurst(els.fxLayer, 38, ['#ffd447', '#22f2ff', '#ff4fa3', '#a3e635', '#a78bfa', '#ffffff'], 50, 50);
+    showResult('🔁 다시 하기');
+  }
+
+  // ============ MINORITY MODE ============
+  function pickQuestion() {
+    const pool = getPool(state.cat || settings.cat);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function startMinority() {
+    state.mode = 'minority';
+    state.gameId++;
+    state.cat = settings.cat;
+    state.names = readNames();
+    state.minority = { question: pickQuestion(), choices: [], idx: 0, revotes: 0 };
+    state.phase = 'minority';
+    els.menuCard.classList.add('hidden');
+    els.bracketCard.classList.add('hidden');
+    els.minorityCard.classList.remove('hidden', 'shake');
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.mFxLayer.innerHTML = '';
+    renderMinorityHandoff(false);
+  }
+
+  function renderMinorityHud() {
+    const m = state.minority;
+    if (!m) return;
+    const n = state.names.length;
+    let done = 0;
+    for (let i = 0; i < m.choices.length; i++) if (m.choices[i]) done++;
+    els.mTurn.textContent = Math.min(n, m.idx + 1) + ' / ' + n;
+    els.mDone.textContent = done + '명';
+    els.mRevote.textContent = String(m.revotes);
+  }
+
+  function renderMinorityHandoff(isHandoffFromPrev, prevName) {
+    const m = state.minority;
+    els.chooseBox.classList.add('hidden');
+    els.handoffBox.classList.remove('hidden');
+    els.handoffEmoji.textContent = isHandoffFromPrev ? '✅' : '📱';
+    if (isHandoffFromPrev) {
+      els.handoffText.textContent = prevName + ' 선택 완료! 폰을 ' + state.names[m.idx] + ' 님에게 넘겨주세요';
+      els.mPill.textContent = '📱 ' + state.names[m.idx] + ' 님 차례!';
+      els.readyBtn.textContent = '✅ ' + state.names[m.idx] + ' 준비됐어요';
+    } else {
+      els.handoffText.textContent = state.names[m.idx] + ' 님 차례 — 폰을 건네받고 확인해 주세요';
+      els.mPill.textContent = '📱 ' + state.names[m.idx] + ' 님, 폰을 건네받으세요!';
+      els.readyBtn.textContent = '✅ 준비됐어요 — 몰래 고르기';
+    }
+    els.mQ.textContent = '「' + m.question.a + '」 vs 「' + m.question.b + '」';
+    els.mTextA.textContent = m.question.a;
+    els.mTextB.textContent = m.question.b;
+    els.mA.classList.remove('chosen', 'other');
+    els.mB.classList.remove('chosen', 'other');
+    renderMinorityHud();
+  }
+
+  function onMinorityReady() {
+    if (state.phase !== 'minority') return;
+    const m = state.minority;
+    if (!m) return;
+    els.handoffBox.classList.add('hidden');
+    els.chooseBox.classList.remove('hidden');
+    els.mPill.textContent = '🤫 ' + state.names[m.idx] + ' 님, 몰래 고르세요!';
+    playReady();
+    renderMinorityHud();
+  }
+
+  function onMinorityChoose(side) {
+    if (state.phase !== 'minority') return;
+    const m = state.minority;
+    if (!m) return;
+    if (!els.chooseBox.classList.contains('hidden')) {
+      // choose phase: allowed
+    } else {
+      return;
+    }
+    if (m.choices[m.idx]) return;
+    m.choices[m.idx] = side;
+    const chosenBtn = side === 'A' ? els.mA : els.mB;
+    const otherBtn = side === 'A' ? els.mB : els.mA;
+    chosenBtn.classList.add('chosen');
+    otherBtn.classList.add('other');
+    playPick(side === 'A');
+    vibrate(20);
+    const prevName = state.names[m.idx];
+    const seq = ++state.pickSeq;
+    setTimeout(function () {
+      if (seq !== state.pickSeq || state.phase !== 'minority') return;
+      if (m.idx + 1 < state.names.length) {
+        m.idx++;
+        renderMinorityHandoff(true, prevName);
+      } else {
+        evaluateMinority();
+      }
+    }, 380);
+  }
+
+  function evaluateMinority() {
+    const m = state.minority;
+    const n = state.names.length;
+    let countA = 0;
+    let countB = 0;
+    for (let i = 0; i < n; i++) {
+      if (m.choices[i] === 'A') countA++;
+      else if (m.choices[i] === 'B') countB++;
+    }
+
+    if (countA === countB) {
+      if (settings.tie === 'revote' && m.revotes < 5) {
+        m.revotes++;
+        m.choices = [];
+        m.idx = 0;
+        els.mPill.textContent = '🤝 동점! 같은 질문으로 다시 투표하세요!';
+        playErr();
+        shakeCard(els.minorityCard);
+        showPop(els.mPopText, '🤝 동점! 재투표');
+        renderMinorityHandoff(false);
+        els.mPill.textContent = '🤝 동점! 재투표 — ' + state.names[0] + ' 님부터 다시!';
+        els.handoffText.textContent = '🤝 동점! 다시 투표해요 — ' + state.names[0] + ' 님 차례';
+        els.handoffEmoji.textContent = '🤝';
+        return;
+      }
+      // all survive (설정이 전원 생존이거나 재투표 5회 초과)
+      finishMinority({ countA: countA, countB: countB, losers: [], tie: true, unanimous: false });
+      return;
+    }
+
+    const minoritySide = countA < countB ? 'A' : 'B';
+    const losers = [];
+    for (let i = 0; i < n; i++) if (m.choices[i] === minoritySide) losers.push(state.names[i]);
+    if (!losers.length) {
+      // 만장일치: 소수파가 없음 → 전원 생존
+      finishMinority({ countA: countA, countB: countB, losers: [], tie: true, unanimous: true });
+      return;
+    }
+    for (let i = 0; i < losers.length; i++) {
+      tally[losers[i]] = (Number(tally[losers[i]]) || 0) + 1;
+    }
+    saveTally();
+    finishMinority({ countA: countA, countB: countB, losers: losers, tie: false, minoritySide: minoritySide });
+  }
+
+  function tallySummary() {
+    const entries = [];
+    for (const k in tally) if (Object.prototype.hasOwnProperty.call(tally, k) && tally[k] > 0) entries.push([k, tally[k]]);
+    entries.sort(function (x, y) { return y[1] - x[1]; });
+    if (!entries.length) return '아직 꽝 기록이 없어요.';
+    const parts = [];
+    for (let i = 0; i < Math.min(5, entries.length); i++) parts.push(entries[i][0] + ' ' + entries[i][1] + '회');
+    return '☕ 꽝 누적: ' + parts.join(' · ');
+  }
+
+  function finishMinority(res) {
+    state.phase = 'over';
+    const m = state.minority;
+    const entry = { date: todayStr(), mode: 'minority', a: m.question.a, b: m.question.b, countA: res.countA, countB: res.countB, losers: res.losers.slice(), tie: !!res.tie };
+    historyList.unshift(entry);
+    saveHistory();
+
+    if (res.tie) {
+      els.resultEmoji.textContent = '🤝';
+      els.resultTitle.textContent = res.unanimous ? '만장일치! 전원 생존' : '동점! 전원 생존';
+      els.resultSub.textContent = '「' + m.question.a + '」 vs 「' + m.question.b + '」 — ' + (res.unanimous ? '모두 같은 쪽을 골라 소수파가 없어요!' : '이번 판은 꽝 없음!');
+      playReady();
+    } else {
+      els.resultEmoji.textContent = '☕';
+      els.resultTitle.textContent = '☕ 소수파 꽝!';
+      els.resultSub.textContent = '꽝: ' + res.losers.join(', ') + ' (' + (res.minoritySide === 'A' ? m.question.a : m.question.b) + ' 선택)';
+      playBoom();
+      shakeCard(els.minorityCard);
+      vibrate([80, 50, 110]);
+      sparkBurst(els.mFxLayer, 26, ['#ff4d6d', '#ffd447', '#ff4fa3', '#ffffff'], 50, 45);
+    }
+    els.resultStats.innerHTML =
+      '<div><span>A 표</span><b>' + res.countA + '표</b></div>' +
+      '<div><span>B 표</span><b>' + res.countB + '표</b></div>' +
+      '<div><span>꽝</span><b>' + res.losers.length + '명</b></div>';
+    els.resultBest.textContent = '질문: 「' + m.question.a + '」 vs 「' + m.question.b + '」 · ' + tallySummary();
+    const lines = [];
+    lines.push('⚖️ 밸런스 게임 — 소수파 꽝 내기');
+    lines.push('질문: 「' + m.question.a + '」 vs 「' + m.question.b + '」');
+    lines.push('A ' + res.countA + '표 : B ' + res.countB + '표');
+    if (res.tie) lines.push('🤝 ' + (res.unanimous ? '만장일치' : '동점') + '! 전원 생존');
+    else lines.push('☕ 소수파 꽝: ' + res.losers.join(', '));
+    lines.push(tallySummary());
+    lines.push('👉 https://jgkim1008.github.io/mini-game/balance-bracket/');
+    state.copyText = lines.join('\n');
+    showResult('➡ 다음 문제 뽑기');
+  }
+
+  function nextMinorityQuestion() {
+    const m = state.minority;
+    if (!m) return;
+    let q = pickQuestion();
+    let guard = 0;
+    while ((q.a === m.question.a && q.b === m.question.b) && guard++ < 8) q = pickQuestion();
+    m.question = q;
+    m.choices = [];
+    m.idx = 0;
+    state.phase = 'minority';
+    state.pickSeq++;
+    els.resultOverlay.classList.add('hidden');
+    renderMinorityHandoff(false);
+  }
+
+  // ---------- result overlay ----------
+  function showResult(againLabel) {
+    els.copyOk.textContent = '';
+    els.againBtn.textContent = againLabel || '🔁 다시 하기';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+  }
+
+  function againGame() {
+    els.resultOverlay.classList.add('hidden');
+    if (state.mode === 'bracket') startBracket();
+    else if (state.mode === 'minority' && state.minority) nextMinorityQuestion();
+    else startMinority();
+  }
+
+  function backToMenu() {
+    state.phase = 'setup';
+    state.gameId++;
+    state.pickSeq++;
+    state.bracket = null;
+    state.minority = null;
+    els.resultOverlay.classList.add('hidden');
+    els.bracketCard.classList.add('hidden', 'shake');
+    els.minorityCard.classList.add('hidden', 'shake');
+    els.menuCard.classList.remove('hidden');
+    syncMenuUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () {
+          fallbackCopy(text);
+          showOk();
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.startBtn.addEventListener('click', function () {
+    if (settings.mode === 'bracket') startBracket();
+    else startMinority();
+  });
+  els.optionA.addEventListener('click', function () { onBracketPick('A'); });
+  els.optionB.addEventListener('click', function () { onBracketPick('B'); });
+  els.readyBtn.addEventListener('click', onMinorityReady);
+  els.mA.addEventListener('click', function () { onMinorityChoose('A'); });
+  els.mB.addEventListener('click', function () { onMinorityChoose('B'); });
+  els.bQuitBtn.addEventListener('click', backToMenu);
+  els.mQuitBtn.addEventListener('click', backToMenu);
+  els.copyBtn.addEventListener('click', copyResult);
+  els.againBtn.addEventListener('click', againGame);
+  els.setupBtn.addEventListener('click', backToMenu);
+
+  buildNamesGrid();
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>
