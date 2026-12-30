@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>하이로우 카드 내기 — 트럼프 카드 높다/낮다/같다 내기 & 연습</title>
+<meta name="description" content="한 폰으로 2~10명 트럼프 카드 하이로우 내기! 현재 카드를 보고 다음 카드가 높다(▲)·낮다(▼)·같다(=)를 맞히면 연속 스트릭과 함께 다음 사람에게 패스, 틀리면 탈락 또는 점수제. 52장 덱·A=1/14 토글·3D 카드 플립·1인 연습 모드까지 — 회사 점심·MT·동아리 내기용 무료 웹게임.">
+<meta name="keywords" content="하이로우 게임, 카드 내기 게임, 트럼프 카드 게임, 높다 낮다 게임, 회사 내기 게임, MT 게임, 동아리 게임, 점심 내기, 무료 웹게임, 미니게임">
+<meta property="og:title" content="🃏 하이로우 카드 내기 — 높다/낮다/같다 트럼프 내기">
+<meta property="og:description" content="2~10명 한 폰 패스 앤 플레이! 다음 카드가 높다·낮다·같다를 맞혀라. 연속 스트릭·생존자 모드·점수제·1인 연습까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/high-low/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🃏 하이로우 카드 내기 — 높다/낮다/같다 트럼프 내기">
+<meta name="twitter:description" content="2~10명 한 폰으로 트럼프 하이로우 내기! 연속 스트릭·생존자 모드·점수제·1인 연습.">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/high-low/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "하이로우 카드 내기",
+  "url": "https://jgkim1008.github.io/mini-game/high-low/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "한 폰으로 2~10명이 즐기는 트럼프 카드 하이로우 내기. 다음 카드가 높다·낮다·같다를 맞히는 회사·대학 내기용 무료 웹게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .mode-note strong { color: var(--gold); }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; font-family: inherit; line-height: 1;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-val { min-width: 54px; text-align: center; font-size: 17px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .name-input {
+    width: 100%; min-height: 42px; padding: 0 10px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+  }
+  .name-input:focus { outline: none; border-color: var(--cyan); }
+
+  .best-box {
+    margin-top: 10px; padding: 11px 12px; border-radius: 13px; text-align: center;
+    background: rgba(255, 212, 71, 0.09); border: 1px solid rgba(255, 212, 71, 0.3);
+    color: var(--gold); font-size: 12.5px; font-weight: 800; line-height: 1.7;
+  }
+  .hist-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 13px;
+    background: rgba(34, 242, 255, 0.06); border: 1px solid rgba(34, 242, 255, 0.2);
+    font-size: 12.5px; color: #c9d2ef; line-height: 1.65;
+  }
+  .hist-box .hist-title { font-weight: 900; color: var(--cyan); font-size: 12px; margin-bottom: 2px; }
+  .hist-line { padding: 1px 0; }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+  .btn:disabled, .btn.disabled { opacity: 0.42; }
+
+  .game-card { position: relative; overflow: hidden; }
+  .game-card.shake { animation: cardShake 0.42s linear; }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-9px, 3px); }
+    30% { transform: translate(8px, -4px); }
+    45% { transform: translate(-6px, 2px); }
+    60% { transform: translate(5px, -2px); }
+    80% { transform: translate(-3px, 1px); }
+  }
+  .game-card.enter { animation: cardIn 0.32s ease-out; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+  .spark { position: absolute; border-radius: 50%; animation: sparkFly 0.72s ease-out forwards; }
+  @keyframes sparkFly {
+    from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1); opacity: 0; }
+  }
+
+  .hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+  .hud-item strong.num { color: var(--gold); }
+  .hud-item strong.time { color: var(--cyan); }
+  .hud-item strong.turn { color: var(--gold); font-size: 14px; }
+
+  .status-pill {
+    margin: 10px 0 8px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 13.5px; font-weight: 900; line-height: 1.45; min-height: 44px;
+    background: rgba(34, 242, 255, 0.1); border: 1px solid rgba(34, 242, 255, 0.4); color: var(--cyan);
+  }
+  .status-pill.ok { background: rgba(163, 230, 53, 0.14); border-color: rgba(163, 230, 53, 0.55); color: var(--lime); }
+  .status-pill.fail { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.55); color: #ff8b9f; }
+  .status-pill.warn { background: rgba(255, 212, 71, 0.13); border-color: rgba(255, 212, 71, 0.5); color: var(--gold); }
+
+  .table-area { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 12px 0 4px; }
+  .card-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .card-label { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.4px; }
+  .hearts { color: var(--pink); }
+
+  .playing-card {
+    width: 112px; height: 156px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(160deg, #ffffff, #e8ecff); color: #101426;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 22px rgba(34, 242, 255, 0.18);
+    -webkit-user-select: none; user-select: none;
+  }
+  .playing-card.red { color: #e11d48; }
+  .pc-rank { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+  .pc-suit { font-size: 36px; line-height: 1.1; }
+
+  .card-flip { width: 112px; height: 156px; perspective: 900px; }
+  .flip-inner {
+    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.2, 0.85, 0.3, 1.12);
+  }
+  .card-flip.flipped .flip-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; border-radius: 16px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.35);
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
+  .face.front {
+    background:
+      repeating-linear-gradient(45deg, rgba(34, 242, 255, 0.1) 0 9px, transparent 9px 18px),
+      linear-gradient(150deg, #1b2347, #10152c);
+    font-size: 42px; color: var(--cyan); text-shadow: 0 0 18px rgba(34, 242, 255, 0.6);
+  }
+  .face.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #ffffff, #e8ecff); color: #101426;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 212, 71, 0.45);
+  }
+  .face.back.red { color: #e11d48; }
+  .arrow-hint { font-size: 26px; font-weight: 900; color: var(--muted); }
+
+  .board { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .chip {
+    display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
+    background: var(--surface2); border: 1.5px solid var(--line); font-size: 12.5px; font-weight: 800;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .chip.active { border-color: var(--gold); background: rgba(255, 212, 71, 0.16); color: var(--gold); box-shadow: 0 0 14px rgba(255, 212, 71, 0.25); }
+  .chip.out { opacity: 0.4; text-decoration: line-through; }
+  .chip .chip-val { font-size: 12px; font-weight: 900; color: var(--cyan); }
+  .chip.active .chip-val { color: var(--gold); }
+
+  .choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .choice-btn {
+    min-height: 68px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface2);
+    color: var(--ink); font-size: 17px; font-weight: 900; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    touch-action: manipulation; transition: transform 0.08s ease;
+  }
+  .choice-btn .cb-sub { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .choice-btn:active { transform: scale(0.95); }
+  .choice-btn.high { border-color: rgba(163, 230, 53, 0.6); color: var(--lime); }
+  .choice-btn.low { border-color: rgba(255, 79, 163, 0.6); color: #ff8dc4; }
+  .choice-btn.same { border-color: rgba(255, 212, 71, 0.6); color: var(--gold); }
+  .choice-btn:disabled { opacity: 0.4; }
+
+  .guide { line-height: 1.65; font-size: 13.5px; color: #c3cbe8; }
+  .guide h2 { margin: 0 0 10px; font-size: 18px; color: #fff; }
+  .guide h3 { margin: 14px 0 6px; font-size: 15px; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(5, 7, 16, 0.82); backdrop-filter: blur(5px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 24px; padding: 22px 18px 18px; text-align: center;
+    background: linear-gradient(160deg, #1a2142, #141831 60%, #1d1633);
+    border: 1.5px solid rgba(34, 242, 255, 0.45);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(34, 242, 255, 0.15);
+  }
+  .result-card.pop { animation: popIn 0.36s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 52px; line-height: 1.1; }
+  .result-title { margin-top: 4px; font-size: 24px; font-weight: 900; color: var(--gold); letter-spacing: -0.4px; word-break: keep-all; }
+  .result-sub { margin: 8px 0 12px; font-size: 14px; color: #cfd6f0; line-height: 1.55; word-break: keep-all; }
+  .result-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+  .result-stats > div {
+    display: flex; flex-direction: column; gap: 2px; padding: 8px 6px; border-radius: 12px;
+    background: rgba(31, 37, 64, 0.8); border: 1px solid var(--line);
+  }
+  .result-stats span { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 15px; font-weight: 900; color: var(--ink); word-break: keep-all; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; word-break: keep-all; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+    .names-grid { grid-template-columns: repeat(3, 1fr); }
+    .playing-card, .card-flip { width: 128px; height: 178px; }
+    .pc-rank { font-size: 54px; }
+    .pc-suit { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🃏 하이로우 카드 내기</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">현재 카드를 보고 다음 카드가 <strong>높다(▲) · 낮다(▼) · 같다(=)</strong>를 맞혀라! 맞히면 연속 스트릭과 함께 다음 사람에게 패스, 틀리면 <strong>탈락</strong> 또는 점수 실패!</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">참가 인원 (1명 = 혼자 연습)</span>
+      <div class="stepper">
+        <button id="pMinus" class="step-btn" type="button" aria-label="인원 줄이기">−</button>
+        <span class="step-val" id="pCount">4명</span>
+        <button id="pPlus" class="step-btn" type="button" aria-label="인원 늘리기">＋</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+
+    <div class="row" id="modeRow">
+      <span class="lbl">내기 방식</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-mode="survival" type="button">💀 생존자 서바이벌</button>
+        <button class="seg-btn" data-mode="score" type="button">💯 점수제</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <div class="row">
+      <span class="lbl">A 카드 값</span>
+      <div class="seg" id="aceSeg">
+        <button class="seg-btn" data-ace="1" type="button">A = 1 (최저)</button>
+        <button class="seg-btn" data-ace="14" type="button">A = 14 (최고)</button>
+      </div>
+    </div>
+    <p class="mode-note" id="aceNote"></p>
+
+    <button id="startBtn" class="btn btn-big" type="button">🃏 하이로우 시작!</button>
+    <div class="best-box" id="statsBox"></div>
+    <div class="hist-box" id="historyBox"></div>
+  </section>
+
+  <section class="card game-card hidden" id="gameCard" aria-label="하이로우 플레이">
+    <div class="fx-layer" id="fxLayer"></div>
+    <div class="hud">
+      <div class="hud-item"><span>차례</span><strong class="turn" id="turnEl">지윤</strong></div>
+      <div class="hud-item"><span>연속 스트릭</span><strong class="num" id="streakEl">0</strong></div>
+      <div class="hud-item"><span>남은 카드</span><strong class="time" id="deckEl">51장</strong></div>
+      <div class="hud-item"><span id="fourthLabel">생존</span><strong id="fourthEl">4명</strong></div>
+    </div>
+    <div class="status-pill" id="pill">높을까요? 낮을까요?</div>
+
+    <div class="table-area">
+      <div class="card-slot">
+        <div class="card-label">현재 카드</div>
+        <div class="playing-card" id="cardCurrent" data-v="0"><span class="pc-rank">?</span><span class="pc-suit">?</span></div>
+      </div>
+      <div class="arrow-hint">→</div>
+      <div class="card-slot">
+        <div class="card-label">다음 카드</div>
+        <div class="card-flip" id="cardNext" data-v="">
+          <div class="flip-inner">
+            <div class="face front">🂠</div>
+            <div class="face back" id="cardNextBack"><span class="pc-rank" id="nextRank">?</span><span class="pc-suit" id="nextSuit">?</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="choice-row">
+      <button id="btnHigh" class="choice-btn high" type="button">▲ 높다<span class="cb-sub">HIGH</span></button>
+      <button id="btnLow" class="choice-btn low" type="button">▼ 낮다<span class="cb-sub">LOW</span></button>
+      <button id="btnSame" class="choice-btn same" type="button">= 같다<span class="cb-sub">SAME</span></button>
+    </div>
+
+    <div class="board" id="boardEl"></div>
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>🃏 하이로우 카드 내기 게임 방법</h2>
+    <h3>① 기본 규칙</h3>
+    <p>1. 52장 트럼프 덱에서 카드를 한 장씩 뽑아 <strong>현재 카드</strong>와 <strong>다음 카드</strong>를 비교합니다. 같은 무늬여도 숫자만 비교해요.</p>
+    <p>2. 현재 카드를 본 뒤 <strong>▲ 높다 / ▼ 낮다 / = 같다</strong> 중 하나를 선택합니다. 같다는 같은 숫자(다른 무늬)가 나오면 정답! (확률이 낮으니 신중하게!)</p>
+    <p>3. 맞히면 <strong>연속 스트릭 +1</strong>과 함께 다음 사람에게 차례가 넘어가고, 틀리면 스트릭이 0으로 초기화됩니다.</p>
+    <h3>② 내기 방식</h3>
+    <p><strong>💀 생존자 서바이벌</strong> — 틀린 사람은 즉시 탈락! 마지막까지 살아남은 1명이 우승, <strong>가장 먼저 탈락한 사람이 꼴찌</strong>(벌칙/커피 담당)입니다.</p>
+    <p><strong>💯 점수제</strong> — 모두 <strong>5턴씩</strong> 돌아가며 도전합니다. 맞히면 <strong>현재 스트릭만큼 점수</strong>(최대 5점)를 얻고, 틀리면 0점. 총점이 가장 높은 사람이 우승! 동점이면 공동 우승이에요.</p>
+    <p><strong>🎯 혼자 연습</strong> — 참가 인원을 1명으로 줄이면 점수제 연습 모드가 됩니다. 틀려도 탈락하지 않고 계속 도전하며, <strong>최고 연속 스트릭·최고 점수</strong>가 기록됩니다.</p>
+    <h3>③ A 카드 값</h3>
+    <p>설정에서 <strong>A = 1 (최저)</strong> 또는 <strong>A = 14 (최고)</strong>를 고를 수 있습니다. J=11, Q=12, K=13은 항상 같아요.</p>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 덱이 다 떨어지면요?</strong><br>52장을 모두 쓰면 자동으로 새 덱을 섞어서 이어갑니다. 남은 카드 수는 위 HUD에 표시돼요.</p>
+    <p><strong>Q. '같다'는 언제 맞히나요?</strong><br>숫자가 같은 카드(예: K와 K)가 연속으로 나오면 정답입니다. 무늬는 상관없어요.</p>
+    <p><strong>Q. 결과를 공유하고 싶어요.</strong><br>결과 화면의 📋 결과 복사 버튼으로 카톡에 붙여넣을 수 있어요.</p>
+    <p><strong>Q. 기록은 어디에 저장되나요?</strong><br>외부 서버 없이 이 기기 브라우저(localStorage)에만 설정·최근 결과·최고 기록이 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-title" id="resultTitle">결과</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'highlow_settings_v1';
+  const LS_HIST = 'highlow_history_v1';
+  const LS_BEST = 'highlow_best_v1';
+  const URL_SELF = 'https://jgkim1008.github.io/mini-game/high-low/';
+  const DEFAULT_NAMES = ['지윤', '민수', '서연', '도윤', '하은', '지호', '수아', '준서', '예린', '태윤'];
+  const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const SUITS = ['♠', '♥', '♦', '♣'];
+  const SCORE_TURNS_PER_PLAYER = 5;
+
+  function lsGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  const defaultSettings = { players: 4, names: DEFAULT_NAMES.slice(0, 4), mode: 'survival', aceHigh: false, muted: false };
+  let settings = Object.assign({}, defaultSettings);
+  const savedSettings = lsGet(LS_SET, null);
+  if (savedSettings && typeof savedSettings === 'object') {
+    if (typeof savedSettings.players === 'number' && savedSettings.players >= 1 && savedSettings.players <= 10) settings.players = Math.floor(savedSettings.players);
+    if (Array.isArray(savedSettings.names)) settings.names = savedSettings.names.slice(0, 10);
+    if (savedSettings.mode === 'survival' || savedSettings.mode === 'score') settings.mode = savedSettings.mode;
+    if (typeof savedSettings.aceHigh === 'boolean') settings.aceHigh = savedSettings.aceHigh;
+    if (typeof savedSettings.muted === 'boolean') settings.muted = savedSettings.muted;
+  }
+  function saveSettings() { lsSet(LS_SET, settings); }
+
+  let historyList = [];
+  const savedHist = lsGet(LS_HIST, []);
+  if (Array.isArray(savedHist)) historyList = savedHist.slice(0, 20);
+
+  let best = { bestStreak: 0, bestScore: 0 };
+  const savedBest = lsGet(LS_BEST, null);
+  if (savedBest && typeof savedBest === 'object') {
+    if (typeof savedBest.bestStreak === 'number') best.bestStreak = savedBest.bestStreak;
+    if (typeof savedBest.bestScore === 'number') best.bestScore = savedBest.bestScore;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'),
+    pMinus: $('pMinus'), pPlus: $('pPlus'), pCount: $('pCount'), namesGrid: $('namesGrid'),
+    modeRow: $('modeRow'), modeSeg: $('modeSeg'), modeNote: $('modeNote'),
+    aceSeg: $('aceSeg'), aceNote: $('aceNote'),
+    startBtn: $('startBtn'), statsBox: $('statsBox'), historyBox: $('historyBox'),
+
+    gameCard: $('gameCard'), fxLayer: $('fxLayer'),
+    turnEl: $('turnEl'), streakEl: $('streakEl'), deckEl: $('deckEl'), fourthLabel: $('fourthLabel'), fourthEl: $('fourthEl'),
+    pill: $('pill'),
+    cardCurrent: $('cardCurrent'), cardNext: $('cardNext'), cardNextBack: $('cardNextBack'), nextRank: $('nextRank'), nextSuit: $('nextSuit'),
+    btnHigh: $('btnHigh'), btnLow: $('btnLow'), btnSame: $('btnSame'),
+    boardEl: $('boardEl'), quitBtn: $('quitBtn'),
+
+    resultOverlay: $('resultOverlay'), resultCard: $('resultCard'), resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'), resultSub: $('resultSub'), resultStats: $('resultStats'),
+    resultBest: $('resultBest'), copyBtn: $('copyBtn'), againBtn: $('againBtn'), setupBtn: $('setupBtn'), copyOk: $('copyOk')
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (audioCtx) return audioCtx;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    } catch (e) { audioCtx = null; }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    if (settings.muted) return;
+    const c = ensureAudio();
+    if (!c) return;
+    try {
+      if (c.state === 'suspended' && c.resume) c.resume();
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+  const PENTA = [523, 587, 659, 784, 880, 1047, 1175, 1319];
+  const sfx = {
+    flip() { tone(420, 0.06, 'triangle', 0.05); tone(620, 0.05, 'triangle', 0.04, 0.04); },
+    right(streak) {
+      const f = PENTA[Math.max(0, Math.min(PENTA.length - 1, streak - 1))];
+      tone(f, 0.14, 'triangle', 0.08);
+      if (streak >= 3) tone(f * 1.5, 0.12, 'sine', 0.05, 0.05);
+    },
+    wrong() { tone(330, 0.16, 'sawtooth', 0.07); tone(220, 0.26, 'sawtooth', 0.07, 0.1); },
+    win() { [523, 659, 784, 1047, 1318].forEach(function (f, i) { tone(f, 0.15, 'triangle', 0.08, i * 0.08); }); },
+    lose() { [392, 330, 262, 196].forEach(function (f, i) { tone(f, 0.18, 'sawtooth', 0.07, i * 0.1); }); }
+  };
+
+  // ---------- particles / fx ----------
+  function sparkBurst(n, colors, cx, cy, spread) {
+    const layer = els.fxLayer;
+    if (!layer) return;
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('span');
+      p.className = 'spark';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 26 + Math.random() * (spread || 90);
+      const col = colors[(Math.random() * colors.length) | 0];
+      p.style.left = (cx || 50) + '%';
+      p.style.top = (cy || 50) + '%';
+      p.style.background = col;
+      p.style.boxShadow = '0 0 10px ' + col;
+      p.style.width = (5 + Math.random() * 6).toFixed(0) + 'px';
+      p.style.height = p.style.width;
+      p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      p.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+      layer.appendChild(p);
+      (function (node) { setTimeout(function () { if (node.remove) node.remove(); }, 760); })(p);
+    }
+  }
+  function shakeCard() {
+    els.gameCard.classList.remove('shake');
+    void els.gameCard.offsetWidth;
+    els.gameCard.classList.add('shake');
+    setTimeout(function () { els.gameCard.classList.remove('shake'); }, 480);
+  }
+  function enter(el) {
+    if (!el) return;
+    el.classList.remove('enter');
+    void el.offsetWidth;
+    el.classList.add('enter');
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ---------- deck ----------
+  function freshDeck() {
+    const d = [];
+    for (let s = 0; s < 4; s++) {
+      for (let r = 0; r < 13; r++) d.push({ r: r, s: s });
+    }
+    for (let i = d.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+  function cardValue(c) {
+    if (!c) return 0;
+    if (c.r === 0) return settings.aceHigh ? 14 : 1;
+    return c.r + 1; // r=1(2) -> 2 ... r=9(10) -> 10 ... r=10(J)->11, 11(Q)->12, 12(K)->13
+  }
+  function isRedSuit(s) { return s === 1 || s === 2; }
+  function cardLabel(c) { return RANKS[c.r] + SUITS[c.s]; }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'menu',   // menu | play | flip | wait | result
+    mode: 'survival',
+    solo: false,
+    names: [],
+    deck: [],
+    current: null,
+    pending: null,
+    turnIdx: 0,
+    alive: [],
+    elimOrder: [],
+    scores: [],
+    streak: 0,
+    turnsDone: 0,
+    turnsTotal: 0,
+    stats: { turns: 0, correct: 0, bestStreak: 0 },
+    guessKind: '',
+    copyText: ''
+  };
+  function aliveCount() {
+    let c = 0;
+    for (let i = 0; i < state.alive.length; i++) if (state.alive[i]) c++;
+    return c;
+  }
+  function nextAliveIndex(from) {
+    const n = state.names.length;
+    for (let k = 1; k <= n; k++) {
+      const i = (from + k) % n;
+      if (state.alive[i]) return i;
+    }
+    return from;
+  }
+
+  // ---------- menu ----------
+  function syncMenuUI() {
+    els.pCount.textContent = settings.players + '명';
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    Array.prototype.forEach.call(els.modeSeg.children, function (b) {
+      b.classList.toggle('active', b.dataset.mode === settings.mode);
+    });
+    Array.prototype.forEach.call(els.aceSeg.children, function (b) {
+      b.classList.toggle('active', (b.dataset.ace === '14') === settings.aceHigh);
+    });
+    els.modeRow.classList.toggle('hidden', settings.players === 1);
+    if (settings.players === 1) {
+      els.modeNote.innerHTML = '🎯 <strong>혼자 연습 모드</strong> — 점수제로 진행! 틀려도 계속 도전하고 최고 스트릭·최고 점수를 노려보세요.';
+    } else if (settings.mode === 'survival') {
+      els.modeNote.innerHTML = '💀 <strong>생존자 서바이벌</strong> — 틀리면 즉시 탈락! 마지막 1명이 우승, 가장 먼저 탈락한 사람이 꼴찌(한 잔 쏘기).';
+    } else {
+      els.modeNote.innerHTML = '💯 <strong>점수제</strong> — 한 사람당 ' + SCORE_TURNS_PER_PLAYER + '턴씩! 맞히면 현재 스트릭만큼(최대 5점) 획득, 동점이면 공동 우승.';
+    }
+    els.aceNote.innerHTML = settings.aceHigh
+      ? 'A = <strong>14</strong> (K보다 높음) · J=11, Q=12, K=13'
+      : 'A = <strong>1</strong> (가장 낮음) · J=11, Q=12, K=13';
+    els.statsBox.innerHTML = '🔥 최고 연속 스트릭 <strong>' + best.bestStreak + '</strong> · 🏆 최고 점수 <strong>' + best.bestScore + '점</strong>';
+    renderHistory();
+  }
+  function buildNamesGrid() {
+    els.namesGrid.innerHTML = '';
+    const count = Math.min(settings.players, 10);
+    if (settings.players <= 1) { els.namesGrid.classList.add('hidden'); return; }
+    els.namesGrid.classList.remove('hidden');
+    for (let i = 0; i < count; i++) {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 10;
+      inp.className = 'name-input';
+      inp.placeholder = '참가자 ' + (i + 1);
+      inp.value = (settings.names[i] || DEFAULT_NAMES[i] || ('참가자 ' + (i + 1)));
+      inp.setAttribute('aria-label', (i + 1) + '번 참가자 이름');
+      (function (idx, input) {
+        input.addEventListener('input', function () { settings.names[idx] = input.value; });
+      })(i, inp);
+      els.namesGrid.appendChild(inp);
+    }
+  }
+  function renderHistory() {
+    const box = els.historyBox;
+    if (!historyList.length) {
+      box.innerHTML = '<div class="hist-title">최근 결과</div><div class="hist-line">아직 기록이 없어요. 첫 판을 시작해 보세요!</div>';
+      return;
+    }
+    let html = '<div class="hist-title">최근 결과 — 총 ' + historyList.length + '판</div>';
+    historyList.slice(0, 4).forEach(function (h) {
+      let stamp = '';
+      if (h.at) { const d = new Date(h.at); stamp = (d.getMonth() + 1) + '/' + d.getDate(); }
+      if (h.solo) {
+        html += '<div class="hist-line">🎯 연습 ' + h.bestScore + '점 · 최고 연속 ' + h.bestStreak + ' · ' + stamp + '</div>';
+      } else if (h.mode === 'survival') {
+        html += '<div class="hist-line">🏆 ' + escapeHtml(h.winner) + ' 우승 · 꼴찌 ' + escapeHtml(h.loser || '-') + ' · ' + stamp + '</div>';
+      } else {
+        html += '<div class="hist-line">💯 ' + escapeHtml(h.winner) + ' 우승 (' + h.bestScore + '점) · ' + h.players + '명 · ' + stamp + '</div>';
+      }
+    });
+    box.innerHTML = html;
+  }
+
+  function backToMenu() {
+    state.phase = 'menu';
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.menuCard.classList.remove('hidden');
+    els.gameCard.classList.add('hidden');
+    syncMenuUI();
+    buildNamesGrid();
+  }
+
+  // ---------- game ----------
+  function setPill(text, cls) {
+    els.pill.textContent = text;
+    els.pill.classList.remove('ok', 'fail', 'warn');
+    if (cls) els.pill.classList.add(cls);
+  }
+  function enableButtons(on) {
+    els.btnHigh.disabled = !on;
+    els.btnLow.disabled = !on;
+    els.btnSame.disabled = !on;
+  }
+  function promptText() {
+    const c = state.current;
+    const val = cardValue(c);
+    const who = state.solo ? '혼자 연습' : state.names[state.turnIdx] + ' 차례';
+    return who + ' — 현재 ' + RANKS[c.r] + ' (' + val + ') · 다음 카드는 높을까요, 낮을까요?';
+  }
+  function renderHud() {
+    els.turnEl.textContent = state.solo ? '연습' : (state.names[state.turnIdx] || '-');
+    els.streakEl.textContent = String(state.streak);
+    els.deckEl.textContent = state.deck.length + '장';
+    if (state.mode === 'survival') {
+      els.fourthLabel.textContent = '생존';
+      els.fourthEl.textContent = aliveCount() + '명';
+    } else if (state.solo) {
+      els.fourthLabel.textContent = '점수';
+      els.fourthEl.textContent = state.scores[0] + '점';
+    } else {
+      els.fourthLabel.textContent = '남은 턴';
+      els.fourthEl.textContent = Math.max(0, state.turnsTotal - state.turnsDone) + '턴';
+    }
+  }
+  function renderBoard() {
+    els.boardEl.innerHTML = '';
+    state.names.forEach(function (name, i) {
+      const chip = document.createElement('div');
+      let cls = 'chip';
+      if (state.phase !== 'result' && i === state.turnIdx && state.alive[i]) cls += ' active';
+      if (!state.alive[i]) cls += ' out';
+      chip.className = cls;
+      const nm = document.createElement('span'); nm.className = 'chip-name'; nm.textContent = name;
+      const vl = document.createElement('b'); vl.className = 'chip-val';
+      if (state.mode === 'survival') vl.textContent = state.alive[i] ? '❤️ 생존' : '💀 탈락';
+      else vl.textContent = state.scores[i] + '점';
+      chip.appendChild(nm); chip.appendChild(vl);
+      els.boardEl.appendChild(chip);
+    });
+  }
+  function renderCurrentCard(c) {
+    els.cardCurrent.dataset.v = String(cardValue(c));
+    els.cardCurrent.classList.toggle('red', isRedSuit(c.s));
+    els.cardCurrent.innerHTML = '<span class="pc-rank">' + RANKS[c.r] + '</span><span class="pc-suit">' + SUITS[c.s] + '</span>';
+  }
+  function resetNextCardBack() {
+    els.cardNext.classList.remove('flipped');
+    els.cardNext.dataset.v = '';
+    els.nextRank.textContent = '?';
+    els.nextSuit.textContent = '?';
+    els.cardNextBack.classList.remove('red');
+  }
+
+  function startGame() {
+    const names = [];
+    for (let i = 0; i < settings.players; i++) {
+      const v = (settings.names[i] || '').trim();
+      names.push(v || DEFAULT_NAMES[i] || ('참가자 ' + (i + 1)));
+    }
+    settings.names = names.slice();
+    saveSettings();
+    state.names = names;
+    state.solo = names.length === 1;
+    state.mode = (state.solo || settings.mode === 'score') ? 'score' : 'survival';
+    state.deck = freshDeck();
+    state.current = state.deck.pop();
+    state.pending = null;
+    state.turnIdx = 0;
+    state.alive = names.map(function () { return true; });
+    state.elimOrder = [];
+    state.scores = names.map(function () { return 0; });
+    state.streak = 0;
+    state.turnsDone = 0;
+    state.turnsTotal = state.solo ? 0 : names.length * SCORE_TURNS_PER_PLAYER;
+    state.stats = { turns: 0, correct: 0, bestStreak: 0 };
+    state.phase = 'play';
+    els.resultOverlay.classList.add('hidden');
+    els.menuCard.classList.add('hidden');
+    els.gameCard.classList.remove('hidden');
+    enter(els.gameCard);
+    resetNextCardBack();
+    renderCurrentCard(state.current);
+    enableButtons(true);
+    renderHud();
+    renderBoard();
+    setPill(promptText(), '');
+  }
+
+  function chooseGuess(kind) {
+    if (state.phase !== 'play') return;
+    state.phase = 'flip';
+    state.guessKind = kind;
+    enableButtons(false);
+    if (state.deck.length === 0) state.deck = freshDeck();
+    const c = state.deck.pop();
+    state.pending = c;
+    renderHud();
+    els.cardNext.dataset.v = String(cardValue(c));
+    els.nextRank.textContent = RANKS[c.r];
+    els.nextSuit.textContent = SUITS[c.s];
+    els.cardNextBack.classList.toggle('red', isRedSuit(c.s));
+    els.cardNext.classList.remove('flipped');
+    void els.cardNext.offsetWidth;
+    els.cardNext.classList.add('flipped');
+    setPill('🃏 카드를 뒤집는 중…', '');
+    sfx.flip();
+    setTimeout(function () {
+      if (state.phase === 'flip') resolveGuess();
+    }, 560);
+  }
+
+  function resolveGuess() {
+    const kind = state.guessKind;
+    const pending = state.pending;
+    const curVal = cardValue(state.current);
+    const nxtVal = cardValue(pending);
+    const actor = state.turnIdx;
+    const actorName = state.names[actor];
+    const correct = kind === 'high' ? nxtVal > curVal : (kind === 'low' ? nxtVal < curVal : nxtVal === curVal);
+    const kindWord = kind === 'high' ? '높다(▲)' : (kind === 'low' ? '낮다(▼)' : '같다(=)');
+
+    // 카드를 현재 카드로 이동
+    state.current = pending;
+    state.pending = null;
+    renderCurrentCard(pending);
+    state.stats.turns++;
+    state.turnsDone++;
+    let gain = 0;
+    const cardDesc = '다음 카드 ' + cardLabel(pending) + ' (' + nxtVal + ')';
+
+    if (correct) {
+      state.streak++;
+      if (state.streak > state.stats.bestStreak) state.stats.bestStreak = state.streak;
+      state.stats.correct++;
+      if (state.mode === 'score') {
+        gain = Math.min(state.streak, 5);
+        state.scores[actor] += gain;
+      }
+      setPill('✅ 정답! ' + cardDesc + ' · ' + kindWord + ' 적중 · 연속 ' + state.streak + ' 스트릭' + (gain ? ' (+' + gain + '점)' : ''), 'ok');
+      sfx.right(state.streak);
+      sparkBurst(26, ['#a3e635', '#22f2ff', '#ffd447'], 50, 34, 110);
+    } else {
+      state.streak = 0;
+      setPill('❌ 실패! ' + cardDesc + ' — ' + (state.mode === 'survival' ? actorName + ' 탈락!' : actorName + ' 점수 없음'), 'fail');
+      shakeCard();
+      sfx.wrong();
+      if (state.mode === 'survival') {
+        state.alive[actor] = false;
+        state.elimOrder.push(actor);
+      }
+    }
+
+    // 다음 차례
+    if (state.mode === 'survival') state.turnIdx = nextAliveIndex(actor);
+    else state.turnIdx = (actor + 1) % state.names.length;
+
+    const ended = (state.mode === 'survival' && aliveCount() <= 1) ||
+                  (state.mode === 'score' && !state.solo && state.turnsDone >= state.turnsTotal);
+    state.phase = 'wait';
+    renderHud();
+    renderBoard();
+    els.cardNext.classList.remove('flipped');
+    els.cardNext.dataset.v = '';
+
+    setTimeout(function () {
+      if (state.phase !== 'wait') return;
+      if (ended) { finishGame(); return; }
+      if (state.deck.length === 0) state.deck = freshDeck();
+      resetNextCardBack();
+      enableButtons(true);
+      state.phase = 'play';
+      renderHud();
+      renderBoard();
+      setPill(promptText(), '');
+    }, correct ? 430 : 620);
+  }
+
+  function finishGame() {
+    state.phase = 'result';
+    enableButtons(false);
+    let emoji = '🏆', title = '', sub = '', statsHtml = '', winnerText = '', loserText = '';
+    const boardText = state.names.map(function (n, i) {
+      return state.mode === 'survival' ? (n + (state.alive[i] ? ' ❤️' : ' 💀')) : (n + ' ' + state.scores[i] + '점');
+    }).join(' · ');
+    let maxScore = Math.max.apply(null, state.scores);
+    let winners = [];
+    state.names.forEach(function (n, i) { if (state.scores[i] === maxScore) winners.push(n); });
+
+    if (state.mode === 'survival') {
+      const wi = state.alive.indexOf(true);
+      const wName = wi >= 0 ? state.names[wi] : '-';
+      loserText = state.elimOrder.length ? state.names[state.elimOrder[0]] : '-';
+      winnerText = wName;
+      emoji = '🏆';
+      title = '🏆 ' + wName + ' 우승!';
+      sub = '최후의 생존자! 꼴찌는 ' + loserText + ' — 한 잔 쏘기 ☕';
+      statsHtml =
+        '<div><span>🏆 우승</span><b>' + escapeHtml(wName) + '</b></div>' +
+        '<div><span>😅 꼴찌</span><b>' + escapeHtml(loserText) + '</b></div>' +
+        '<div><span>총 턴</span><b>' + state.stats.turns + '턴</b></div>' +
+        '<div><span>최고 연속</span><b>' + state.stats.bestStreak + ' 스트릭</b></div>';
+      sfx.win();
+      sparkBurst(34, ['#ffd447', '#22f2ff', '#ff4fa3', '#a3e635'], 50, 35, 130);
+    } else if (state.solo) {
+      winnerText = state.names[0];
+      loserText = '';
+      emoji = '🎯';
+      title = '🎯 연습 종료!';
+      sub = '이번 판 ' + state.scores[0] + '점 · 최고 연속 ' + state.stats.bestStreak + ' 스트릭! 수고했어요.';
+      statsHtml =
+        '<div><span>이번 점수</span><b>' + state.scores[0] + '점</b></div>' +
+        '<div><span>최고 연속</span><b>' + state.stats.bestStreak + ' 스트릭</b></div>' +
+        '<div><span>도전 턴</span><b>' + state.stats.turns + '턴</b></div>' +
+        '<div><span>정답률</span><b>' + (state.stats.turns ? Math.round(state.stats.correct / state.stats.turns * 100) : 0) + '%</b></div>';
+      sfx.win();
+      sparkBurst(24, ['#22f2ff', '#a78bfa', '#ffd447'], 50, 35, 110);
+    } else {
+      winnerText = winners.join(', ');
+      loserText = '';
+      if (winners.length > 1) {
+        emoji = '🤝';
+        title = '🤝 공동 우승: ' + winners.join(', ') + '!';
+      } else {
+        emoji = '🏆';
+        title = '🏆 ' + winners[0] + ' 우승!';
+      }
+      sub = boardText;
+      statsHtml =
+        '<div><span>🏆 우승</span><b>' + escapeHtml(winnerText) + ' (' + maxScore + '점)</b></div>' +
+        '<div><span>총 턴</span><b>' + state.stats.turns + '턴</b></div>' +
+        '<div><span>최고 연속</span><b>' + state.stats.bestStreak + ' 스트릭</b></div>' +
+        '<div><span>정답률</span><b>' + (state.stats.turns ? Math.round(state.stats.correct / state.stats.turns * 100) : 0) + '%</b></div>';
+      sfx.win();
+      sparkBurst(30, ['#ffd447', '#22f2ff', '#ff4fa3'], 50, 35, 130);
+    }
+
+    // 최고 기록 갱신
+    if (state.stats.bestStreak > best.bestStreak) best.bestStreak = state.stats.bestStreak;
+    if (maxScore > best.bestScore) best.bestScore = maxScore;
+    lsSet(LS_BEST, best);
+
+    const entry = {
+      at: Date.now(),
+      mode: state.mode,
+      solo: state.solo,
+      players: state.names.length,
+      winner: winnerText,
+      loser: loserText,
+      scores: state.scores.slice(),
+      turns: state.stats.turns,
+      bestStreak: state.stats.bestStreak,
+      bestScore: state.solo ? state.scores[0] : maxScore
+    };
+    historyList.unshift(entry);
+    if (historyList.length > 20) historyList.length = 20;
+    lsSet(LS_HIST, historyList);
+
+    els.resultEmoji.textContent = emoji;
+    els.resultTitle.textContent = title;
+    els.resultSub.textContent = sub;
+    els.resultStats.innerHTML = statsHtml;
+    els.resultBest.textContent = '🔥 최고 연속 스트릭 ' + best.bestStreak + ' · 🏆 최고 점수 ' + best.bestScore + '점';
+
+    const lines = [];
+    lines.push('🃏 하이로우 카드 내기 결과');
+    if (state.solo) {
+      lines.push('🎯 연습 종료 — ' + state.scores[0] + '점 · 최고 연속 ' + state.stats.bestStreak);
+    } else {
+      lines.push((emoji === '🎯' ? '🎯' : (emoji === '🤝' ? '🤝' : '🏆')) + ' 우승: ' + winnerText);
+      if (state.mode === 'survival') lines.push('꼴찌: ' + loserText);
+      if (state.mode === 'score') lines.push('점수: ' + state.names.map(function (n, i) { return n + ' ' + state.scores[i] + '점'; }).join(' · '));
+      lines.push('총 ' + state.stats.turns + '턴 · 최고 연속 ' + state.stats.bestStreak + ' 스트릭');
+    }
+    lines.push('👉 ' + URL_SELF);
+    state.copyText = lines.join('\n');
+
+    els.copyOk.textContent = '';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+    renderHistory();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () { fallbackCopy(text); showOk(); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.pMinus.addEventListener('click', function () {
+    if (settings.players <= 1) return;
+    settings.players--;
+    if (!settings.names[settings.players]) settings.names[settings.players] = DEFAULT_NAMES[settings.players] || ('참가자 ' + (settings.players + 1));
+    saveSettings();
+    syncMenuUI();
+    buildNamesGrid();
+  });
+  els.pPlus.addEventListener('click', function () {
+    if (settings.players >= 10) return;
+    if (!settings.names[settings.players]) settings.names[settings.players] = DEFAULT_NAMES[settings.players] || ('참가자 ' + (settings.players + 1));
+    settings.players++;
+    saveSettings();
+    syncMenuUI();
+    buildNamesGrid();
+  });
+  els.modeSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.mode) return;
+    settings.mode = b.dataset.mode;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.aceSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.ace) return;
+    settings.aceHigh = b.dataset.ace === '14';
+    saveSettings();
+    syncMenuUI();
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    if (!settings.muted) ensureAudio();
+    saveSettings();
+    syncMenuUI();
+  });
+  els.startBtn.addEventListener('click', startGame);
+  els.btnHigh.addEventListener('click', function () { chooseGuess('high'); });
+  els.btnLow.addEventListener('click', function () { chooseGuess('low'); });
+  els.btnSame.addEventListener('click', function () { chooseGuess('same'); });
+  els.quitBtn.addEventListener('click', function () {
+    if (state.phase === 'menu') return;
+    if (state.solo && state.stats.turns > 0) {
+      state.phase = 'wait';
+      finishGame();
+    } else {
+      backToMenu();
+    }
+  });
+  els.copyBtn.addEventListener('click', copyResult);
+  els.againBtn.addEventListener('click', function () {
+    els.resultOverlay.classList.add('hidden');
+    startGame();
+  });
+  els.setupBtn.addEventListener('click', backToMenu);
+
+  buildNamesGrid();
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>

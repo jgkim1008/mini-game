@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>손가락 뽑기 룰렛 — 멀티터치 핑거 피커 내기 (꽝 뽑기·순서 정하기)</title>
+<meta name="description" content="한 폰에 2~10명이 손가락을 대고 3초만 기다리면 끝! 네온 링과 카운트다운 뒤 랜덤으로 꽝 1~3명을 뽑거나 1등~꼴찌 순서를 정하는 멀티터치 손가락 룰렛. 버튼·탭 모드도 지원 — 커피·점심 내기, 발표 순서 정하기 무료 웹게임.">
+<meta name="keywords" content="손가락 뽑기, 핑거 피커, 멀티터치 게임, 꽝 뽑기, 커피 내기 게임, 점심 내기, 순서 정하기, 회사 내기 게임, MT 게임, 파티 게임, 무료 웹게임, 미니게임">
+<meta property="og:title" content="🖐 손가락 뽑기 룰렛 — 멀티터치로 꽝 뽑기·순서 정하기">
+<meta property="og:description" content="2~10명이 한 폰에 손가락을 대고 3초! 네온 링이 터지며 꽝 1~3명 또는 1등~꼴찌 순서를 정한다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/finger-picker/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🖐 손가락 뽑기 룰렛 — 멀티터치로 꽝 뽑기·순서 정하기">
+<meta name="twitter:description" content="2~10명이 한 폰에 손가락을 대고 3초! 네온 링이 터지며 꽝 또는 순서를 정한다.">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/finger-picker/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%96%90%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "손가락 뽑기 룰렛",
+  "url": "https://jgkim1008.github.io/mini-game/finger-picker/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "한 폰에 2~10명이 손가락을 대면 3초 카운트다운 뒤 랜덤으로 꽝 또는 순서를 뽑는 멀티터치 핑거 피커. 커피·점심 내기용 무료 웹게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .mode-note strong { color: var(--gold); }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; font-family: inherit; line-height: 1;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-val { min-width: 54px; text-align: center; font-size: 17px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+  .toggle-btn {
+    min-width: 68px; min-height: 38px; padding: 0 12px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--muted); font-size: 13px; font-weight: 900; cursor: pointer; font-family: inherit;
+  }
+  .toggle-btn.active { background: var(--lime); color: #10230a; border-color: var(--lime); }
+
+  .hist-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 13px;
+    background: rgba(34, 242, 255, 0.06); border: 1px solid rgba(34, 242, 255, 0.2);
+    font-size: 12.5px; color: #c9d2ef; line-height: 1.65;
+  }
+  .hist-box .hist-title { font-weight: 900; color: var(--cyan); font-size: 12px; margin-bottom: 2px; }
+  .hist-line { padding: 1px 0; }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+  .btn:disabled, .btn.disabled { opacity: 0.42; }
+
+  .game-card { position: relative; overflow: hidden; }
+  .game-card.enter { animation: cardIn 0.32s ease-out; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .status-pill {
+    margin: 10px 0 6px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 14px; font-weight: 900; line-height: 1.4;
+    background: rgba(34, 242, 255, 0.1); border: 1px solid rgba(34, 242, 255, 0.4); color: var(--cyan);
+  }
+  .status-pill.warn { background: rgba(255, 212, 71, 0.13); border-color: rgba(255, 212, 71, 0.5); color: var(--gold); }
+  .status-pill.danger { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.55); color: #ff8b9f; }
+
+  .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .tab-btn {
+    min-height: 42px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--muted); font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { background: rgba(34, 242, 255, 0.16); color: var(--cyan); border-color: var(--cyan); }
+
+  .stage-wrap {
+    position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 56dvh;
+    border-radius: 20px; overflow: hidden; border: 1.5px solid var(--line);
+    background: radial-gradient(circle at 50% 45%, rgba(34, 242, 255, 0.08), transparent 60%), #090b15;
+    touch-action: none;
+  }
+  .stage-wrap.shake { animation: stageShake 0.42s linear; }
+  @keyframes stageShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-8px, 4px); }
+    40% { transform: translate(7px, -5px); }
+    60% { transform: translate(-5px, 3px); }
+    80% { transform: translate(3px, -2px); }
+  }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  .cd-overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; gap: 4px;
+  }
+  .cd-num {
+    font-size: 86px; font-weight: 900; line-height: 1; color: var(--gold);
+    text-shadow: 0 0 28px rgba(255, 212, 71, 0.75); font-variant-numeric: tabular-nums;
+  }
+  .cd-num.tick { animation: cdPop 0.32s ease-out; }
+  @keyframes cdPop { from { transform: scale(1.5); opacity: 0.7; } to { transform: scale(1); opacity: 1; } }
+  .cd-sub { font-size: 14px; font-weight: 900; color: var(--cyan); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+
+  .part-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 4px; }
+  .part-btn {
+    min-height: 52px; border-radius: 14px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--muted); font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .part-btn:active { transform: scale(0.93); }
+  .part-btn.on { background: var(--cyan); color: #04202a; border-color: var(--cyan); box-shadow: 0 0 16px rgba(34, 242, 255, 0.45); }
+
+  .guide { line-height: 1.65; font-size: 13.5px; color: #c3cbe8; }
+  .guide h2 { margin: 0 0 10px; font-size: 18px; color: #fff; }
+  .guide h3 { margin: 14px 0 6px; font-size: 15px; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(5, 7, 16, 0.82); backdrop-filter: blur(5px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; border-radius: 24px; padding: 22px 18px 18px; text-align: center;
+    background: linear-gradient(160deg, #1a2142, #141831 60%, #1d1633);
+    border: 1.5px solid rgba(34, 242, 255, 0.45);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(34, 242, 255, 0.15);
+  }
+  .result-card.pop { animation: popIn 0.36s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 52px; line-height: 1.1; }
+  .result-title { margin-top: 4px; font-size: 24px; font-weight: 900; color: var(--gold); letter-spacing: -0.4px; word-break: keep-all; }
+  .result-sub { margin: 8px 0 12px; font-size: 14px; color: #cfd6f0; line-height: 1.55; }
+  .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .result-stats > div {
+    display: flex; flex-direction: column; gap: 2px; padding: 8px 4px; border-radius: 12px;
+    background: rgba(31, 37, 64, 0.8); border: 1px solid var(--line);
+  }
+  .result-stats span { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 15px; font-weight: 900; color: var(--ink); word-break: keep-all; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; word-break: keep-all; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+    .stage-wrap { max-height: 62dvh; }
+    .part-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🖐 손가락 뽑기 룰렛</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">한 폰에 <strong>2~10명이 손가락을 대고</strong> 3초만 기다리면 끝! 네온 링이 터지며 <strong>꽝</strong> 또는 <strong>순서</strong>를 정해요. 버튼·탭 모드로 PC에서도 OK!</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">뽑기 모드</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-mode="loser" type="button">💥 꽝 뽑기</button>
+        <button class="seg-btn" data-mode="order" type="button">🏆 순서 정하기</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <div class="row" id="pickRow">
+      <span class="lbl">뽑을 인원 (꽝)</span>
+      <div class="stepper">
+        <button id="wMinus" class="step-btn" type="button" aria-label="뽑을 인원 줄이기">−</button>
+        <span class="step-val" id="wCount">1명</span>
+        <button id="wPlus" class="step-btn" type="button" aria-label="뽑을 인원 늘리기">＋</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="lbl">입력 방식</span>
+      <div class="seg" id="inputSeg">
+        <button class="seg-btn" data-input="touch" type="button">🖐 멀티터치</button>
+        <button class="seg-btn" data-input="button" type="button">🔢 버튼·탭</button>
+      </div>
+    </div>
+    <p class="mode-note" id="inputNote"></p>
+
+    <div class="row" id="resetRow">
+      <span class="lbl">손가락 추가/이탈 시 카운트다운 리셋</span>
+      <button id="resetToggle" class="toggle-btn" type="button" aria-pressed="true">ON</button>
+    </div>
+
+    <button id="startBtn" class="btn btn-big" type="button">🖐 손가락 뽑기 시작!</button>
+    <div class="hist-box" id="historyBox"></div>
+  </section>
+
+  <section class="card game-card hidden" id="playCard" aria-label="손가락 뽑기 플레이">
+    <div class="tab-row">
+      <button id="tabTouch" class="tab-btn active" type="button">🖐 멀티터치</button>
+      <button id="tabButton" class="tab-btn" type="button">🔢 버튼·탭</button>
+    </div>
+
+    <div id="touchPane">
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" aria-label="손가락을 대는 화면"></canvas>
+        <div class="cd-overlay">
+          <div class="cd-num" id="cdEl"></div>
+          <div class="cd-sub" id="cdSub"></div>
+        </div>
+      </div>
+      <div class="status-pill" id="touchHint">2명 이상 손가락을 화면에 대고 있어요!</div>
+      <p class="mode-note" id="touchSub">손가락을 대면 번호가 붙고, 3초 카운트다운 뒤 자동으로 뽑혀요. 손가락을 떼면 번호가 사라져요.</p>
+    </div>
+
+    <div id="buttonPane" class="hidden">
+      <div class="status-pill" id="btnHint">참가자 번호를 눌러 2명 이상 올리세요</div>
+      <div class="part-grid" id="partGrid"></div>
+      <button id="drawBtn" class="btn btn-big" type="button" disabled>🎲 즉시 뽑기!</button>
+      <p class="mode-note" id="btnSub">번호를 탭해서 참가자를 올리고, 다 올렸으면 '즉시 뽑기'를 누르세요. 데스크톱·혼자 테스트용!</p>
+    </div>
+
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>🖐 손가락 뽑기 룰렛 게임 방법</h2>
+    <h3>① 멀티터치 모드 (여럿이 한 폰에)</h3>
+    <p>1. 뽑기 모드(<strong>꽝 뽑기</strong> / <strong>순서 정하기</strong>)와 꽝 인원(1~3명)을 고르고 시작합니다.</p>
+    <p>2. 폰을 테이블 가운데 두고, 참가자 2~10명이 <strong>각자 손가락 하나씩</strong> 화면에 댑니다. 손가락마다 네온 링과 <strong>참가 번호</strong>가 표시돼요.</p>
+    <p>3. 손가락이 2개 이상 올라오면 <strong>3초 카운트다운</strong>이 시작됩니다. 손가락을 추가하거나 떼면 ('리셋 ON'일 때) 카운트다운이 처음부터 다시 시작돼요.</p>
+    <p>4. 카운트다운이 끝나면 <strong>꽝 뽑기</strong>는 무작위로 꽝 1~3명을, <strong>순서 정하기</strong>는 1등~꼴찌까지 전체 순서를 정해 폭발 파티클과 함께 발표합니다.</p>
+    <h3>② 버튼·탭 모드 (PC·혼자 테스트용)</h3>
+    <p>1. 화면 위 <strong>🔢 버튼·탭</strong> 탭을 누르면 참가자 1~10번 버튼이 나옵니다. 번호를 탭해서 참가자를 올리고 내릴 수 있어요.</p>
+    <p>2. 2명 이상 올렸으면 <strong>🎲 즉시 뽑기!</strong> 버튼이 활성화됩니다. 누르면 바로 결과가 나와요.</p>
+    <p>3. 결과는 <strong>📋 결과 복사</strong>로 카톡에 공유하고, 설정과 최근 결과는 이 기기(localStorage)에 저장됩니다.</p>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 손가락이 너무 많으면 어떻게 되나요?</strong><br>최대 10명까지 번호가 붙습니다. 11번째 손가락부터는 무시돼요.</p>
+    <p><strong>Q. 카운트다운 중에 손을 뗐다 다시 대면요?</strong><br>'리셋 ON'이면 3초가 처음부터 다시 시작됩니다. '리셋 OFF'면 남은 시간이 계속 흘러가고, 0초가 되는 순간 화면에 닿아 있는 손가락만 뽑혀요.</p>
+    <p><strong>Q. 꽝을 3명 뽑기로 했는데 2명만 있으면요?</strong><br>아무도 남지 않으면 안 되니까 최대 인원수 − 1명까지만 뽑아요.</p>
+    <p><strong>Q. 소리가 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 음소거할 수 있습니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="뽑기 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">💥</div>
+    <div class="result-title" id="resultTitle">결과</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'finger_settings_v1';
+  const LS_HIST = 'finger_history_v1';
+  const URL_SELF = 'https://jgkim1008.github.io/mini-game/finger-picker/';
+  const COLORS = ['#22f2ff', '#ff4fa3', '#ffd447', '#a3e635', '#a78bfa', '#ff8a3d', '#3dd6ff', '#ff6b85', '#b6f45c', '#e0a3ff'];
+  const MAX_FINGERS = 10;
+
+  function lsGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  const defaultSettings = { mode: 'loser', pick: 1, input: 'touch', resetOnChange: true, muted: false };
+  let settings = Object.assign({}, defaultSettings);
+  const savedSettings = lsGet(LS_SET, null);
+  if (savedSettings && typeof savedSettings === 'object') {
+    if (savedSettings.mode === 'loser' || savedSettings.mode === 'order') settings.mode = savedSettings.mode;
+    if (typeof savedSettings.pick === 'number' && savedSettings.pick >= 1 && savedSettings.pick <= 3) settings.pick = Math.floor(savedSettings.pick);
+    if (savedSettings.input === 'touch' || savedSettings.input === 'button') settings.input = savedSettings.input;
+    if (typeof savedSettings.resetOnChange === 'boolean') settings.resetOnChange = savedSettings.resetOnChange;
+    if (typeof savedSettings.muted === 'boolean') settings.muted = savedSettings.muted;
+  }
+  function saveSettings() { lsSet(LS_SET, settings); }
+
+  let historyList = [];
+  const savedHist = lsGet(LS_HIST, []);
+  if (Array.isArray(savedHist)) historyList = savedHist.slice(0, 20);
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'), modeSeg: $('modeSeg'), modeNote: $('modeNote'),
+    pickRow: $('pickRow'), wMinus: $('wMinus'), wPlus: $('wPlus'), wCount: $('wCount'),
+    inputSeg: $('inputSeg'), inputNote: $('inputNote'),
+    resetRow: $('resetRow'), resetToggle: $('resetToggle'),
+    startBtn: $('startBtn'), historyBox: $('historyBox'),
+
+    playCard: $('playCard'), tabTouch: $('tabTouch'), tabButton: $('tabButton'),
+    touchPane: $('touchPane'), buttonPane: $('buttonPane'),
+    stageWrap: $('stageWrap'), stage: $('stage'),
+    cdEl: $('cdEl'), cdSub: $('cdSub'), touchHint: $('touchHint'), touchSub: $('touchSub'),
+    btnHint: $('btnHint'), partGrid: $('partGrid'), drawBtn: $('drawBtn'), btnSub: $('btnSub'),
+    quitBtn: $('quitBtn'),
+
+    resultOverlay: $('resultOverlay'), resultCard: $('resultCard'), resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'), resultSub: $('resultSub'), resultStats: $('resultStats'),
+    resultBest: $('resultBest'), copyBtn: $('copyBtn'), againBtn: $('againBtn'), setupBtn: $('setupBtn'), copyOk: $('copyOk')
+  };
+  const ctx = els.stage && els.stage.getContext ? els.stage.getContext('2d') : null;
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (audioCtx) return audioCtx;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    } catch (e) { audioCtx = null; }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    if (settings.muted) return;
+    const c = ensureAudio();
+    if (!c) return;
+    try {
+      if (c.state === 'suspended' && c.resume) c.resume();
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+  function slide(f1, f2, dur, type, vol, delay) {
+    if (settings.muted) return;
+    const c = ensureAudio();
+    if (!c) return;
+    try {
+      if (c.state === 'suspended' && c.resume) c.resume();
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sawtooth';
+      osc.frequency.setValueAtTime(f1, t0);
+      if (osc.frequency.exponentialRampToValueAtTime) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t0 + dur);
+      g.gain.setValueAtTime(vol || 0.08, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  const sfx = {
+    tick(n) { tone(520 + (3 - n) * 90, 0.09, 'square', 0.06); },
+    go() { tone(1046, 0.16, 'triangle', 0.09); tone(1318, 0.2, 'triangle', 0.07, 0.05); },
+    boom() { slide(220, 40, 0.45, 'sawtooth', 0.12); tone(110, 0.3, 'square', 0.06, 0.05); },
+    order() { [523, 659, 784, 1047, 1318].forEach((f, i) => tone(f, 0.14, 'triangle', 0.07, i * 0.07)); },
+    pick() { tone(880, 0.08, 'square', 0.05); }
+  };
+
+  // ---------- state ----------
+  const state = {
+    phase: 'menu',   // menu | idle | countdown | reveal | result | button
+    input: 'touch',
+    fingers: [],
+    cdEnd: 0,
+    cdShown: 0,
+    winIds: [],
+    dimIds: [],
+    parts: [],
+    result: null,
+    copyText: '',
+    btnSel: [],
+    w: 360, h: 560,
+    looping: false,
+    rafId: 0,
+    lastTouchAt: -99999
+  };
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ---------- menu ----------
+  function renderHistory() {
+    const box = els.historyBox;
+    if (!historyList.length) {
+      box.innerHTML = '<div class="hist-title">최근 결과</div><div class="hist-line">아직 뽑기 기록이 없어요. 첫 뽑기를 시작해 보세요!</div>';
+      return;
+    }
+    let html = '<div class="hist-title">최근 결과 — 총 ' + historyList.length + '판</div>';
+    historyList.slice(0, 4).forEach(function (h) {
+      const when = h.at ? new Date(h.at) : null;
+      const stamp = when ? (when.getMonth() + 1) + '/' + when.getDate() : '';
+      if (h.mode === 'order') {
+        html += '<div class="hist-line">🏆 순서: ' + escapeHtml(h.order.join(' → ')) + '번 (' + h.total + '명) · ' + stamp + '</div>';
+      } else {
+        html += '<div class="hist-line">💥 꽝: ' + escapeHtml(h.picked.join(', ')) + '번 (' + h.total + '명 중 ' + h.picked.length + '명) · ' + stamp + '</div>';
+      }
+    });
+    box.innerHTML = html;
+  }
+  function syncMenuUI() {
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    Array.prototype.forEach.call(els.modeSeg.children, function (b) {
+      b.classList.toggle('active', b.dataset.mode === settings.mode);
+    });
+    Array.prototype.forEach.call(els.inputSeg.children, function (b) {
+      b.classList.toggle('active', b.dataset.input === settings.input);
+    });
+    els.wCount.textContent = settings.pick + '명';
+    els.pickRow.classList.toggle('hidden', settings.mode === 'order');
+    els.resetRow.classList.toggle('hidden', settings.input !== 'touch');
+    els.resetToggle.textContent = settings.resetOnChange ? 'ON' : 'OFF';
+    els.resetToggle.classList.toggle('active', settings.resetOnChange);
+    els.resetToggle.setAttribute('aria-pressed', settings.resetOnChange ? 'true' : 'false');
+    if (settings.mode === 'loser') {
+      els.modeNote.innerHTML = '💥 <strong>꽝 뽑기</strong> — 무작위로 꽝 ' + settings.pick + '명을 뽑아요. 뽑힌 사람이 커피·점심 등을 쏩니다!';
+    } else {
+      els.modeNote.innerHTML = '🏆 <strong>순서 정하기</strong> — 참가자 전원의 <strong>1등~꼴찌 순서</strong>를 한 번에 정해요. 발표 순서·릴레이 순서로 딱!';
+    }
+    if (settings.input === 'touch') {
+      els.inputNote.innerHTML = '🖐 <strong>멀티터치</strong> — 여러 명이 한 폰 화면에 손가락을 대고 3초 뒤 자동 뽑기. (모바일·태블릿)';
+    } else {
+      els.inputNote.innerHTML = '🔢 <strong>버튼·탭</strong> — 참가자 번호 버튼을 눌러 올리고 즉시 뽑기. (데스크톱·혼자 테스트용)';
+    }
+    renderHistory();
+  }
+
+  function enter(el) {
+    if (!el) return;
+    el.classList.remove('enter');
+    void el.offsetWidth;
+    el.classList.add('enter');
+  }
+  function shakeStage() {
+    els.stageWrap.classList.remove('shake');
+    void els.stageWrap.offsetWidth;
+    els.stageWrap.classList.add('shake');
+    setTimeout(function () { els.stageWrap.classList.remove('shake'); }, 480);
+  }
+
+  // ---------- canvas sizing ----------
+  function resizeStage() {
+    if (!els.stage) return;
+    let rect;
+    try { rect = els.stage.getBoundingClientRect(); } catch (e) { rect = null; }
+    const w = Math.max(200, Math.round(rect && rect.width ? rect.width : 360));
+    const h = Math.max(260, Math.round(rect && rect.height ? rect.height : 560));
+    state.w = w;
+    state.h = h;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (els.stage.width !== pw) els.stage.width = pw;
+    if (els.stage.height !== ph) els.stage.height = ph;
+    if (ctx && ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function toLocal(clientX, clientY) {
+    let rect = { left: 0, top: 0 };
+    try { rect = els.stage.getBoundingClientRect(); } catch (e) {}
+    return { x: (clientX || 0) - (rect.left || 0), y: (clientY || 0) - (rect.top || 0) };
+  }
+
+  // ---------- flow ----------
+  function backToMenu() {
+    state.phase = 'menu';
+    state.looping = false;
+    cancelAnimationFrame(state.rafId);
+    state.fingers = [];
+    state.cdShown = 0;
+    els.cdEl.textContent = '';
+    els.cdSub.textContent = '';
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    els.menuCard.classList.remove('hidden');
+    els.playCard.classList.add('hidden');
+    syncMenuUI();
+  }
+
+  function startGame() {
+    state.input = settings.input;
+    state.fingers = [];
+    state.parts = [];
+    state.winIds = [];
+    state.dimIds = [];
+    state.cdShown = 0;
+    state.btnSel = [];
+    els.cdEl.textContent = '';
+    els.cdSub.textContent = '';
+    els.resultOverlay.classList.add('hidden');
+    els.menuCard.classList.add('hidden');
+    els.playCard.classList.remove('hidden');
+    enter(els.playCard);
+    setInput(state.input);
+    if (state.input === 'touch') {
+      state.phase = 'idle';
+      updateTouchHint();
+    } else {
+      state.phase = 'button';
+      renderPartGrid();
+      updateBtnHint();
+    }
+    state.looping = true;
+    cancelAnimationFrame(state.rafId);
+    state.rafId = requestAnimationFrame(frame);
+  }
+
+  function setInput(input) {
+    state.input = input;
+    settings.input = input;
+    saveSettings();
+    els.tabTouch.classList.toggle('active', input === 'touch');
+    els.tabButton.classList.toggle('active', input === 'button');
+    els.touchPane.classList.toggle('hidden', input !== 'touch');
+    els.buttonPane.classList.toggle('hidden', input !== 'button');
+    if (input === 'touch') {
+      state.fingers = [];
+      state.cdShown = 0;
+      state.winIds = [];
+      els.cdEl.textContent = '';
+      els.cdSub.textContent = '';
+      state.phase = 'idle';
+      resizeStage();
+      updateTouchHint();
+    } else {
+      state.winIds = [];
+      els.cdEl.textContent = '';
+      els.cdSub.textContent = '';
+      state.phase = 'button';
+      renderPartGrid();
+      updateBtnHint();
+    }
+  }
+
+  function updateTouchHint() {
+    const n = state.fingers.length;
+    if (state.phase === 'countdown') {
+      els.touchHint.classList.add('warn');
+      els.touchHint.classList.remove('danger');
+      els.touchHint.textContent = '🔥 ' + n + '명 손가락 감지! 카운트다운 중… 손을 떼지 마세요!';
+    } else if (state.phase === 'reveal' || state.phase === 'result') {
+      els.touchHint.classList.remove('warn');
+      els.touchHint.classList.add('danger');
+      els.touchHint.textContent = '💥 뽑기 발표!';
+    } else {
+      els.touchHint.classList.remove('warn', 'danger');
+      if (n === 0) els.touchHint.textContent = '2명 이상 손가락을 화면에 대고 있어요!';
+      else if (n === 1) els.touchHint.textContent = '1명 감지 — 한 명 더 손가락을 대세요!';
+      else els.touchHint.textContent = n + '명 감지!';
+    }
+  }
+
+  function startCountdown() {
+    state.phase = 'countdown';
+    state.cdEnd = performance.now() + 3000;
+    state.cdShown = 3;
+    state.winIds = [];
+    state.dimIds = [];
+    els.cdEl.textContent = '3';
+    els.cdSub.textContent = '손가락 고정!';
+    els.cdEl.classList.remove('tick');
+    void els.cdEl.offsetWidth;
+    els.cdEl.classList.add('tick');
+    sfx.tick(3);
+    updateTouchHint();
+  }
+  function cancelCountdown() {
+    if (state.phase !== 'countdown') return;
+    state.phase = 'idle';
+    state.cdShown = 0;
+    els.cdEl.textContent = '';
+    els.cdSub.textContent = '';
+    updateTouchHint();
+  }
+
+  // ---------- touch sync ----------
+  function applyFingerList(list) {
+    const prevIds = state.fingers.map(function (f) { return f.id; }).join(',');
+    const next = [];
+    const maxN = Math.min(list.length, MAX_FINGERS);
+    for (let i = 0; i < maxN; i++) {
+      const t = list[i];
+      const id = (t.identifier !== undefined && t.identifier !== null) ? t.identifier : ('t' + i);
+      const pos = toLocal(t.clientX, t.clientY);
+      let ex = null;
+      for (let k = 0; k < state.fingers.length; k++) if (state.fingers[k].id === id) ex = state.fingers[k];
+      next.push({ id: id, x: pos.x, y: pos.y, color: ex ? ex.color : COLORS[next.length % COLORS.length], press: ex ? ex.press : performance.now(), pulse: ex ? ex.pulse : Math.random() * 6.28 });
+    }
+    state.fingers = next;
+    const ids = next.map(function (f) { return f.id; }).join(',');
+    if (state.phase === 'idle' || state.phase === 'countdown') {
+      if (next.length >= 2) {
+        if (state.phase === 'idle') startCountdown();
+        else if (ids !== prevIds) {
+          if (settings.resetOnChange) startCountdown();
+          else updateTouchHint();
+        }
+      } else if (state.phase === 'countdown') {
+        cancelCountdown();
+      } else {
+        updateTouchHint();
+      }
+    }
+  }
+  function onTouchEvent(e) {
+    state.lastTouchAt = performance.now();
+    if (e.preventDefault) e.preventDefault();
+    if (state.input !== 'touch') return;
+    if (state.phase !== 'idle' && state.phase !== 'countdown') return;
+    const list = [];
+    const src = e.touches || [];
+    for (let i = 0; i < src.length; i++) list.push(src[i]);
+    applyFingerList(list);
+  }
+  function onMouseDown(e) {
+    if (performance.now() - state.lastTouchAt < 1000) return;
+    if (state.input !== 'touch' || (state.phase !== 'idle' && state.phase !== 'countdown')) return;
+    state.mouseDown = true;
+    applyFingerList([{ identifier: 'mouse', clientX: e.clientX, clientY: e.clientY }]);
+  }
+  function onMouseMove(e) {
+    if (!state.mouseDown) return;
+    if (state.input !== 'touch' || (state.phase !== 'idle' && state.phase !== 'countdown')) return;
+    applyFingerList([{ identifier: 'mouse', clientX: e.clientX, clientY: e.clientY }]);
+  }
+  function onMouseUp() {
+    if (!state.mouseDown) return;
+    state.mouseDown = false;
+    if (state.input !== 'touch' || (state.phase !== 'idle' && state.phase !== 'countdown')) return;
+    applyFingerList([]);
+  }
+
+  // ---------- button mode ----------
+  function renderPartGrid() {
+    els.partGrid.innerHTML = '';
+    for (let n = 1; n <= 10; n++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'part-btn' + (state.btnSel.indexOf(n) >= 0 ? ' on' : '');
+      b.textContent = String(n);
+      b.dataset.num = String(n);
+      b.setAttribute('aria-label', '참가자 ' + n + '번');
+      (function (num) {
+        b.addEventListener('click', function () { togglePart(num); });
+      })(n);
+      els.partGrid.appendChild(b);
+    }
+  }
+  function togglePart(num) {
+    const i = state.btnSel.indexOf(num);
+    if (i >= 0) state.btnSel.splice(i, 1);
+    else state.btnSel.push(num);
+    state.btnSel.sort(function (a, b) { return a - b; });
+    Array.prototype.forEach.call(els.partGrid.children, function (b) {
+      b.classList.toggle('on', state.btnSel.indexOf(Number(b.dataset.num)) >= 0);
+    });
+    sfx.pick();
+    updateBtnHint();
+  }
+  function updateBtnHint() {
+    const n = state.btnSel.length;
+    els.drawBtn.disabled = n < 2 || state.phase !== 'button';
+    els.btnHint.classList.remove('warn', 'danger');
+    if (n === 0) els.btnHint.textContent = '참가자 번호를 눌러 2명 이상 올리세요';
+    else if (n === 1) els.btnHint.textContent = '1명 선택됨 — 한 명 더 눌러주세요!';
+    else els.btnHint.textContent = n + '명 선택됨: ' + state.btnSel.join(', ') + '번';
+  }
+
+  // ---------- draw ----------
+  function executeDraw(source) {
+    if (state.phase === 'reveal' || state.phase === 'result') return;
+    let labels = [];
+    let fingerItems = null;
+    if (source === 'touch') {
+      if (state.fingers.length < 2) { cancelCountdown(); return; }
+      fingerItems = state.fingers.slice(0, MAX_FINGERS);
+      labels = fingerItems.map(function (_, i) { return i + 1; });
+    } else {
+      if (state.btnSel.length < 2) return;
+      labels = state.btnSel.slice();
+    }
+    const n = labels.length;
+    const mode = settings.mode;
+    let picked = [];
+    let order = [];
+    let winLabels = [];
+    if (mode === 'loser') {
+      const count = Math.max(1, Math.min(settings.pick, n - 1));
+      picked = shuffle(labels).slice(0, count);
+      winLabels = picked.slice();
+    } else {
+      order = shuffle(labels);
+      winLabels = [order[0], order[order.length - 1]];
+    }
+    // 어떤 손가락이 당첨인지
+    state.winIds = [];
+    state.dimIds = [];
+    if (source === 'touch' && fingerItems) {
+      for (let i = 0; i < fingerItems.length; i++) {
+        const lab = i + 1;
+        if (winLabels.indexOf(lab) >= 0) state.winIds.push(fingerItems[i].id);
+        else state.dimIds.push(fingerItems[i].id);
+      }
+    }
+    const entry = {
+      at: Date.now(),
+      mode: mode,
+      total: n,
+      picked: picked.slice(),
+      order: order.slice(),
+      source: source
+    };
+    state.result = entry;
+    historyList.unshift(entry);
+    if (historyList.length > 20) historyList.length = 20;
+    lsSet(LS_HIST, historyList);
+
+    // 파티클 & 연출
+    if (source === 'touch' && fingerItems) {
+      for (let i = 0; i < fingerItems.length; i++) {
+        const lab = i + 1;
+        if (winLabels.indexOf(lab) >= 0) spawnBurst(fingerItems[i].x, fingerItems[i].y, i === 0 ? '#ffd447' : COLORS[i % COLORS.length], 34);
+      }
+    } else {
+      spawnBurst(state.w / 2, state.h / 2, mode === 'order' ? '#ffd447' : '#ff4fa3', 60);
+    }
+    shakeStage();
+    if (mode === 'order') sfx.order(); else sfx.boom();
+    state.phase = 'reveal';
+    els.cdEl.textContent = mode === 'order' ? '🏆' : '💥';
+    els.cdEl.classList.remove('tick');
+    void els.cdEl.offsetWidth;
+    els.cdEl.classList.add('tick');
+    els.cdSub.textContent = '발표!';
+    updateTouchHint();
+    setTimeout(function () {
+      if (state.phase === 'reveal') showResult();
+    }, 760);
+  }
+
+  function showResult() {
+    state.phase = 'result';
+    const r = state.result;
+    if (!r) return;
+    let emoji = '💥', title = '', sub = '', statsHtml = '', best = '', copyLines = [];
+    if (r.mode === 'loser') {
+      emoji = '💥';
+      title = (r.picked.length === 1) ? ('💥 ' + r.picked[0] + '번 꽝!') : ('💥 꽝: ' + r.picked.join(', ') + '번!');
+      sub = r.picked.length === 1
+        ? r.picked[0] + '번 참가자가 꽝! 오늘 커피는 이 분이 쏩니다 ☕'
+        : r.picked.join(', ') + '번 참가자가 꽝! 오늘 커피는 이 분들이 쏩니다 ☕';
+      statsHtml =
+        '<div><span>꽝 당첨</span><b>' + r.picked.join(', ') + '번</b></div>' +
+        '<div><span>참가 인원</span><b>' + r.total + '명</b></div>' +
+        '<div><span>모드</span><b>꽝 뽑기</b></div>';
+      best = '전체 번호: ' + Array.from({ length: r.total }, function (_, i) { return i + 1; }).join(', ') + '번';
+      copyLines.push('🖐 손가락 뽑기 룰렛 — 꽝 뽑기');
+      copyLines.push('💥 꽝: ' + r.picked.join(', ') + '번');
+      copyLines.push('참가: ' + r.total + '명');
+    } else {
+      emoji = '🏆';
+      title = '🥇 1등: ' + r.order[0] + '번!';
+      sub = '순서가 정해졌어요! 아래 순서대로 진행하세요 🎉';
+      statsHtml =
+        '<div><span>🥇 1등</span><b>' + r.order[0] + '번</b></div>' +
+        '<div><span>😅 꼴찌</span><b>' + r.order[r.order.length - 1] + '번</b></div>' +
+        '<div><span>참가 인원</span><b>' + r.total + '명</b></div>';
+      best = '전체 순서: ' + r.order.join(' → ') + '번';
+      copyLines.push('🖐 손가락 뽑기 룰렛 — 순서 정하기');
+      copyLines.push('🥇 1등: ' + r.order[0] + '번');
+      copyLines.push('전체 순서: ' + r.order.join(' → ') + '번');
+    }
+    copyLines.push('참가: ' + r.total + '명');
+    copyLines.push('👉 ' + URL_SELF);
+    state.copyText = copyLines.join('\n');
+    els.resultEmoji.textContent = emoji;
+    els.resultTitle.textContent = title;
+    els.resultSub.textContent = sub;
+    els.resultStats.innerHTML = statsHtml;
+    els.resultBest.textContent = best;
+    els.copyOk.textContent = '';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+    renderHistory();
+  }
+
+  function againDraw() {
+    els.resultOverlay.classList.add('hidden');
+    state.winIds = [];
+    state.dimIds = [];
+    state.parts = [];
+    els.cdEl.textContent = '';
+    els.cdSub.textContent = '';
+    if (state.input === 'touch') {
+      state.fingers = [];
+      state.cdShown = 0;
+      state.phase = 'idle';
+      updateTouchHint();
+      resizeStage();
+    } else {
+      state.phase = 'button';
+      updateBtnHint();
+    }
+  }
+
+  // ---------- particles ----------
+  function spawnBurst(x, y, color, count) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = 60 + Math.random() * 260;
+      state.parts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        life: 0, max: 0.5 + Math.random() * 0.5,
+        color: (Math.random() < 0.35 ? '#ffffff' : color),
+        size: 2 + Math.random() * 4
+      });
+    }
+  }
+  function stepParticles(dt) {
+    for (let i = state.parts.length - 1; i >= 0; i--) {
+      const p = state.parts[i];
+      p.life += dt;
+      if (p.life >= p.max) { state.parts.splice(i, 1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.96;
+      p.vy = p.vy * 0.96 + 180 * dt;
+    }
+  }
+
+  // ---------- render loop ----------
+  let lastFrameAt = 0;
+  function frame(ts) {
+    if (!state.looping) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0, (now - (lastFrameAt || now)) / 1000));
+    lastFrameAt = now;
+    if (state.input === 'touch') {
+      if (state.phase === 'countdown') {
+        const remain = Math.max(0, state.cdEnd - now);
+        const shown = Math.ceil(remain / 1000);
+        if (shown !== state.cdShown && shown > 0) {
+          state.cdShown = shown;
+          els.cdEl.textContent = String(shown);
+          els.cdSub.textContent = '손가락 고정!';
+          els.cdEl.classList.remove('tick');
+          void els.cdEl.offsetWidth;
+          els.cdEl.classList.add('tick');
+          sfx.tick(shown);
+        }
+        if (remain <= 0) {
+          sfx.go();
+          executeDraw('touch');
+        }
+      }
+      stepParticles(dt);
+      drawStage(now);
+    } else if (state.phase === 'reveal' || state.phase === 'result') {
+      stepParticles(dt);
+      drawStage(now);
+    }
+    state.rafId = requestAnimationFrame(frame);
+  }
+
+  function drawStage(now) {
+    if (!ctx) return;
+    const w = state.w, h = state.h;
+    ctx.clearRect(0, 0, w, h);
+    // 배경 은은한 링
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    ctx.strokeStyle = 'rgba(34,242,255,0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.36, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 카운트다운 진행 아크
+    if (state.phase === 'countdown') {
+      const remain = Math.max(0, state.cdEnd - now);
+      const frac = Math.min(1, remain / 3000);
+      ctx.save();
+      ctx.strokeStyle = '#ffd447';
+      ctx.lineWidth = 5;
+      ctx.globalAlpha = 0.8;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.36, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 손가락 링
+    for (let i = 0; i < state.fingers.length; i++) {
+      const f = state.fingers[i];
+      const label = i + 1;
+      const isWin = state.winIds.indexOf(f.id) >= 0;
+      const isDim = state.dimIds.indexOf(f.id) >= 0;
+      const pulse = Math.sin(now * 0.006 + f.pulse) * 4;
+      let color = f.color;
+      if (isWin) color = '#ffd447';
+      let r = 46 + pulse + (isWin ? 8 : 0);
+      if (state.phase === 'idle' || state.phase === 'countdown') r *= 1;
+      ctx.save();
+      ctx.globalAlpha = isDim ? 0.22 : 1;
+      ctx.shadowBlur = isWin ? 36 : 22;
+      ctx.shadowColor = color;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = isWin ? 8 : 6;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = isDim ? 0.08 : 0.2;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = isDim ? 0.3 : 1;
+      ctx.fillStyle = '#f3f6ff';
+      ctx.font = '900 28px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(isWin ? '★' + label : String(label), f.x, f.y);
+      ctx.restore();
+    }
+
+    // 아무 손가락이 없을 때 안내
+    if (state.phase === 'idle' && state.fingers.length === 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.8;
+      ctx.fillStyle = '#98a2c8';
+      ctx.font = '800 18px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('👆 여기에 손가락을 대세요', w / 2, h / 2 - 14);
+      ctx.font = '700 14px -apple-system, sans-serif';
+      ctx.globalAlpha = 0.55;
+      ctx.fillText('2명 이상 대면 3초 뒤 자동으로 뽑혀요', w / 2, h / 2 + 16);
+      ctx.restore();
+    }
+
+    // 파티클
+    for (let i = 0; i < state.parts.length; i++) {
+      const p = state.parts[i];
+      const a = 1 - p.life / p.max;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, a);
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () { fallbackCopy(text); showOk(); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.modeSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.mode) return;
+    settings.mode = b.dataset.mode;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.inputSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.input) return;
+    settings.input = b.dataset.input;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.wMinus.addEventListener('click', function () {
+    if (settings.pick <= 1) return;
+    settings.pick--;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.wPlus.addEventListener('click', function () {
+    if (settings.pick >= 3) return;
+    settings.pick++;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.resetToggle.addEventListener('click', function () {
+    settings.resetOnChange = !settings.resetOnChange;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    if (!settings.muted) ensureAudio();
+    saveSettings();
+    syncMenuUI();
+  });
+  els.startBtn.addEventListener('click', startGame);
+  els.tabTouch.addEventListener('click', function () { setInput('touch'); });
+  els.tabButton.addEventListener('click', function () { setInput('button'); });
+  els.drawBtn.addEventListener('click', function () { executeDraw('button'); });
+  els.quitBtn.addEventListener('click', backToMenu);
+  els.copyBtn.addEventListener('click', copyResult);
+  els.againBtn.addEventListener('click', againDraw);
+  els.setupBtn.addEventListener('click', backToMenu);
+
+  els.stage.addEventListener('touchstart', onTouchEvent, { passive: false });
+  els.stage.addEventListener('touchmove', onTouchEvent, { passive: false });
+  els.stage.addEventListener('touchend', onTouchEvent, { passive: false });
+  els.stage.addEventListener('touchcancel', onTouchEvent, { passive: false });
+  els.stage.addEventListener('mousedown', onMouseDown);
+  els.stage.addEventListener('mousemove', onMouseMove);
+  els.stage.addEventListener('mouseup', onMouseUp);
+  els.stage.addEventListener('mouseleave', onMouseUp);
+  if (window.addEventListener) {
+    window.addEventListener('resize', function () {
+      if (state.input === 'touch' && !els.playCard.classList.contains('hidden')) resizeStage();
+    });
+  }
+
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>
