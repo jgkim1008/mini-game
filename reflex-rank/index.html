@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>반응속도 순위표 — 한 폰으로 1~10명 번갈아 반응속도 내기 (3회 평균)</title>
+<meta name="description" content="한 폰을 번갈아 넘기며 반응속도(ms)를 재는 리더보드 내기 게임! 1~10명(1명은 혼자 측정), 1회 또는 3회 평균 라운드, 빨간불→랜덤 1.5~4.5초 후 초록불 신호와 비프음, 부정 출발 감지(재시도 또는 +300ms 페널티), 실시간 순위표(1등 왕관·꼴찌 커피 당첨 배지), 역대 최고·평균 기록과 카톡 결과 복사까지 — 회사·대학 내기용 무료 웹게임.">
+<meta name="keywords" content="반응속도 내기, 반응속도 순위표, 순발력 테스트, 반응속도 측정, 회사 내기 게임, 대학 내기 게임, MT 게임, 커피 내기, 미니게임, 무료 웹게임">
+<meta property="og:title" content="⚡ 반응속도 순위표 — 1~10명 반응속도 내기">
+<meta property="og:description" content="빨간불 → 초록불 지금 탭! 1~10명 번갈아 반응속도(ms) 측정·3회 평균·부정 출발 감지·1등 왕관·꼴찌 커피 당첨 배지!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/reflex-rank/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="⚡ 반응속도 순위표 — 1~10명 반응속도 내기">
+<meta name="twitter:description" content="한 폰으로 1~10명 번갈아 반응속도 측정! 3회 평균·부정 출발 감지·실시간 순위표·꼴찌 커피 당첨 배지.">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/reflex-rank/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "반응속도 순위표",
+  "url": "https://jgkim1008.github.io/mini-game/reflex-rank/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "한 폰을 번갈아 넘기며 1~10명의 반응속도(ms)를 재는 턴제 리더보드 내기 게임. 1회/3회 평균, 부정 출발 감지, 실시간 순위표와 카톡 결과 복사 기능이 있는 무료 웹게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 40px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .mode-note strong { color: var(--gold); }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; font-family: inherit; line-height: 1;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-val { min-width: 78px; text-align: center; font-size: 17px; font-weight: 900; color: var(--gold); }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .name-input {
+    width: 100%; min-height: 42px; padding: 0 10px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+  }
+  .name-input:focus { outline: none; border-color: var(--cyan); }
+
+  .best-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .best-item {
+    display: flex; flex-direction: column; gap: 3px; padding: 10px 10px; border-radius: 13px;
+    background: rgba(255, 212, 71, 0.08); border: 1px solid rgba(255, 212, 71, 0.28);
+  }
+  .best-item span { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .best-item b { font-size: 14px; font-weight: 900; color: var(--gold); }
+
+  .btn {
+    min-height: 46px; padding: 0 14px; border: none; border-radius: 13px; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s ease; touch-action: manipulation; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-accent { background: var(--gold); color: #2a1a00; }
+  .btn-ghost { background: rgba(34, 242, 255, 0.12); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { min-height: 42px; width: 100%; margin-top: 10px; font-size: 14px; }
+  .btn-big {
+    width: 100%; min-height: 58px; margin-top: 12px; font-size: 19px; font-weight: 900; border-radius: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #061a24;
+    box-shadow: 0 8px 22px rgba(34, 242, 255, 0.28);
+  }
+  .btn:disabled, .btn[disabled] { opacity: 0.45; cursor: default; }
+
+  .game-card { position: relative; overflow: hidden; }
+  .game-card.enter { animation: cardIn 0.32s ease-out; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px;
+    border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+  .hud-item strong.num { color: var(--gold); }
+
+  .arena {
+    position: relative; margin-top: 10px; min-height: 292px; border-radius: 22px; padding: 20px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none;
+    touch-action: manipulation; border: 2.5px solid rgba(34, 242, 255, 0.42);
+    background: linear-gradient(145deg, #1a2142, #101531);
+    box-shadow: inset 0 0 40px rgba(34, 242, 255, 0.12);
+    transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    overflow: hidden;
+  }
+  .arena-icon { font-size: 42px; line-height: 1.1; }
+  .arena-title { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: var(--ink); line-height: 1.2; }
+  .arena-sub { font-size: 13.5px; font-weight: 700; color: #c3cbe8; line-height: 1.55; word-break: keep-all; }
+  .arena-ms { display: flex; align-items: baseline; gap: 4px; color: var(--gold); }
+  .ms-num { font-size: 74px; font-weight: 900; letter-spacing: -2px; font-variant-numeric: tabular-nums; line-height: 1; text-shadow: 0 0 26px rgba(255, 212, 71, 0.55); }
+  .ms-unit { font-size: 24px; font-weight: 900; }
+
+  .arena.wait {
+    background: radial-gradient(circle at 50% 42%, #8a1c2c, #450a12 72%);
+    border-color: #ff4d6d; box-shadow: inset 0 0 60px rgba(255, 77, 109, 0.42);
+  }
+  .arena.wait .arena-title { color: #ffd7dd; }
+  .arena.wait .arena-sub { color: #ffb3c0; }
+  .arena.signal {
+    background: radial-gradient(circle at 50% 42%, #d9f99d, #4ade80 58%, #15803d 100%);
+    border-color: #ecfccb; box-shadow: 0 0 54px rgba(163, 230, 53, 0.85), inset 0 0 40px rgba(255, 255, 255, 0.25);
+  }
+  .arena.signal .arena-title { color: #052e16; font-size: 36px; }
+  .arena.signal .arena-sub { color: #14532d; }
+  .arena.signal .arena-icon { animation: sigPop 0.4s ease-in-out infinite alternate; }
+  @keyframes sigPop { from { transform: scale(1); } to { transform: scale(1.14); } }
+  .arena.result {
+    background: linear-gradient(145deg, #17233f, #221a3c);
+    border-color: rgba(34, 242, 255, 0.55); box-shadow: inset 0 0 40px rgba(34, 242, 255, 0.18);
+  }
+  .arena.falsestart {
+    background: radial-gradient(circle at 50% 42%, #5b1d1d, #2a0d0d 75%);
+    border-color: var(--red); box-shadow: inset 0 0 50px rgba(255, 77, 109, 0.35);
+  }
+  .arena.falsestart .arena-title { color: #ff8b9f; }
+  .arena.shake { animation: arenaShake 0.42s linear; }
+  @keyframes arenaShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-10px, 3px); }
+    30% { transform: translate(9px, -4px); }
+    45% { transform: translate(-7px, 2px); }
+    60% { transform: translate(6px, -2px); }
+    80% { transform: translate(-3px, 1px); }
+  }
+
+  .board-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 6px; }
+  .board-head h3 { margin: 0; font-size: 14px; font-weight: 900; color: var(--cyan); }
+  .board-head span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .board { display: flex; flex-direction: column; gap: 6px; }
+  .rank-chip {
+    display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 13px;
+    background: var(--surface2); border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 800;
+  }
+  .rank-chip.current { border-color: var(--cyan); box-shadow: 0 0 14px rgba(34, 242, 255, 0.22); }
+  .rank-chip.first { border-color: var(--gold); background: rgba(255, 212, 71, 0.12); }
+  .rank-chip.last { border-color: rgba(255, 77, 109, 0.65); background: rgba(255, 77, 109, 0.1); }
+  .rank-chip .rank-no { min-width: 26px; font-size: 14px; font-weight: 900; color: var(--muted); }
+  .rank-chip .rank-name { flex: 1 1 auto; font-weight: 900; color: var(--ink); word-break: break-all; }
+  .rank-chip .rank-rec { font-weight: 900; font-variant-numeric: tabular-nums; color: var(--cyan); white-space: nowrap; }
+  .rank-chip.first .rank-rec { color: var(--gold); }
+  .rank-chip .rank-badge { font-size: 11.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .rank-badge.crown { background: rgba(255, 212, 71, 0.2); color: var(--gold); }
+  .rank-badge.coffee { background: rgba(255, 77, 109, 0.22); color: #ff9db5; }
+
+  .guide { line-height: 1.65; font-size: 13.5px; color: #c3cbe8; }
+  .guide h2 { margin: 0 0 10px; font-size: 18px; color: #fff; }
+  .guide h3 { margin: 14px 0 6px; font-size: 15px; color: var(--gold); }
+  .guide p { margin: 0 0 8px; }
+  .guide strong { color: var(--ink); }
+
+  footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(5, 7, 16, 0.82); backdrop-filter: blur(5px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; max-height: 90dvh; overflow-y: auto; border-radius: 24px; padding: 22px 18px 18px; text-align: center;
+    background: linear-gradient(160deg, #1a2142, #141831 60%, #1d1633);
+    border: 1.5px solid rgba(34, 242, 255, 0.45);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(34, 242, 255, 0.15);
+  }
+  .result-card.pop { animation: popIn 0.36s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 52px; line-height: 1.1; }
+  .result-title { margin-top: 4px; font-size: 25px; font-weight: 900; color: var(--gold); letter-spacing: -0.4px; }
+  .result-sub { margin: 8px 0 12px; font-size: 14px; color: #cfd6f0; line-height: 1.55; }
+  .result-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+  .result-stats > div {
+    display: flex; flex-direction: column; gap: 2px; padding: 8px 6px; border-radius: 12px;
+    background: rgba(31, 37, 64, 0.8); border: 1px solid var(--line);
+  }
+  .result-stats span { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .result-stats b { font-size: 16px; font-weight: 900; color: var(--ink); }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; word-break: keep-all; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 27px; }
+    .card { padding: 18px; }
+    .names-grid { grid-template-columns: repeat(5, 1fr); }
+    .arena { min-height: 320px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>⚡ 반응속도 순위표</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub">한 폰을 <strong>번갈아 넘기며</strong> 1~10명의 반응속도를 재는 순위표 내기! 빨간불 → 초록불 <strong>지금 탭!</strong> 1등에겐 👑 왕관, 꼴찌에겐 ☕ 커피 당첨 배지가!</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">참가 인원 (1명 = 혼자 측정)</span>
+      <div class="stepper">
+        <button id="pMinus" class="step-btn" type="button" aria-label="인원 줄이기">−</button>
+        <span class="step-val" id="pCount">4명</span>
+        <button id="pPlus" class="step-btn" type="button" aria-label="인원 늘리기">＋</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+
+    <div class="row">
+      <span class="lbl">라운드 설정</span>
+      <div class="seg" id="roundsSeg">
+        <button class="seg-btn" data-rounds="1" type="button">🎯 1회 측정</button>
+        <button class="seg-btn" data-rounds="3" type="button">📊 3회 평균</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">부정 출발</span>
+      <div class="seg" id="falseSeg">
+        <button class="seg-btn" data-false="retry" type="button">🔄 다시 시도</button>
+        <button class="seg-btn" data-false="penalty" type="button">➕ +300ms 페널티</button>
+      </div>
+    </div>
+    <p class="mode-note" id="ruleNote"></p>
+
+    <div class="best-grid" id="bestBox"></div>
+    <button id="startBtn" class="btn btn-big" type="button">⚡ 반응속도 재기 시작!</button>
+  </section>
+
+  <section class="card game-card hidden" id="gameCard" aria-label="반응속도 측정">
+    <div class="hud">
+      <div class="hud-item"><span>차례</span><strong id="turnEl">1 / 4</strong></div>
+      <div class="hud-item"><span>시도</span><strong class="num" id="attemptEl">1 / 1</strong></div>
+      <div class="hud-item"><span>내 최고</span><strong id="bestEl">—</strong></div>
+    </div>
+
+    <div class="arena idle" id="arena" role="button" tabindex="0" aria-label="탭해서 반응속도 측정">
+      <div class="arena-icon" id="arenaIcon">👤</div>
+      <div class="arena-title" id="arenaTitle">1번 차례</div>
+      <div class="arena-ms hidden" id="arenaMsWrap"><span class="ms-num" id="arenaMs">0</span><span class="ms-unit">ms</span></div>
+      <div class="arena-sub" id="arenaSub">화면을 탭하면 시작합니다</div>
+    </div>
+    <button id="nextBtn" class="btn btn-big" type="button" disabled>초록불이 켜지면 탭!</button>
+
+    <div class="board-head"><h3>🏅 실시간 순위표</h3><span>낮을수록 빠름!</span></div>
+    <div class="board" id="boardEl"></div>
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card guide">
+    <h2>⚡ 반응속도 순위표 게임 방법</h2>
+    <h3>① 설정</h3>
+    <p>1. <strong>참가 인원(1~10명)</strong>과 이름을 정합니다. 1명이면 <strong>혼자 측정 모드</strong>로 내 기록에 도전!</p>
+    <p>2. <strong>🎯 1회 측정</strong>은 한 번의 반응속도로 승부, <strong>📊 3회 평균</strong>은 3번 재서 평균(ms)으로 겨룹니다.</p>
+    <p>3. <strong>부정 출발</strong>은 <strong>🔄 다시 시도</strong>(경고·화면 흔들림 후 그 회차를 다시) 또는 <strong>➕ +300ms 페널티</strong>(그 회차를 300ms로 기록) 중 선택!</p>
+    <h3>② 측정 방법</h3>
+    <p>1. 자기 차례가 되면 폰을 잡고 <strong>화면을 한 번 탭</strong>합니다. 그러면 <strong>빨간불(기다리세요…)</strong>이 켜지고 1.5~4.5초 사이 무작위로 <strong>🟢 초록불 + 비프음</strong>이 터집니다.</p>
+    <p>2. 초록불이 켜진 순간 <strong>최대한 빨리 화면을 탭!</strong> 반응속도(ms)가 측정됩니다. 빨간불일 때 누르면 <strong>부정 출발</strong>이에요.</p>
+    <p>3. 결과 버튼을 눌러 다음 회차 또는 <strong>다음 참가자에게 폰을 넘기세요</strong>. (혼자일 때는 다음 회차로 이어집니다.)</p>
+    <h3>③ 순위표 &amp; 결과</h3>
+    <p>1. 한 명씩 끝날 때마다 <strong>실시간 순위표</strong>가 갱신됩니다. 1등에게 👑 왕관, 전원 완료 후 꼴찌에게 <strong>☕ 커피 당첨</strong> 배지!</p>
+    <p>2. 전원이 끝나면 우승자·커피 당첨자를 발표하고, <strong>📋 결과 복사</strong>로 카톡에 공유할 수 있어요.</p>
+    <p>3. <strong>역대 최고 단일 반응</strong>과 <strong>최고 3회 평균</strong>은 이 기기(localStorage)에 저장됩니다.</p>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 순발력 탭 배틀(reaction-duel)과 뭐가 다른가요?</strong><br>탭 배틀은 한 폰을 나눠 들고 <strong>동시에</strong> 탭하는 분할 화면 대결이고, 반응속도 순위표는 <strong>한 명씩 번갈아</strong> 측정해 순위표를 만드는 턴제 게임입니다.</p>
+    <p><strong>Q. 부정 출발 페널티는 어떻게 되나요?</strong><br>그 회차가 300ms 기록으로 처리됩니다. 3회 평균 모드에서는 평균에 그대로 포함돼요.</p>
+    <p><strong>Q. 반응속도 평균은 얼마 정도인가요?</strong><br>사람마다 다르지만 대체로 200~300ms 사이가 많이 나옵니다. 230ms 안쪽이면 꽤 빠른 편!</p>
+    <p><strong>Q. 소리가 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 음소거할 수 있습니다.</p>
+    <p><strong>Q. 기록은 어디에 저장되나요?</strong><br>외부 서버 없이 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-title" id="resultTitle">결과</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'reflexrank_settings_v1';
+  const LS_BEST = 'reflexrank_best_v1';
+  const URL_SELF = 'https://jgkim1008.github.io/mini-game/reflex-rank/';
+
+  function lsGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  const defaultSettings = { players: 4, names: [], rounds: 1, falseMode: 'retry', muted: false };
+  let settings = JSON.parse(JSON.stringify(defaultSettings));
+  const savedSettings = lsGet(LS_SET, null);
+  if (savedSettings && typeof savedSettings === 'object') {
+    if (typeof savedSettings.players === 'number' && savedSettings.players >= 1 && savedSettings.players <= 10) settings.players = Math.round(savedSettings.players);
+    if (Array.isArray(savedSettings.names)) settings.names = savedSettings.names.slice(0, 10).map(function (n) { return typeof n === 'string' ? n : ''; });
+    if (savedSettings.rounds === 1 || savedSettings.rounds === 3) settings.rounds = savedSettings.rounds;
+    if (savedSettings.falseMode === 'retry' || savedSettings.falseMode === 'penalty') settings.falseMode = savedSettings.falseMode;
+    if (typeof savedSettings.muted === 'boolean') settings.muted = savedSettings.muted;
+  }
+  function saveSettings() { lsSet(LS_SET, settings); }
+
+  let best = { single: { ms: 0, name: '' }, avg: { ms: 0, name: '' } };
+  const savedBest = lsGet(LS_BEST, null);
+  if (savedBest && typeof savedBest === 'object') {
+    if (savedBest.single && typeof savedBest.single.ms === 'number') best.single = { ms: savedBest.single.ms, name: savedBest.single.name || '' };
+    if (savedBest.avg && typeof savedBest.avg.ms === 'number') best.avg = { ms: savedBest.avg.ms, name: savedBest.avg.name || '' };
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'), pMinus: $('pMinus'), pPlus: $('pPlus'), pCount: $('pCount'), namesGrid: $('namesGrid'),
+    roundsSeg: $('roundsSeg'), falseSeg: $('falseSeg'), ruleNote: $('ruleNote'), bestBox: $('bestBox'), startBtn: $('startBtn'),
+    gameCard: $('gameCard'), turnEl: $('turnEl'), attemptEl: $('attemptEl'), bestEl: $('bestEl'),
+    arena: $('arena'), arenaIcon: $('arenaIcon'), arenaTitle: $('arenaTitle'), arenaMsWrap: $('arenaMsWrap'), arenaMs: $('arenaMs'),
+    arenaSub: $('arenaSub'), nextBtn: $('nextBtn'), boardEl: $('boardEl'), quitBtn: $('quitBtn'),
+    resultOverlay: $('resultOverlay'), resultCard: $('resultCard'), resultEmoji: $('resultEmoji'),
+    resultTitle: $('resultTitle'), resultSub: $('resultSub'), resultStats: $('resultStats'),
+    resultBest: $('resultBest'), copyBtn: $('copyBtn'), againBtn: $('againBtn'), setupBtn: $('setupBtn'), copyOk: $('copyOk')
+  };
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (audioCtx) return audioCtx;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    } catch (e) { audioCtx = null; }
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    if (settings.muted) return;
+    const c = ensureAudio();
+    if (!c) return;
+    try {
+      if (c.state === 'suspended' && c.resume) c.resume();
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+  const sfx = {
+    arm() { tone(330, 0.08, 'triangle', 0.05); },
+    go() { tone(1046, 0.16, 'square', 0.075); tone(1568, 0.12, 'triangle', 0.05, 0.03); },
+    fast() { tone(1175, 0.1, 'triangle', 0.07); tone(1568, 0.14, 'triangle', 0.065, 0.07); },
+    good() { tone(880, 0.1, 'triangle', 0.065); },
+    slow() { tone(330, 0.14, 'triangle', 0.05); },
+    falseStart() { tone(190, 0.22, 'sawtooth', 0.08); tone(150, 0.22, 'sawtooth', 0.07, 0.12); },
+    win() { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.075, i * 0.09); }); }
+  };
+  function vibrate(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  // ---------- state ----------
+  const state = {
+    phase: 'menu',        // menu | game | result
+    stage: 'idle',        // idle | wait | signal | result | falsestart
+    players: [], idx: 0,
+    rounds: 1, falseMode: 'retry',
+    signalAt: 0, waitTimer: 0, shakeTimer: 0,
+    copyText: ''
+  };
+
+  function rate(ms) {
+    if (ms < 180) return '⚡ 번개 반응!';
+    if (ms < 230) return '🔥 엄청 빠름!';
+    if (ms < 280) return '👍 빠름!';
+    if (ms < 350) return '🙂 보통';
+    if (ms < 450) return '🐢 느림';
+    return '🦥 매우 느림';
+  }
+  function defaultName(i) { return (i + 1) + '번'; }
+
+  // ---------- menu ----------
+  function buildNames() {
+    els.namesGrid.innerHTML = '';
+    for (let i = 0; i < settings.players; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.type = 'text';
+      inp.maxLength = 12;
+      inp.value = (settings.names[i] && String(settings.names[i]).trim()) ? settings.names[i] : defaultName(i);
+      inp.placeholder = defaultName(i);
+      inp.setAttribute('aria-label', (i + 1) + '번 참가자 이름');
+      els.namesGrid.appendChild(inp);
+    }
+  }
+  function collectNames() {
+    const kids = els.namesGrid.children;
+    const out = [];
+    for (let i = 0; i < settings.players; i++) {
+      const raw = kids[i] && kids[i].value ? String(kids[i].value).trim() : '';
+      const nm = raw || defaultName(i);
+      settings.names[i] = nm;
+      out.push(nm);
+    }
+    saveSettings();
+    return out;
+  }
+  function renderBest() {
+    els.bestBox.innerHTML =
+      '<div class="best-item"><span>⚡ 최고 단일 반응</span><b>' + (best.single.ms ? best.single.ms + 'ms' + (best.single.name ? ' · ' + escapeHtml(best.single.name) : '') : '아직 기록 없음') + '</b></div>' +
+      '<div class="best-item"><span>📊 최고 3회 평균</span><b>' + (best.avg.ms ? best.avg.ms + 'ms' + (best.avg.name ? ' · ' + escapeHtml(best.avg.name) : '') : '아직 기록 없음') + '</b></div>';
+  }
+  function syncMenuUI() {
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    els.pCount.textContent = settings.players === 1 ? '1명 (혼자)' : settings.players + '명';
+    Array.prototype.forEach.call(els.roundsSeg.children, function (b) {
+      b.classList.toggle('active', Number(b.dataset.rounds) === settings.rounds);
+    });
+    Array.prototype.forEach.call(els.falseSeg.children, function (b) {
+      b.classList.toggle('active', b.dataset.false === settings.falseMode);
+    });
+    els.ruleNote.innerHTML = (settings.rounds === 3
+      ? '📊 <strong>3회 평균</strong> — 한 사람이 3번 재서 평균(ms)으로 순위를 매깁니다.'
+      : '🎯 <strong>1회 측정</strong> — 한 번의 반응속도로 바로 승부!') +
+      '<br>부정 출발: ' + (settings.falseMode === 'penalty'
+        ? '<strong>+300ms 페널티</strong> — 빨간불에 누르면 그 회차가 300ms로 기록됩니다.'
+        : '<strong>다시 시도</strong> — 빨간불에 누르면 경고 후 그 회차를 다시 잽니다.');
+    buildNames();
+    renderBest();
+  }
+  function enter(el) {
+    if (!el) return;
+    el.classList.remove('enter');
+    void el.offsetWidth;
+    el.classList.add('enter');
+  }
+  function showOnly(card) {
+    [els.menuCard, els.gameCard].forEach(function (c) { if (c !== card) c.classList.add('hidden'); });
+    if (card) { card.classList.remove('hidden'); enter(card); }
+  }
+
+  // ---------- flow ----------
+  function startGame() {
+    const names = collectNames();
+    state.players = names.map(function (nm) {
+      return { name: nm, times: [], done: false, avg: null, falseStarts: 0 };
+    });
+    state.idx = 0;
+    state.rounds = settings.rounds;
+    state.falseMode = settings.falseMode;
+    clearTimeout(state.waitTimer);
+    clearTimeout(state.shakeTimer);
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    state.phase = 'game';
+    showOnly(els.gameCard);
+    showIdle();
+  }
+
+  function setArena(name) {
+    els.arena.className = 'arena ' + name;
+  }
+  function updateHud() {
+    const p = state.players[state.idx];
+    const n = state.players.length;
+    els.turnEl.textContent = n === 1 ? '혼자 측정' : (state.idx + 1) + ' / ' + n;
+    const doneCount = p.times.length;
+    const curAttempt = Math.min(state.rounds, doneCount + 1);
+    els.attemptEl.textContent = (doneCount >= state.rounds ? state.rounds : curAttempt) + ' / ' + state.rounds;
+    let min = 0;
+    p.times.forEach(function (t) { if (!min || t.ms < min) min = t.ms; });
+    els.bestEl.textContent = min ? min + 'ms' : '—';
+  }
+
+  function timesSummary(p) {
+    return p.times.map(function (t) { return t.penalty ? '300ms(페널티)' : t.ms + 'ms'; }).join(' · ');
+  }
+
+  function renderBoard() {
+    const players = state.players;
+    const allDone = players.every(function (p) { return p.done; });
+    const finished = players.map(function (p, i) { return { p: p, i: i }; }).filter(function (o) { return o.p.done; })
+      .sort(function (a, b) { if (a.p.avg !== b.p.avg) return a.p.avg - b.p.avg; return a.i - b.i; });
+    const pending = players.map(function (p, i) { return { p: p, i: i }; }).filter(function (o) { return !o.p.done; });
+    const order = finished.concat(pending);
+
+    let minAvg = 0, maxAvg = 0;
+    if (finished.length) {
+      minAvg = finished[0].p.avg;
+      maxAvg = finished[finished.length - 1].p.avg;
+    }
+
+    els.boardEl.innerHTML = '';
+    order.forEach(function (o, pos) {
+      const p = o.p;
+      const chip = document.createElement('div');
+      let cls = 'rank-chip';
+      let rankText = '-';
+      let recText = '';
+      let badgeText = '', badgeCls = '';
+
+      if (p.done) {
+        const place = finished.findIndex(function (f) { return f.i === o.i; }) + 1;
+        rankText = place + '등';
+        if (allDone && place === 1) { cls += ' first'; badgeText = '👑 왕관'; badgeCls = 'crown'; }
+        if (allDone && finished.length >= 2 && maxAvg > minAvg && p.avg === maxAvg) {
+          cls += ' last'; badgeText = '☕ 커피 당첨'; badgeCls = 'coffee';
+        }
+        recText = (state.rounds > 1 ? '평균 ' : '') + p.avg + 'ms';
+      } else if (o.i === state.idx && p.times.length > 0) {
+        cls += ' current';
+        rankText = '…';
+        recText = '진행 ' + p.times.length + '/' + state.rounds;
+      } else {
+        rankText = '–';
+        recText = '대기';
+      }
+      if (o.i === state.idx && state.phase === 'game' && !p.done) cls += ' current';
+
+      chip.className = cls;
+      const no = document.createElement('span'); no.className = 'rank-no'; no.textContent = rankText;
+      const nm = document.createElement('span'); nm.className = 'rank-name'; nm.textContent = p.name;
+      const rec = document.createElement('b'); rec.className = 'rank-rec'; rec.textContent = recText;
+      chip.appendChild(no); chip.appendChild(nm); chip.appendChild(rec);
+      if (badgeText) {
+        const bd = document.createElement('span'); bd.className = 'rank-badge ' + badgeCls; bd.textContent = badgeText;
+        chip.appendChild(bd);
+      }
+      els.boardEl.appendChild(chip);
+    });
+  }
+
+  function showIdle() {
+    clearTimeout(state.waitTimer);
+    state.stage = 'idle';
+    const p = state.players[state.idx];
+    const solo = state.players.length === 1;
+    setArena('idle');
+    els.arenaIcon.textContent = '👤';
+    els.arenaTitle.textContent = p.name + ' 차례' + (solo ? ' · 혼자 측정' : '');
+    els.arenaMsWrap.classList.add('hidden');
+    els.arenaMs.textContent = '0';
+    els.arenaSub.textContent = (p.times.length > 0 ? '(' + (p.times.length + 1) + '회차) ' : '') + '화면을 탭하면 빨간불이 켜집니다';
+    els.nextBtn.disabled = true;
+    els.nextBtn.textContent = '초록불이 켜지면 화면을 탭!';
+    updateHud();
+    renderBoard();
+  }
+
+  function beginWait() {
+    state.stage = 'wait';
+    setArena('wait');
+    els.arenaIcon.textContent = '🔴';
+    els.arenaTitle.textContent = '기다리세요...';
+    els.arenaSub.textContent = '초록불로 바뀌면 최대한 빨리 탭!';
+    els.arenaMsWrap.classList.add('hidden');
+    els.nextBtn.disabled = true;
+    els.nextBtn.textContent = '아직 빨간불이에요!';
+    sfx.arm();
+    const delay = 1500 + Math.random() * 3000;
+    clearTimeout(state.waitTimer);
+    state.waitTimer = setTimeout(onSignal, delay);
+  }
+
+  function onSignal() {
+    if (state.phase !== 'game' || state.stage !== 'wait') return;
+    state.stage = 'signal';
+    state.signalAt = performance.now();
+    setArena('signal');
+    els.arenaIcon.textContent = '🟢';
+    els.arenaTitle.textContent = '지금 탭!!';
+    els.arenaSub.textContent = '최대한 빨리 화면을 탭하세요!';
+    els.nextBtn.disabled = true;
+    els.nextBtn.textContent = '🟢 지금 탭!!';
+    sfx.go();
+    vibrate(60);
+  }
+
+  function shakeArena() {
+    els.arena.classList.add('shake');
+    clearTimeout(state.shakeTimer);
+    state.shakeTimer = setTimeout(function () { els.arena.classList.remove('shake'); }, 430);
+  }
+
+  function falseStart() {
+    clearTimeout(state.waitTimer);
+    const p = state.players[state.idx];
+    p.falseStarts++;
+    shakeArena();
+    sfx.falseStart();
+    vibrate([40, 40, 80]);
+    if (state.falseMode === 'penalty') {
+      finishAttempt(300, true);
+      return;
+    }
+    state.stage = 'falsestart';
+    setArena('falsestart');
+    els.arenaIcon.textContent = '❌';
+    els.arenaTitle.textContent = '부정 출발!';
+    els.arenaSub.textContent = '너무 빨랐어요! 화면을 탭하면 이 회차를 다시 시작합니다';
+    els.arenaMsWrap.classList.add('hidden');
+    els.nextBtn.disabled = true;
+    els.nextBtn.textContent = '탭해서 다시 시도!';
+  }
+
+  function recordReaction() {
+    const ms = Math.max(1, Math.round(performance.now() - state.signalAt));
+    finishAttempt(ms, false);
+  }
+
+  function finishAttempt(ms, isPenalty) {
+    clearTimeout(state.waitTimer);
+    const p = state.players[state.idx];
+    p.times.push({ ms: ms, penalty: !!isPenalty });
+    state.stage = 'result';
+
+    // best records
+    let newBestMsg = '';
+    if (!isPenalty) {
+      if (!best.single.ms || ms < best.single.ms) {
+        best.single = { ms: ms, name: p.name };
+        newBestMsg = 'single';
+        lsSet(LS_BEST, best);
+      }
+    }
+    const finished = p.times.length >= state.rounds;
+    if (finished) {
+      p.done = true;
+      let sum = 0;
+      p.times.forEach(function (t) { sum += t.ms; });
+      p.avg = Math.round(sum / p.times.length);
+      if (state.rounds === 3 && best.avg.ms && p.avg < best.avg.ms) {
+        best.avg = { ms: p.avg, name: p.name };
+        newBestMsg = 'avg';
+        lsSet(LS_BEST, best);
+      } else if (state.rounds === 3 && !best.avg.ms) {
+        best.avg = { ms: p.avg, name: p.name };
+        newBestMsg = 'avg';
+        lsSet(LS_BEST, best);
+      }
+      if (!best.single.ms && p.times.length) {
+        // handled above for non-penalty; if all penalty attempts, set single from min anyway
+      }
+    }
+    renderBest();
+
+    setArena(isPenalty ? 'result falsestart' : 'result');
+    els.arenaMsWrap.classList.remove('hidden');
+    els.arenaMs.textContent = String(ms);
+    if (isPenalty) {
+      els.arenaIcon.textContent = '💥';
+      els.arenaTitle.textContent = '부정 출발! +300ms 페널티';
+      els.arenaSub.textContent = p.name + ' · ' + p.times.length + '/' + state.rounds + '회차 기록: ' + timesSummary(p);
+      sfx.slow();
+    } else {
+      els.arenaIcon.textContent = ms < 230 ? '⚡' : '⏱';
+      els.arenaTitle.textContent = rate(ms);
+      els.arenaSub.textContent = p.name + ' · ' + p.times.length + '/' + state.rounds + '회차 · 기록: ' + timesSummary(p) +
+        (finished ? ' → 평균 ' + p.avg + 'ms' : '');
+      if (ms < 230) sfx.fast();
+      else if (ms < 300) sfx.good();
+      else sfx.slow();
+    }
+    if (finished && state.players.length > 1) {
+      // show average prominently in sub
+      els.arenaSub.textContent = p.name + ' · 기록: ' + timesSummary(p) + ' → 평균 ' + p.avg + 'ms';
+    }
+
+    updateHud();
+    renderBoard();
+
+    els.nextBtn.disabled = false;
+    if (!finished) {
+      els.nextBtn.textContent = '▶ ' + (p.times.length + 1) + '회차 도전!';
+    } else if (state.idx < state.players.length - 1) {
+      els.nextBtn.textContent = '다음 참가자 → ' + state.players[state.idx + 1].name;
+    } else {
+      els.nextBtn.textContent = '🏆 최종 순위 발표!';
+    }
+  }
+
+  function nextStep() {
+    if (state.phase !== 'game' || state.stage !== 'result') return;
+    const p = state.players[state.idx];
+    if (p.times.length < state.rounds) {
+      showIdle();
+    } else if (state.idx < state.players.length - 1) {
+      state.idx++;
+      showIdle();
+    } else {
+      showFinal();
+    }
+  }
+
+  function onArenaTap() {
+    if (state.phase !== 'game') return;
+    if (state.stage === 'idle') {
+      beginWait();
+    } else if (state.stage === 'wait') {
+      falseStart();
+    } else if (state.stage === 'signal') {
+      recordReaction();
+    } else if (state.stage === 'falsestart') {
+      beginWait();
+    }
+  }
+
+  function showFinal() {
+    state.phase = 'result';
+    clearTimeout(state.waitTimer);
+    const players = state.players;
+    const solo = players.length === 1;
+    const roundsLabel = state.rounds === 3 ? '3회 평균' : '1회 측정';
+    const lines = [];
+    let emoji = '🏆', title = '', sub = '', html = '', bestLine = '';
+
+    if (solo) {
+      const p = players[0];
+      const validMs = p.times.map(function (t) { return t.ms; });
+      const min = Math.min.apply(null, validMs);
+      emoji = p.avg < 230 ? '⚡' : '⏱';
+      title = '⚡ 내 반응속도: ' + p.avg + 'ms';
+      sub = rate(p.avg) + (p.falseStarts ? ' · 부정 출발 ' + p.falseStarts + '회' : '');
+      html =
+        '<div><span>' + (state.rounds === 1 ? '반응속도' : '평균') + '</span><b>' + p.avg + 'ms</b></div>' +
+        '<div><span>최고 기록</span><b>' + min + 'ms</b></div>' +
+        '<div><span>시도</span><b>' + p.times.length + '회</b></div>' +
+        '<div><span>부정 출발</span><b>' + p.falseStarts + '회</b></div>';
+      bestLine = '🏅 역대 최고 — ⚡ 단일 ' + (best.single.ms ? best.single.ms + 'ms' + (best.single.name ? ' (' + escapeHtml(best.single.name) + ')' : '') : '—') +
+        ' · 📊 3회 평균 ' + (best.avg.ms ? best.avg.ms + 'ms' + (best.avg.name ? ' (' + escapeHtml(best.avg.name) + ')' : '') : '—');
+      lines.push('⚡ 반응속도 측정 (' + roundsLabel + ')');
+      lines.push('평균: ' + p.avg + 'ms · 기록: ' + timesSummary(p));
+      lines.push('👉 ' + URL_SELF);
+    } else {
+      const sorted = players.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+        if (a.p.avg !== b.p.avg) return a.p.avg - b.p.avg;
+        return a.i - b.i;
+      });
+      const minAvg = sorted[0].p.avg;
+      const maxAvg = sorted[sorted.length - 1].p.avg;
+      const winners = players.filter(function (p) { return p.avg === minAvg; });
+      const losers = (maxAvg > minAvg) ? players.filter(function (p) { return p.avg === maxAvg; }) : [];
+      title = winners.length > 1
+        ? '🏆 공동 1위: ' + winners.map(function (p) { return p.name; }).join(', ')
+        : '🏆 1위 ' + winners[0].name + '!';
+      sub = losers.length
+        ? '☕ 커피 당첨(꼴찌): ' + losers.map(function (p) { return p.name; }).join(', ') + ' (' + maxAvg + 'ms)'
+        : '전원 동률! 커피 없음 😆 (' + minAvg + 'ms)';
+      const medals = ['🥇', '🥈', '🥉'];
+      sorted.forEach(function (o, rank) {
+        html += '<div><span>' + (medals[rank] || (rank + 1) + '등') + ' ' + escapeHtml(o.p.name) + '</span><b>' + o.p.avg + 'ms</b></div>';
+        lines.push((medals[rank] || (rank + 1) + '등') + ' ' + o.p.name + ' — ' + o.p.avg + 'ms' + (o.p.avg === minAvg ? ' 👑' : '') + (losers.indexOf(o.p) >= 0 ? ' ☕' : ''));
+      });
+      if (losers.length) lines.push('☕ 꼴찌(커피 당첨): ' + losers.map(function (p) { return p.name + ' (' + p.avg + 'ms)'; }).join(', '));
+      lines.unshift('⚡ 반응속도 순위표 (' + roundsLabel + ')');
+      lines.push('👉 ' + URL_SELF);
+      bestLine = '🏅 역대 최고 — ⚡ 단일 ' + (best.single.ms ? best.single.ms + 'ms' + (best.single.name ? ' (' + escapeHtml(best.single.name) + ')' : '') : '—') +
+        ' · 📊 3회 평균 ' + (best.avg.ms ? best.avg.ms + 'ms' + (best.avg.name ? ' (' + escapeHtml(best.avg.name) + ')' : '') : '—');
+    }
+
+    state.copyText = lines.join('\n');
+    els.resultEmoji.textContent = emoji;
+    els.resultTitle.textContent = title;
+    els.resultSub.textContent = sub;
+    els.resultStats.innerHTML = html;
+    els.resultBest.innerHTML = bestLine;
+    els.copyOk.textContent = '';
+    els.resultOverlay.classList.remove('hidden');
+    els.resultCard.classList.remove('pop');
+    void els.resultCard.offsetWidth;
+    els.resultCard.classList.add('pop');
+    sfx.win();
+  }
+
+  function backToMenu() {
+    clearTimeout(state.waitTimer);
+    clearTimeout(state.shakeTimer);
+    state.phase = 'menu';
+    state.stage = 'idle';
+    els.resultOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    showOnly(els.menuCard);
+    syncMenuUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () { fallbackCopy(text); showOk(); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.pMinus.addEventListener('click', function () {
+    if (settings.players > 1) { settings.players--; saveSettings(); syncMenuUI(); }
+  });
+  els.pPlus.addEventListener('click', function () {
+    if (settings.players < 10) { settings.players++; saveSettings(); syncMenuUI(); }
+  });
+  els.namesGrid.addEventListener('input', function () {
+    collectNames();
+  });
+  els.roundsSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.rounds) return;
+    settings.rounds = Number(b.dataset.rounds) === 3 ? 3 : 1;
+    saveSettings();
+    syncMenuUI();
+  });
+  els.falseSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.false) return;
+    settings.falseMode = b.dataset.false === 'penalty' ? 'penalty' : 'retry';
+    saveSettings();
+    syncMenuUI();
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    if (!settings.muted) ensureAudio();
+    saveSettings();
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+  });
+  els.startBtn.addEventListener('click', startGame);
+  els.arena.addEventListener('pointerdown', function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    onArenaTap();
+  });
+  els.nextBtn.addEventListener('click', nextStep);
+  els.quitBtn.addEventListener('click', function () {
+    if (state.phase === 'game') backToMenu();
+  });
+  els.copyBtn.addEventListener('click', copyResult);
+  els.againBtn.addEventListener('click', function () {
+    els.resultOverlay.classList.add('hidden');
+    startGame();
+  });
+  els.setupBtn.addEventListener('click', backToMenu);
+
+  syncMenuUI();
+})();
+</script>
+</body>
+</html>
