@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>금지어 토크 배틀 — 2~10명 팀전·개인전 한 폰 설명 퀴즈 (금지어 98세트)</title>
+<meta name="description" content="2~10명 팀전·개인전 한 폰 금지어 토크 배틀! 제시어 + 금지어 4개 조합 98세트(직장·학교/음식/여행·일상/취미·문화/테크·쇼핑), 45/60/90초 라운드 타이머·3·2·1 카운트다운·마지막 5초 비프음, 큼직한 카드에 ⭕ 정답(+1) / 🚫 금지어(−1 또는 0) / ⏭ 패스(횟수 제한), 맞힌·금지어·패스 리뷰와 팀 점수판, 우승·꼴찌 발표, 카톡 결과 복사 — 회사·대학 내기용 무료 웹게임.">
+<meta name="keywords" content="금지어 게임, 스피드 퀴즈, 설명 퀴즈, 팀 빌딩 게임, 회사 내기 게임, 대학 내기 게임, MT 게임, 회식 게임, 눈치 게임, 무료 웹게임, 미니게임">
+<meta property="og:title" content="🚫 금지어 토크 배틀 — 2~10명 팀전·개인전 설명 퀴즈">
+<meta property="og:description" content="제시어를 금지어 없이 설명하라! 98세트·타이머 45/60/90초·⭕ 정답(+1)·🚫 금지어(−1)·⏭ 패스, 팀 점수판과 결과 복사까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jgkim1008.github.io/mini-game/taboo-word/">
+<meta property="og:site_name" content="오늘의 미니게임">
+<meta name="theme-color" content="#0b0d17">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🚫 금지어 토크 배틀 — 2~10명 팀전·개인전 설명 퀴즈">
+<meta name="twitter:description" content="제시어 + 금지어 4개 조합 98세트! 금지어 없이 설명하고 ⭕ 정답(+1)·🚫 금지어(−1)·⏭ 패스. 팀전·개인전 지원.">
+<link rel="canonical" href="https://jgkim1008.github.io/mini-game/taboo-word/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%9A%AB%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "금지어 토크 배틀",
+  "url": "https://jgkim1008.github.io/mini-game/taboo-word/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "2~10명이 팀전·개인전으로 즐기는 금지어 토크 배틀. 제시어와 금지어 4개 조합 98세트, 라운드 타이머, 정답/금지어/패스 버튼과 리뷰가 있는 무료 웹게임",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d17;
+    --surface: #15192b;
+    --surface2: #1f2540;
+    --line: rgba(34, 242, 255, 0.24);
+    --ink: #f3f6ff;
+    --muted: #98a2c8;
+    --cyan: #22f2ff;
+    --pink: #ff4fa3;
+    --gold: #ffd447;
+    --lime: #a3e635;
+    --violet: #a78bfa;
+    --red: #ff4d6d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34, 242, 255, 0.13), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(255, 79, 163, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    min-height: 100dvh;
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+    touch-action: manipulation;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.4px; color: var(--cyan); }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; background: rgba(34, 242, 255, 0.1);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .sub { margin: 2px 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sub strong { color: var(--cyan); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; flex-wrap: wrap; }
+  .lbl { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 40px; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .seg-btn.active { background: var(--cyan); color: #04202a; border-color: var(--cyan); }
+  .seg-btn:active { transform: scale(0.95); }
+  .mode-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .mode-note strong { color: var(--gold); }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 20px; font-weight: 900;
+    cursor: pointer; font-family: inherit; line-height: 1;
+  }
+  .step-btn:active { transform: scale(0.93); }
+  .step-val { min-width: 70px; text-align: center; font-size: 17px; font-weight: 900; color: var(--gold); }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .name-input {
+    width: 100%; min-height: 42px; padding: 0 10px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--surface2); color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+  }
+  .name-input:focus { outline: none; border-color: var(--cyan); }
+
+  .hist-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 13px;
+    background: rgba(34, 242, 255, 0.06); border: 1px solid rgba(34, 242, 255, 0.2);
+    font-size: 12.5px; color: #c9d2ef; line-height: 1.65;
+  }
+  .hist-box .hist-title { font-weight: 900; color: var(--cyan); font-size: 12px; margin-bottom: 2px; }
+  .hist-box .hist-row { padding: 1px 0; border-top: 1px dashed rgba(255, 255, 255, 0.08); }
+  .hist-box .hist-row:first-of-type { border-top: 0; }
+
+  .btn {
+    width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--line);
+    background: var(--surface2); color: var(--ink); font-size: 15px; font-weight: 900;
+    cursor: pointer; font-family: inherit; padding: 8px 12px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.42; cursor: default; }
+  .btn-big { min-height: 56px; font-size: 17px; margin-top: 10px; }
+  .btn-accent { background: linear-gradient(135deg, var(--cyan), #6f8bff); color: #04202a; border-color: transparent; }
+  .btn-ok { background: linear-gradient(135deg, #34d399, #a3e635); color: #052e1a; border-color: transparent; }
+  .btn-bad { background: linear-gradient(135deg, #ff7a90, #ff4d6d); color: #2c0510; border-color: transparent; }
+  .btn-skip { background: linear-gradient(135deg, #8b93b8, #636b91); color: #0c1022; border-color: transparent; }
+  .btn-ghost { background: transparent; }
+  .btn-sm { min-height: 40px; font-size: 13.5px; margin-top: 8px; }
+
+  .board { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 2px; }
+  .chip {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    min-width: 78px; padding: 7px 10px; border-radius: 12px;
+    background: var(--surface2); border: 1.5px solid var(--line);
+  }
+  .chip.current { border-color: var(--gold); box-shadow: 0 0 14px rgba(255, 212, 71, 0.3); }
+  .chip-name { font-size: 11.5px; font-weight: 800; color: var(--muted); max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip-score { font-size: 16px; font-weight: 900; color: var(--gold); }
+
+  .round-label { font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.3px; }
+  .ready-title { margin: 6px 0 4px; font-size: 26px; font-weight: 900; color: var(--gold); letter-spacing: -0.4px; word-break: keep-all; }
+  .ready-sub { margin: 0 0 12px; font-size: 14px; color: #cfd6f0; line-height: 1.55; }
+  .ready-sub strong { color: var(--cyan); }
+
+  .hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  .hud-item {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 7px 3px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line);
+  }
+  .hud-item span { font-size: 10px; font-weight: 800; color: var(--muted); }
+  .hud-item strong { font-size: 14px; font-weight: 900; color: var(--ink); word-break: keep-all; }
+  .hud-item strong.num { color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .hud-item strong.warn { color: var(--red); }
+  .hud-item strong.plus { color: var(--lime); }
+  .hud-item strong.minus { color: var(--red); }
+
+  .card-box {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; min-height: 280px; padding: 20px 14px; border-radius: 22px; text-align: center;
+    background: linear-gradient(160deg, #1c2448, #141831 65%, #1c1633);
+    border: 2px solid rgba(34, 242, 255, 0.4);
+    box-shadow: inset 0 0 40px rgba(34, 242, 255, 0.07), 0 10px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .card-box.bad-flash { animation: badShake 0.42s ease; border-color: var(--red); }
+  @keyframes badShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  .card-box.ok-flash { border-color: var(--lime); box-shadow: inset 0 0 50px rgba(163, 230, 53, 0.18); }
+  .word {
+    font-size: 46px; font-weight: 900; letter-spacing: -1px; color: var(--ink);
+    word-break: keep-all; line-height: 1.15;
+  }
+  .banned-title { font-size: 11.5px; font-weight: 900; color: var(--red); letter-spacing: 1px; }
+  .banned-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .banned-chip {
+    padding: 7px 13px; border-radius: 999px; font-size: 15px; font-weight: 900;
+    color: #ff9db0; background: rgba(255, 77, 109, 0.16); border: 1.5px solid rgba(255, 77, 109, 0.65);
+    word-break: keep-all;
+  }
+  .card-index { position: absolute; top: 10px; left: 12px; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .cd {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 110px; font-weight: 900; color: var(--gold); background: rgba(7, 10, 22, 0.86);
+    text-shadow: 0 0 30px rgba(255, 212, 71, 0.6); z-index: 5;
+  }
+  .flash {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 900; pointer-events: none; z-index: 4; opacity: 0;
+  }
+  .flash.show { animation: flashPop 0.55s ease-out; }
+  @keyframes flashPop {
+    0% { opacity: 0; transform: scale(0.7); }
+    25% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 0; transform: scale(1.15); }
+  }
+  .flash.ok { color: var(--lime); }
+  .flash.taboo { color: var(--red); }
+  .flash.skip { color: var(--muted); }
+
+  .answer-row { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 7px; margin-top: 10px; }
+  .answer-row .btn { min-height: 56px; font-size: 15px; padding: 6px 4px; }
+
+  .review-emoji { font-size: 42px; text-align: center; line-height: 1.1; }
+  .review-title { text-align: center; font-size: 23px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+  .review-score { text-align: center; font-size: 15px; font-weight: 900; color: var(--lime); margin: 0 0 8px; }
+  .review-group { margin-top: 8px; }
+  .review-lbl { font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: 4px; }
+  .review-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rchip {
+    padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    border: 1.5px solid var(--line); background: var(--surface2); word-break: keep-all;
+  }
+  .rchip.ok { border-color: rgba(163, 230, 53, 0.65); color: var(--lime); background: rgba(163, 230, 53, 0.1); }
+  .rchip.taboo { border-color: rgba(255, 77, 109, 0.65); color: #ff9db0; background: rgba(255, 77, 109, 0.1); }
+  .rchip.skip { border-color: rgba(152, 162, 200, 0.5); color: var(--muted); }
+  .rchip.empty { border-style: dashed; color: var(--muted); }
+
+  .guide { font-size: 13.5px; line-height: 1.65; color: #c3cbe8; }
+  .guide h2 { font-size: 17px; margin: 0 0 8px; color: var(--cyan); }
+  .guide h3 { font-size: 14px; margin: 14px 0 4px; color: var(--gold); }
+  .guide p { margin: 0 0 6px; }
+  .guide strong { color: var(--ink); }
+
+  footer {
+    margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  .result-overlay {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(5, 7, 16, 0.82); backdrop-filter: blur(5px);
+  }
+  .result-card {
+    width: 100%; max-width: 420px; max-height: 90dvh; overflow-y: auto; border-radius: 24px; padding: 22px 18px 18px; text-align: center;
+    background: linear-gradient(160deg, #1a2142, #141831 60%, #1d1633);
+    border: 1.5px solid rgba(34, 242, 255, 0.45);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(34, 242, 255, 0.15);
+  }
+  .result-emoji { font-size: 52px; line-height: 1.1; }
+  .result-title { margin-top: 4px; font-size: 24px; font-weight: 900; color: var(--gold); letter-spacing: -0.4px; word-break: keep-all; }
+  .result-sub { margin: 8px 0 12px; font-size: 14px; color: #cfd6f0; line-height: 1.55; word-break: keep-all; }
+  .result-stats { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; text-align: left; }
+  .stat-row {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px;
+    background: rgba(31, 37, 64, 0.8); border: 1px solid var(--line); font-size: 14px; font-weight: 800;
+  }
+  .stat-rank { color: var(--muted); font-size: 12px; width: 30px; flex: 0 0 auto; }
+  .stat-name { flex: 1 1 auto; color: var(--ink); word-break: keep-all; }
+  .stat-score { color: var(--gold); font-weight: 900; flex: 0 0 auto; }
+  .result-best { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; line-height: 1.55; word-break: keep-all; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .copy-ok { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--lime); }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 26px; }
+    .card { padding: 18px; }
+    .names-grid { grid-template-columns: repeat(5, 1fr); }
+    .word { font-size: 54px; }
+  }
+  @media (max-width: 370px) {
+    .word { font-size: 36px; }
+    .answer-row .btn { font-size: 13px; }
+    .hud-item strong { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🚫 금지어 토크 배틀</h1>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <a class="back-link" href="../index.html">← 다른 게임</a>
+    </div>
+  </div>
+  <p class="sub"><strong>2~10명 팀전·개인전</strong> 한 폰 설명 퀴즈! 제시어를 <strong>금지어 4개 없이</strong> 설명하고 팀원이 맞혀요. ⭕ 정답 <strong>+1</strong> · 🚫 금지어 <strong>−1</strong> · ⏭ 패스!</p>
+
+  <section class="card" id="menuCard" aria-label="게임 설정">
+    <div class="row">
+      <span class="lbl">게임 방식</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn" data-mode="team" type="button">👥 팀전 (2~4팀)</button>
+        <button class="seg-btn" data-mode="solo" type="button">🙋 개인전 (2~10명)</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl" id="countLabel">팀 수</span>
+      <div class="stepper">
+        <button id="countMinus" class="step-btn" type="button" aria-label="줄이기">−</button>
+        <span class="step-val" id="countVal">3팀</span>
+        <button id="countPlus" class="step-btn" type="button" aria-label="늘리기">＋</button>
+      </div>
+    </div>
+    <div class="names-grid" id="namesGrid"></div>
+
+    <div class="row">
+      <span class="lbl">주제 팩</span>
+      <div class="seg" id="packSeg">
+        <button class="seg-btn" data-pack="all" type="button">전체</button>
+        <button class="seg-btn" data-pack="work" type="button">💼 직장·학교</button>
+        <button class="seg-btn" data-pack="food" type="button">🍔 음식</button>
+        <button class="seg-btn" data-pack="daily" type="button">🧳 여행·일상</button>
+        <button class="seg-btn" data-pack="culture" type="button">🎨 취미·문화</button>
+        <button class="seg-btn" data-pack="tech" type="button">📱 테크·쇼핑</button>
+      </div>
+    </div>
+    <p class="mode-note" id="packNote"></p>
+
+    <div class="row">
+      <span class="lbl">라운드 타이머</span>
+      <div class="seg" id="timerSeg">
+        <button class="seg-btn" data-sec="45" type="button">45초</button>
+        <button class="seg-btn" data-sec="60" type="button">60초</button>
+        <button class="seg-btn" data-sec="90" type="button">90초</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">금지어 페널티</span>
+      <div class="seg" id="penaltySeg">
+        <button class="seg-btn" data-penalty="1" type="button">🚫 −1점</button>
+        <button class="seg-btn" data-penalty="0" type="button">0점 (관대)</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">패스 횟수</span>
+      <div class="seg" id="passSeg">
+        <button class="seg-btn" data-pass="3" type="button">3회</button>
+        <button class="seg-btn" data-pass="5" type="button">5회</button>
+        <button class="seg-btn" data-pass="inf" type="button">무제한</button>
+      </div>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <button id="startBtn" class="btn btn-big btn-accent" type="button">🚫 금지어 토크 배틀 시작!</button>
+    <div class="hist-box" id="historyBox"></div>
+  </section>
+
+  <section class="card hidden" id="readyCard" aria-label="차례 준비">
+    <div class="round-label" id="roundLabel">1 / 3팀</div>
+    <div class="ready-title" id="readyTitle">1팀 차례!</div>
+    <p class="ready-sub" id="readySub"></p>
+    <div class="board" id="readyBoard"></div>
+    <button id="readyStartBtn" class="btn btn-big btn-accent" type="button">🚀 준비됐으면 시작!</button>
+    <button id="readyQuitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card hidden" id="playCard" aria-label="금지어 토크 배틀 플레이">
+    <div class="hud">
+      <div class="hud-item"><span>차례</span><strong id="hudTurn">1팀</strong></div>
+      <div class="hud-item"><span>점수</span><strong class="plus" id="hudScore">+0</strong></div>
+      <div class="hud-item"><span>남은 시간</span><strong class="num" id="hudTimer">01:00</strong></div>
+      <div class="hud-item"><span>패스</span><strong id="passLeftEl">3</strong></div>
+    </div>
+    <div class="card-box" id="cardBox">
+      <div class="card-index" id="cardIndexEl">문제 1</div>
+      <div class="word" id="wordEl">제시어</div>
+      <div class="banned-title">🚫 이 단어는 금지!</div>
+      <div class="banned-list" id="bannedList"></div>
+      <div class="flash" id="flashEl"></div>
+      <div class="cd" id="cdEl">3</div>
+    </div>
+    <div class="answer-row">
+      <button id="okBtn" class="btn btn-ok" type="button">⭕ 정답 +1</button>
+      <button id="tabooBtn" class="btn btn-bad" type="button">🚫 금지어</button>
+      <button id="skipBtn" class="btn btn-skip" type="button">⏭ 패스</button>
+    </div>
+    <button id="quitBtn" class="btn btn-ghost btn-sm" type="button">✖ 그만하기</button>
+  </section>
+
+  <section class="card hidden" id="reviewCard" aria-label="차례 리뷰">
+    <div class="review-emoji" id="reviewEmoji">📋</div>
+    <div class="review-title" id="reviewTitle">1팀 차례 끝!</div>
+    <div class="review-score" id="reviewScore">+0점</div>
+    <div class="review-group">
+      <div class="review-lbl">⭕ 맞힌 단어</div>
+      <div class="review-chips" id="okList"></div>
+    </div>
+    <div class="review-group">
+      <div class="review-lbl">🚫 금지어 사용</div>
+      <div class="review-chips" id="tabooList"></div>
+    </div>
+    <div class="review-group">
+      <div class="review-lbl">⏭ 패스</div>
+      <div class="review-chips" id="skipList"></div>
+    </div>
+    <div class="board" id="reviewBoard"></div>
+    <button id="nextTurnBtn" class="btn btn-big btn-accent" type="button">다음 차례 →</button>
+  </section>
+
+  <section class="card guide">
+    <h2>🚫 금지어 토크 배틀 게임 방법</h2>
+    <h3>① 설정</h3>
+    <p>1. <strong>팀전(2~4팀)</strong> 또는 <strong>개인전(2~10명)</strong>을 고르고 이름을 정합니다.</p>
+    <p>2. <strong>주제 팩</strong>은 전체(98세트) 또는 직장·학교 / 음식 / 여행·일상 / 취미·문화 / 테크·쇼핑 중에서 고릅니다.</p>
+    <p>3. <strong>타이머(45/60/90초)</strong>, <strong>금지어 페널티(🚫 −1점 또는 0점)</strong>, <strong>패스 횟수(3회/5회/무제한)</strong>를 선택합니다.</p>
+    <h3>② 설명하기</h3>
+    <p>1. 차례가 된 팀(또는 개인)의 <strong>설명자 한 명</strong>이 폰을 들고 <strong>3·2·1 카운트다운</strong> 후 시작합니다.</p>
+    <p>2. 큼직한 카드에 <strong>제시어</strong>와 <strong>금지어 4개</strong>가 표시됩니다. 제시어를 말하지 않고, <strong>금지어도 말하지 않으면서</strong> 팀원이 맞히도록 설명하세요.</p>
+    <p>3. 팀원이 맞히면 <strong>⭕ 정답(+1)</strong>, 금지어를 말했으면 <strong>🚫 금지어(−1 또는 0)</strong>, 넘어가려면 <strong>⏭ 패스</strong>를 누릅니다. 마지막 5초는 비프음이 울려요!</p>
+    <h3>③ 리뷰 &amp; 결과</h3>
+    <p>1. 타이머가 끝나면 <strong>맞힌 단어·금지어·패스</strong>를 한눈에 리뷰하고 점수판에 반영합니다.</p>
+    <p>2. 모든 팀(개인)이 한 번씩 설명하면 <strong>우승·꼴찌</strong>를 발표합니다. <strong>📋 결과 복사</strong>로 카톡 단체방에 공유하세요.</p>
+    <p>3. 설정과 최근 전적은 이 기기(localStorage)에만 저장됩니다.</p>
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <p><strong>Q. 금지어를 말하면 바로 아웃인가요?</strong><br>아니요! 설명자가 🚫 버튼을 누르면 −1점(또는 0점)이 되고 다음 카드로 넘어갑니다. 설정에서 페널티를 끌 수도 있어요.</p>
+    <p><strong>Q. 패스를 다 쓰면요?</strong><br>패스 버튼이 비활성화되고, 남은 시간 동안 카드를 계속 설명해야 합니다.</p>
+    <p><strong>Q. 문제는 몇 개나 있나요?</strong><br>5개 주제 팩에 총 98세트(제시어 98개 + 금지어 392개)가 들어 있어요. 한 번 나온 카드는 다시 나오지 않습니다.</p>
+    <p><strong>Q. 팀전에서 설명자는 누가 하나요?</strong><br>차례마다 팀에서 한 명이 설명자로 나오면 됩니다. 매 라운드 바꾸면 더 공평해요.</p>
+    <p><strong>Q. 소리가 싫어요.</strong><br>오른쪽 위 🔊 버튼으로 언제든 음소거할 수 있습니다.</p>
+  </section>
+
+  <footer>
+    <a href="../index.html">오늘의 미니게임 허브</a> · <a href="../privacy.html">개인정보처리방침</a>
+  </footer>
+</div>
+
+<div id="finalOverlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-label="최종 결과">
+  <div class="result-card" id="resultCard">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-title" id="resultTitle">우승</div>
+    <div class="result-sub" id="resultSub"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="result-best" id="resultBest"></div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      <button id="againBtn" class="btn btn-accent" type="button">🔁 다시 하기</button>
+    </div>
+    <button id="setupBtn" class="btn btn-ghost btn-sm" type="button">⚙ 설정으로</button>
+    <div class="copy-ok" id="copyOk"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LS_SET = 'tabooword_settings_v1';
+  const LS_HIST = 'tabooword_history_v1';
+  const URL_SELF = 'https://jgkim1008.github.io/mini-game/taboo-word/';
+
+  const PACKS = {
+    work: {
+      name: '직장·학교', emoji: '💼',
+      sets: [
+        { w: '회의', b: ['회의실', '안건', '팀장', '보고'] },
+        { w: '출근', b: ['지하철', '아침', '9시', '만원'] },
+        { w: '야근', b: ['밤', '일', '피곤', '집'] },
+        { w: '월급', b: ['돈', '통장', '25일', '세금'] },
+        { w: '퇴근', b: ['칼퇴', '집', '6시', '신남'] },
+        { w: '보고서', b: ['엑셀', '문서', '작성', '결재'] },
+        { w: '프린터', b: ['종이', '출력', '잉크', '고장'] },
+        { w: '급식', b: ['점심', '식판', '학교', '반찬'] },
+        { w: '시험', b: ['공부', '점수', '문제', '백점'] },
+        { w: '숙제', b: ['과제', '내일', '선생님', '노트'] },
+        { w: '졸업', b: ['학위', '가운', '사진', '축하'] },
+        { w: '사원증', b: ['출입', '목걸이', '카드', '회사'] },
+        { w: '회식', b: ['술', '고기', '저녁', '팀원'] },
+        { w: '휴가', b: ['여행', '쉬다', '신청', '바다'] },
+        { w: '면접', b: ['정장', '질문', '회사', '긴장'] },
+        { w: '노트북', b: ['컴퓨터', '키보드', '화면', '배터리'] },
+        { w: '칠판', b: ['분필', '교실', '선생님', '글씨'] },
+        { w: '동아리', b: ['학교', '모임', '선배', '활동'] },
+        { w: '조별과제', b: ['발표', '팀원', '자료', '무임승차'] },
+        { w: '도서관', b: ['책', '조용', '공부', '열람실'] }
+      ]
+    },
+    food: {
+      name: '음식', emoji: '🍔',
+      sets: [
+        { w: '피자', b: ['치즈', '이탈리아', '빵', '조각'] },
+        { w: '치킨', b: ['튀김', '맥주', '배달', '닭'] },
+        { w: '라면', b: ['컵', '국물', '끓이다', '김치'] },
+        { w: '떡볶이', b: ['고추장', '떡', '분식', '매움'] },
+        { w: '김밥', b: ['단무지', '쌀', '말다', '분식'] },
+        { w: '삼겹살', b: ['구이', '돼지', '상추', '소주'] },
+        { w: '아메리카노', b: ['커피', '쓰다', '카페', '얼음'] },
+        { w: '아이스크림', b: ['차갑다', '녹다', '여름', '콘'] },
+        { w: '떡국', b: ['설날', '국물', '떡', '새해'] },
+        { w: '붕어빵', b: ['겨울', '팥', '길거리', '슈크림'] },
+        { w: '초밥', b: ['일본', '회', '밥', '간장'] },
+        { w: '햄버거', b: ['빵', '패티', '패스트푸드', '콜라'] },
+        { w: '수박', b: ['여름', '빨강', '시원', '씨'] },
+        { w: '치즈', b: ['우유', '노랑', '고소', '피자'] },
+        { w: '마라탕', b: ['중국', '매움', '얼얼', '재료'] },
+        { w: '도넛', b: ['구멍', '설탕', '튀김', '빵집'] },
+        { w: '김치찌개', b: ['돼지', '두부', '얼큰', '밥'] },
+        { w: '팝콘', b: ['영화', '옥수수', '버터', '소리'] },
+        { w: '계란', b: ['후라이', '노른자', '흰자', '닭'] },
+        { w: '샌드위치', b: ['빵', '야채', '층', '간편'] }
+      ]
+    },
+    daily: {
+      name: '여행·일상', emoji: '🧳',
+      sets: [
+        { w: '비행기', b: ['하늘', '공항', '날개', '여행'] },
+        { w: '공항', b: ['여권', '비행기', '출국', '수속'] },
+        { w: '캠핑', b: ['텐트', '불', '산', '바비큐'] },
+        { w: '바다', b: ['파도', '모래', '수영', '여름'] },
+        { w: '지하철', b: ['역', '열차', '노선', '환승'] },
+        { w: '우산', b: ['비', '접다', '소나기', '손잡이'] },
+        { w: '택시', b: ['미터기', '기사', '손', '요금'] },
+        { w: '호텔', b: ['숙박', '침대', '예약', '체크인'] },
+        { w: '여권', b: ['사진', '도장', '해외', '여행'] },
+        { w: '등산', b: ['산', '정상', '스틱', '운동화'] },
+        { w: '세탁', b: ['빨래', '세제', '건조', '얼룩'] },
+        { w: '알람', b: ['아침', '소리', '일어나다', '시계'] },
+        { w: '이사', b: ['짐', '박스', '집', '트럭'] },
+        { w: '택배', b: ['박스', '기사', '문앞', '주문'] },
+        { w: '장보기', b: ['마트', '카트', '계산', '리스트'] },
+        { w: '미용실', b: ['머리', '가위', '염색', '파마'] },
+        { w: '노래방', b: ['노래', '마이크', '점수', '방'] },
+        { w: '영화관', b: ['팝콘', '스크린', '좌석', '예매'] },
+        { w: '놀이공원', b: ['롤러코스터', '기구', '티켓', '귀신'] },
+        { w: '산책', b: ['공원', '걷다', '강아지', '저녁'] }
+      ]
+    },
+    culture: {
+      name: '취미·문화', emoji: '🎨',
+      sets: [
+        { w: '노래', b: ['부르다', '음악', '목소리', '가수'] },
+        { w: '춤', b: ['몸', '음악', '리듬', '무대'] },
+        { w: '그림', b: ['붓', '물감', '캔버스', '미술'] },
+        { w: '사진', b: ['카메라', '찍다', '구도', '셀카'] },
+        { w: '독서', b: ['책', '읽다', '페이지', '도서관'] },
+        { w: '게임', b: ['컴퓨터', '점수', '레벨', '이기다'] },
+        { w: '축구', b: ['골', '공', '발', '월드컵'] },
+        { w: '야구', b: ['방망이', '공', '홈런', '투수'] },
+        { w: '마술', b: ['마술사', '카드', '비밀', '속임수'] },
+        { w: '만화', b: ['웹툰', '칸', '캐릭터', '연재'] },
+        { w: '콘서트', b: ['가수', '무대', '응원', '티켓'] },
+        { w: '드라마', b: ['배우', '방송', '회차', '결말'] },
+        { w: '악기', b: ['피아노', '기타', '연주', '소리'] },
+        { w: '박물관', b: ['유물', '역사', '전시', '관람'] },
+        { w: '스케이트', b: ['얼음', '날', '겨울', '넘어지다'] },
+        { w: '보드게임', b: ['주사위', '카드', '말', '룰'] },
+        { w: '뮤지컬', b: ['노래', '배우', '무대', '공연'] },
+        { w: '서커스', b: ['광대', '곡예', '텐트', '동물'] },
+        { w: '전시회', b: ['그림', '작품', '관람', '갤러리'] },
+        { w: '코스프레', b: ['분장', '캐릭터', '의상', '애니'] }
+      ]
+    },
+    tech: {
+      name: '테크·쇼핑', emoji: '📱',
+      sets: [
+        { w: '스마트폰', b: ['화면', '앱', '터치', '배터리'] },
+        { w: '이어폰', b: ['소리', '귀', '블루투스', '음악'] },
+        { w: '와이파이', b: ['인터넷', '비밀번호', '신호', '공유기'] },
+        { w: '로봇청소기', b: ['먼지', '청소', '자동', '기계'] },
+        { w: '쇼핑', b: ['할인', '카트', '결제', '백화점'] },
+        { w: '배달앱', b: ['주문', '음식', '라이더', '리뷰'] },
+        { w: '지도앱', b: ['길', '위치', '내비', '목적지'] },
+        { w: '동영상', b: ['유튜브', '재생', '구독', '조회수'] },
+        { w: '키보드', b: ['타자', '자판', '컴퓨터', '입력'] },
+        { w: '무선충전', b: ['배터리', '선', '거치대', '전원'] },
+        { w: '셀카', b: ['얼굴', '사진', '앞', '폰'] },
+        { w: '드론', b: ['하늘', '프로펠러', '촬영', '조종'] },
+        { w: '세일', b: ['할인', '가격', '옷', '매장'] },
+        { w: '중고거래', b: ['당근', '팔기', '직거래', '가격'] },
+        { w: '리뷰', b: ['별점', '후기', '평가', '댓글'] },
+        { w: '냉장고', b: ['음식', '차갑다', '문', '보관'] },
+        { w: '에어컨', b: ['여름', '시원', '바람', '전기'] },
+        { w: '택배상자', b: ['박스', '뜯다', '포장', '스티커'] }
+      ]
+    }
+  };
+  const PACK_KEYS = ['work', 'food', 'daily', 'culture', 'tech'];
+  let TOTAL_SETS = 0;
+  PACK_KEYS.forEach(function (k) { TOTAL_SETS += PACKS[k].sets.length; });
+
+  const $ = function (id) { return document.getElementById(id); };
+  const els = {
+    muteBtn: $('muteBtn'),
+    menuCard: $('menuCard'), modeSeg: $('modeSeg'), countLabel: $('countLabel'), countMinus: $('countMinus'), countVal: $('countVal'), countPlus: $('countPlus'),
+    namesGrid: $('namesGrid'), packSeg: $('packSeg'), packNote: $('packNote'), timerSeg: $('timerSeg'),
+    penaltySeg: $('penaltySeg'), passSeg: $('passSeg'), modeNote: $('modeNote'), startBtn: $('startBtn'), historyBox: $('historyBox'),
+    readyCard: $('readyCard'), roundLabel: $('roundLabel'), readyTitle: $('readyTitle'), readySub: $('readySub'),
+    readyBoard: $('readyBoard'), readyStartBtn: $('readyStartBtn'), readyQuitBtn: $('readyQuitBtn'),
+    playCard: $('playCard'), hudTurn: $('hudTurn'), hudScore: $('hudScore'), hudTimer: $('hudTimer'), passLeftEl: $('passLeftEl'),
+    cardBox: $('cardBox'), cardIndexEl: $('cardIndexEl'), wordEl: $('wordEl'), bannedList: $('bannedList'), flashEl: $('flashEl'), cdEl: $('cdEl'),
+    okBtn: $('okBtn'), tabooBtn: $('tabooBtn'), skipBtn: $('skipBtn'), quitBtn: $('quitBtn'),
+    reviewCard: $('reviewCard'), reviewEmoji: $('reviewEmoji'), reviewTitle: $('reviewTitle'), reviewScore: $('reviewScore'),
+    okList: $('okList'), tabooList: $('tabooList'), skipList: $('skipList'), reviewBoard: $('reviewBoard'), nextTurnBtn: $('nextTurnBtn'),
+    finalOverlay: $('finalOverlay'), resultEmoji: $('resultEmoji'), resultTitle: $('resultTitle'), resultSub: $('resultSub'),
+    resultStats: $('resultStats'), resultBest: $('resultBest'), copyBtn: $('copyBtn'), againBtn: $('againBtn'), setupBtn: $('setupBtn'), copyOk: $('copyOk')
+  };
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function lsGet(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  // ---------- settings ----------
+  const DEFAULTS = { mode: 'team', count: 3, teamNames: [], soloNames: [], pack: 'all', timer: 60, penalty: true, passLimit: '3', muted: false };
+  let settings = Object.assign({}, DEFAULTS, lsGet(LS_SET, {}));
+  if (settings.mode !== 'team' && settings.mode !== 'solo') settings.mode = 'team';
+  if (!Array.isArray(settings.teamNames)) settings.teamNames = [];
+  if (!Array.isArray(settings.soloNames)) settings.soloNames = [];
+  if ([45, 60, 90].indexOf(Number(settings.timer)) < 0) settings.timer = 60;
+  settings.timer = Number(settings.timer);
+  if (PACK_KEYS.indexOf(settings.pack) < 0 && settings.pack !== 'all') settings.pack = 'all';
+  settings.penalty = settings.penalty !== false && settings.penalty !== 0 && settings.penalty !== '0';
+  if (['3', '5', 'inf'].indexOf(String(settings.passLimit)) < 0) settings.passLimit = '3';
+  settings.passLimit = String(settings.passLimit);
+  settings.muted = !!settings.muted;
+  settings.count = Number(settings.count) || 3;
+
+  function maxCount() { return settings.mode === 'team' ? 4 : 10; }
+  function minCount() { return 2; }
+  function defaultName(i) { return settings.mode === 'team' ? ((i + 1) + '팀') : ((i + 1) + '번'); }
+  function namesKey() { return settings.mode === 'team' ? 'teamNames' : 'soloNames'; }
+  function clampSettings() {
+    if (settings.count < minCount()) settings.count = minCount();
+    if (settings.count > maxCount()) settings.count = maxCount();
+    const arr = settings[namesKey()];
+    for (let i = 0; i < 10; i++) {
+      if (typeof arr[i] !== 'string' || !arr[i] || arr[i] === '') arr[i] = defaultName(i);
+    }
+    if (arr.length > 10) arr.length = 10;
+  }
+  clampSettings();
+  function saveSettings() { lsSet(LS_SET, settings); }
+  function currentNames() { return settings[namesKey()].slice(0, settings.count); }
+  function packLabel() { return settings.pack === 'all' ? '전체' : PACKS[settings.pack].name; }
+  function packSetCount() {
+    if (settings.pack === 'all') return TOTAL_SETS;
+    return PACKS[settings.pack].sets.length;
+  }
+  function penaltyLabel() { return settings.penalty ? '금지어 −1점' : '금지어 0점'; }
+  function passLabel() { return settings.passLimit === 'inf' ? '패스 무제한' : ('패스 ' + settings.passLimit + '회'); }
+
+  // ---------- audio ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (settings.muted) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0);
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(vol || 0.06, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  const sfx = {
+    click() { tone(660, 0.05, 'triangle', 0.04); },
+    cd() { tone(523, 0.12, 'square', 0.05); },
+    go() { tone(1047, 0.18, 'triangle', 0.07); },
+    beep() { tone(988, 0.08, 'square', 0.05); },
+    ok() { tone(784, 0.09, 'triangle', 0.065); tone(1047, 0.12, 'triangle', 0.065, 0.07); vibrate(25); },
+    bad() { tone(196, 0.22, 'sawtooth', 0.06); tone(150, 0.22, 'sawtooth', 0.05, 0.1); vibrate(60); },
+    skip() { tone(392, 0.08, 'sine', 0.05); },
+    end() { [660, 520, 392].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.06, i * 0.1); }); },
+    win() { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.075, i * 0.09); }); }
+  };
+
+  // ---------- state ----------
+  const state = {
+    phase: 'menu',
+    groups: [],
+    scores: [],
+    turnIndex: 0,
+    deck: [],
+    cardIndex: 0,
+    curCard: null,
+    timeDs: 0,
+    passLeft: 0,
+    turnScore: 0,
+    turnLog: { ok: [], taboo: [], skip: [] },
+    turnLogs: [],
+    timerId: null,
+    cdId: null,
+    copyText: ''
+  };
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function dateLabel() {
+    const d = new Date();
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function signed(n) {
+    return (n >= 0 ? '+' : '') + n;
+  }
+
+  // ---------- menu ----------
+  function renderNames() {
+    els.namesGrid.innerHTML = '';
+    const arr = settings[namesKey()];
+    for (let i = 0; i < settings.count; i++) {
+      const inp = document.createElement('input');
+      inp.className = 'name-input';
+      inp.type = 'text';
+      inp.maxLength = 10;
+      inp.value = arr[i] || defaultName(i);
+      inp.dataset.idx = String(i);
+      els.namesGrid.appendChild(inp);
+    }
+  }
+  function collectNames() {
+    const arr = settings[namesKey()];
+    const kids = els.namesGrid.children;
+    for (let i = 0; i < kids.length; i++) {
+      const v = (kids[i].value || '').trim();
+      arr[i] = v || defaultName(i);
+    }
+  }
+  function renderHistory() {
+    const hist = lsGet(LS_HIST, []);
+    if (!Array.isArray(hist) || !hist.length) {
+      els.historyBox.innerHTML = '<div class="hist-title">최근 전적</div>아직 기록이 없어요. 첫 배틀을 시작해 보세요!';
+      return;
+    }
+    let html = '<div class="hist-title">최근 전적</div>';
+    hist.slice(0, 5).forEach(function (h) {
+      const top = h.order && h.order.length ? h.order[0] : null;
+      const line = h.label + ' · ' + h.mode + ' · ' + h.timer + '초 · ' +
+        (h.tied ? ('🤝 전원 ' + (top ? top.score : 0) + '점') : ('🏆 ' + (h.winners || []).join(', ') + ' · 꼴찌 ' + (h.losers || []).join(', ')));
+      html += '<div class="hist-row">' + esc(line) + '</div>';
+    });
+    els.historyBox.innerHTML = html;
+  }
+  function syncMenuUI() {
+    clampSettings();
+    const modes = els.modeSeg.children;
+    for (let i = 0; i < modes.length; i++) modes[i].classList.toggle('active', modes[i].dataset.mode === settings.mode);
+    els.countLabel.textContent = settings.mode === 'team' ? '팀 수' : '참가 인원';
+    els.countVal.textContent = settings.mode === 'team' ? (settings.count + '팀') : (settings.count + '명');
+    const packs = els.packSeg.children;
+    for (let i = 0; i < packs.length; i++) packs[i].classList.toggle('active', packs[i].dataset.pack === settings.pack);
+    els.packNote.innerHTML = settings.pack === 'all'
+      ? '📚 전체 5종 · <strong>' + TOTAL_SETS + '세트</strong> (제시어 ' + TOTAL_SETS + '개 + 금지어 ' + (TOTAL_SETS * 4) + '개)'
+      : PACKS[settings.pack].emoji + ' ' + PACKS[settings.pack].name + ' · <strong>' + PACKS[settings.pack].sets.length + '세트</strong>';
+    const timers = els.timerSeg.children;
+    for (let i = 0; i < timers.length; i++) timers[i].classList.toggle('active', Number(timers[i].dataset.sec) === settings.timer);
+    const pens = els.penaltySeg.children;
+    for (let i = 0; i < pens.length; i++) pens[i].classList.toggle('active', (pens[i].dataset.penalty === '1') === settings.penalty);
+    const passes = els.passSeg.children;
+    for (let i = 0; i < passes.length; i++) passes[i].classList.toggle('active', passes[i].dataset.pass === settings.passLimit);
+    els.modeNote.innerHTML = '⏱ <strong>' + settings.timer + '초</strong> 동안 · 🚫 ' + penaltyLabel() + ' · ⏭ ' + passLabel() + '<br>제시어를 금지어 없이 설명하면 팀원이 맞혀요!';
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+  }
+  function showOnly(card) {
+    [els.menuCard, els.readyCard, els.playCard, els.reviewCard].forEach(function (c) { c.classList.toggle('hidden', c !== card); });
+  }
+  function renderBoard(target, hl) {
+    target.innerHTML = '';
+    state.groups.forEach(function (name, i) {
+      const chip = document.createElement('div');
+      chip.className = 'chip' + (i === hl ? ' current' : '');
+      const nm = document.createElement('span');
+      nm.className = 'chip-name';
+      nm.textContent = name;
+      const sc = document.createElement('strong');
+      sc.className = 'chip-score';
+      sc.textContent = state.scores[i] + '점';
+      chip.appendChild(nm);
+      chip.appendChild(sc);
+      target.appendChild(chip);
+    });
+  }
+
+  // ---------- deck ----------
+  function buildDeck() {
+    const keys = settings.pack === 'all' ? PACK_KEYS : [settings.pack];
+    const pool = [];
+    keys.forEach(function (k) {
+      PACKS[k].sets.forEach(function (set) { pool.push({ w: set.w, b: set.b.slice(), pack: PACKS[k].name }); });
+    });
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    return pool;
+  }
+
+  // ---------- flow ----------
+  function startGame() {
+    collectNames();
+    clampSettings();
+    saveSettings();
+    state.groups = currentNames().map(function (n, i) { return (n || '').trim() || defaultName(i); });
+    state.scores = state.groups.map(function () { return 0; });
+    state.turnLogs = [];
+    state.turnIndex = 0;
+    state.deck = buildDeck();
+    state.timerId = null;
+    state.cdId = null;
+    els.finalOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    showReady();
+  }
+
+  function showReady() {
+    stopTimer();
+    stopCountdown();
+    state.phase = 'ready';
+    showOnly(els.readyCard);
+    const g = state.groups[state.turnIndex];
+    els.roundLabel.textContent = (state.turnIndex + 1) + ' / ' + state.groups.length + (settings.mode === 'team' ? '팀' : '명');
+    els.readyTitle.textContent = g + ' 차례!';
+    els.readySub.innerHTML = '📱 설명자 한 명이 폰을 들고 제시어를 <strong>금지어 없이</strong> 설명하세요.<br>팀원이 맞히면 <strong>⭕ 정답</strong>, 금지어를 말하면 <strong>🚫 금지어</strong>!';
+    renderBoard(els.readyBoard, state.turnIndex);
+  }
+
+  function stopTimer() {
+    if (state.timerId !== null) { clearTimeout(state.timerId); state.timerId = null; }
+  }
+  function stopCountdown() {
+    if (state.cdId !== null) { clearTimeout(state.cdId); state.cdId = null; }
+  }
+  function setButtonsEnabled(on) {
+    els.okBtn.disabled = !on;
+    els.tabooBtn.disabled = !on;
+    els.skipBtn.disabled = !on || (on && state.passLeft <= 0);
+  }
+
+  function startTurn() {
+    if (state.phase !== 'ready') return;
+    state.phase = 'countdown';
+    showOnly(els.playCard);
+    const g = state.groups[state.turnIndex];
+    els.hudTurn.textContent = g;
+    els.hudScore.textContent = '+0';
+    els.hudScore.className = 'plus';
+    els.hudTimer.textContent = fmtTime(settings.timer);
+    els.hudTimer.classList.remove('warn');
+    state.turnScore = 0;
+    state.turnLog = { ok: [], taboo: [], skip: [] };
+    state.cardIndex = 0;
+    state.passLeft = settings.passLimit === 'inf' ? Infinity : Number(settings.passLimit);
+    updatePassUI();
+    setButtonsEnabled(false);
+    els.flashEl.className = 'flash';
+    els.flashEl.textContent = '';
+    els.cdEl.classList.remove('hidden');
+    els.cdEl.textContent = '3';
+    els.wordEl.textContent = '준비...';
+    els.bannedList.innerHTML = '';
+    els.cardIndexEl.textContent = '문제 1';
+    sfx.cd();
+    state.cdId = setTimeout(function () {
+      state.cdId = null;
+      if (state.phase !== 'countdown') return;
+      els.cdEl.textContent = '2';
+      sfx.cd();
+      state.cdId = setTimeout(function () {
+        state.cdId = null;
+        if (state.phase !== 'countdown') return;
+        els.cdEl.textContent = '1';
+        sfx.cd();
+        state.cdId = setTimeout(function () {
+          state.cdId = null;
+          if (state.phase !== 'countdown') return;
+          beginPlay();
+        }, 1000);
+      }, 1000);
+    }, 1000);
+  }
+
+  function updatePassUI() {
+    if (state.passLeft === Infinity) {
+      els.passLeftEl.textContent = '∞';
+      els.skipBtn.textContent = '⏭ 패스';
+    } else {
+      els.passLeftEl.textContent = String(state.passLeft);
+      els.skipBtn.textContent = '⏭ 패스 (' + state.passLeft + ')';
+    }
+  }
+  function updateScoreUI() {
+    els.hudScore.textContent = signed(state.turnScore);
+    els.hudScore.className = state.turnScore > 0 ? 'plus' : (state.turnScore < 0 ? 'minus' : 'plus');
+  }
+
+  function beginPlay() {
+    state.phase = 'play';
+    els.cdEl.classList.add('hidden');
+    state.timeDs = settings.timer * 10;
+    els.hudTimer.textContent = fmtTime(settings.timer);
+    updateScoreUI();
+    setButtonsEnabled(true);
+    showCard();
+    sfx.go();
+    scheduleTick();
+  }
+
+  function showCard() {
+    if (!state.deck.length) state.deck = buildDeck();
+    const card = state.deck.pop();
+    state.curCard = card;
+    state.cardIndex += 1;
+    els.cardIndexEl.textContent = '문제 ' + state.cardIndex;
+    els.wordEl.textContent = card.w;
+    els.bannedList.innerHTML = '';
+    card.b.forEach(function (w) {
+      const chip = document.createElement('span');
+      chip.className = 'banned-chip';
+      chip.textContent = '🚫 ' + w;
+      els.bannedList.appendChild(chip);
+    });
+  }
+  function flash(text, kind) {
+    els.flashEl.className = 'flash ' + kind;
+    els.flashEl.textContent = text;
+    // reflow-independent restart: remove then add class
+    els.flashEl.classList.remove('show');
+    void els.flashEl.offsetWidth;
+    els.flashEl.classList.add('show');
+    els.cardBox.classList.remove('ok-flash', 'bad-flash');
+    if (kind === 'ok') els.cardBox.classList.add('ok-flash');
+    if (kind === 'taboo') els.cardBox.classList.add('bad-flash');
+  }
+  function clearFlashSoon() {
+    setTimeout(function () {
+      els.cardBox.classList.remove('ok-flash', 'bad-flash');
+    }, 450);
+  }
+
+  function onCorrect() {
+    if (state.phase !== 'play') return;
+    state.turnScore += 1;
+    state.turnLog.ok.push(state.curCard.w);
+    flash('⭕ 정답! +1', 'ok');
+    clearFlashSoon();
+    updateScoreUI();
+    sfx.ok();
+    showCard();
+  }
+  function onTaboo() {
+    if (state.phase !== 'play') return;
+    if (settings.penalty) state.turnScore -= 1;
+    state.turnLog.taboo.push(state.curCard.w);
+    flash(settings.penalty ? '🚫 금지어! −1' : '🚫 금지어!', 'taboo');
+    clearFlashSoon();
+    updateScoreUI();
+    sfx.bad();
+    showCard();
+  }
+  function onSkip() {
+    if (state.phase !== 'play') return;
+    if (state.passLeft <= 0) return;
+    if (state.passLeft !== Infinity) state.passLeft -= 1;
+    state.turnLog.skip.push(state.curCard.w);
+    flash('⏭ 패스', 'skip');
+    clearFlashSoon();
+    updatePassUI();
+    if (state.passLeft <= 0) els.skipBtn.disabled = true;
+    sfx.skip();
+    showCard();
+  }
+
+  function scheduleTick() {
+    stopTimer();
+    state.timerId = setTimeout(tick, 100);
+  }
+  function tick() {
+    state.timerId = null;
+    if (state.phase !== 'play') return;
+    state.timeDs -= 1;
+    els.hudTimer.textContent = fmtTime(Math.ceil(state.timeDs / 10));
+    els.hudTimer.classList.toggle('warn', state.timeDs <= 50 && state.timeDs > 0);
+    if (state.timeDs <= 50 && state.timeDs > 0 && state.timeDs % 10 === 0) sfx.beep();
+    if (state.timeDs <= 0) {
+      endTurn();
+      return;
+    }
+    scheduleTick();
+  }
+
+  function renderChips(target, words, cls, emptyText) {
+    target.innerHTML = '';
+    if (!words.length) {
+      const chip = document.createElement('span');
+      chip.className = 'rchip empty';
+      chip.textContent = emptyText;
+      target.appendChild(chip);
+      return;
+    }
+    words.forEach(function (w) {
+      const chip = document.createElement('span');
+      chip.className = 'rchip ' + cls;
+      chip.textContent = w;
+      target.appendChild(chip);
+    });
+  }
+
+  function endTurn() {
+    if (state.phase !== 'play') return;
+    stopTimer();
+    state.phase = 'review';
+    setButtonsEnabled(false);
+    const g = state.groups[state.turnIndex];
+    state.scores[state.turnIndex] += state.turnScore;
+    state.turnLogs[state.turnIndex] = {
+      score: state.turnScore,
+      ok: state.turnLog.ok.slice(),
+      taboo: state.turnLog.taboo.slice(),
+      skip: state.turnLog.skip.slice()
+    };
+    els.reviewEmoji.textContent = state.turnScore > 0 ? '🎉' : (state.turnScore < 0 ? '💀' : '📋');
+    els.reviewTitle.textContent = g + ' 차례 끝!';
+    els.reviewScore.textContent = signed(state.turnScore) + '점 (누적 ' + state.scores[state.turnIndex] + '점)';
+    renderChips(els.okList, state.turnLog.ok, 'ok', '없음');
+    renderChips(els.tabooList, state.turnLog.taboo, 'taboo', '없음');
+    renderChips(els.skipList, state.turnLog.skip, 'skip', '없음');
+    renderBoard(els.reviewBoard, state.turnIndex);
+    const last = state.turnIndex >= state.groups.length - 1;
+    els.nextTurnBtn.textContent = last ? '🏆 최종 결과 보기' : '다음 차례 → (' + state.groups[state.turnIndex + 1] + ')';
+    showOnly(els.reviewCard);
+    sfx.end();
+  }
+
+  function nextTurn() {
+    if (state.phase !== 'review') return;
+    if (state.turnIndex >= state.groups.length - 1) {
+      finishGame();
+      return;
+    }
+    state.turnIndex += 1;
+    showReady();
+  }
+
+  function finishGame() {
+    stopTimer();
+    state.phase = 'final';
+    const scores = state.scores.slice();
+    let max = scores[0], min = scores[0];
+    scores.forEach(function (s) { if (s > max) max = s; if (s < min) min = s; });
+    const tied = max === min;
+    const winners = [];
+    const losers = [];
+    state.groups.forEach(function (name, i) {
+      if (scores[i] === max) winners.push(name);
+      if (scores[i] === min) losers.push(name);
+    });
+    if (tied) {
+      els.resultEmoji.textContent = '🤝';
+      els.resultTitle.textContent = '전원 동점!';
+      els.resultSub.textContent = '모두 ' + max + '점으로 비겼어요!';
+    } else {
+      els.resultEmoji.textContent = '🏆';
+      els.resultTitle.textContent = '우승: ' + winners.join(', ');
+      els.resultSub.textContent = '🏆 우승 ' + winners.join(', ') + ' (' + max + '점) · 꼴찌 ' + losers.join(', ') + ' (' + min + '점)';
+    }
+    const order = state.groups.map(function (name, i) { return { name: name, score: scores[i], i: i }; })
+      .sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+    els.resultStats.innerHTML = '';
+    order.forEach(function (row, rank) {
+      const div = document.createElement('div');
+      div.className = 'stat-row';
+      let badge = '';
+      if (!tied && row.score === max) badge = ' 🏆';
+      if (!tied && row.score === min) badge = ' 😅';
+      div.innerHTML = '<span class="stat-rank">' + (rank + 1) + '위</span><span class="stat-name">' + esc(row.name) + badge + '</span><span class="stat-score">' + row.score + '점</span>';
+      els.resultStats.appendChild(div);
+    });
+    els.resultBest.textContent = (settings.mode === 'team' ? '팀전 ' + state.groups.length + '팀' : '개인전 ' + state.groups.length + '명') +
+      ' · ' + packLabel() + ' · ' + settings.timer + '초 · ' + penaltyLabel() + ' · ' + passLabel();
+
+    const lines = [];
+    lines.push('🚫 금지어 토크 배틀 결과 (' + dateLabel() + ')');
+    lines.push((settings.mode === 'team' ? '👥 팀전' : '🙋 개인전') + ' · ' + packLabel() + ' · ' + settings.timer + '초 · ' + penaltyLabel() + ' · ' + passLabel());
+    order.forEach(function (row, rank) {
+      let tag = '';
+      if (!tied && row.score === max) tag = ' 🏆';
+      if (!tied && row.score === min) tag = ' 😅꼴찌';
+      lines.push((rank + 1) + '. ' + row.name + ' ' + row.score + '점' + tag);
+    });
+    if (tied) lines.push('🤝 전원 ' + max + '점 동점!');
+    lines.push(URL_SELF);
+    state.copyText = lines.join('\n');
+
+    const hist = lsGet(LS_HIST, []);
+    const list = Array.isArray(hist) ? hist : [];
+    list.unshift({
+      t: Date.now(), label: dateLabel(), mode: settings.mode === 'team' ? '팀전' : '개인전', timer: settings.timer, pack: packLabel(),
+      order: order.map(function (r) { return { name: r.name, score: r.score }; }),
+      winners: tied ? [] : winners, losers: tied ? [] : losers, tied: tied
+    });
+    lsSet(LS_HIST, list.slice(0, 10));
+    renderHistory();
+
+    els.finalOverlay.classList.remove('hidden');
+    sfx.win();
+  }
+
+  function backToMenu() {
+    stopTimer();
+    stopCountdown();
+    state.phase = 'menu';
+    els.finalOverlay.classList.add('hidden');
+    els.copyOk.textContent = '';
+    showOnly(els.menuCard);
+    renderHistory();
+    syncMenuUI();
+  }
+
+  // ---------- copy ----------
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      if (ta.select) ta.select();
+      if (document.execCommand) document.execCommand('copy');
+      if (ta.remove) ta.remove();
+    } catch (e) {}
+  }
+  function copyResult() {
+    const text = state.copyText || '';
+    let done = false;
+    const showOk = function () {
+      if (done) return;
+      done = true;
+      els.copyOk.textContent = '✅ 복사했어요! 카톡에 붙여넣기 하세요';
+      setTimeout(function () { els.copyOk.textContent = ''; }, 2400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk, function () { fallbackCopy(text); showOk(); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+    showOk();
+  }
+
+  // ---------- wire up ----------
+  els.modeSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.mode) return;
+    if (b.dataset.mode === settings.mode) return;
+    collectNames();
+    settings.mode = b.dataset.mode === 'solo' ? 'solo' : 'team';
+    clampSettings();
+    saveSettings();
+    renderNames();
+    syncMenuUI();
+    sfx.click();
+  });
+  els.countMinus.addEventListener('click', function () {
+    if (settings.count > minCount()) {
+      collectNames();
+      settings.count -= 1;
+      saveSettings();
+      renderNames();
+      syncMenuUI();
+      sfx.click();
+    }
+  });
+  els.countPlus.addEventListener('click', function () {
+    if (settings.count < maxCount()) {
+      collectNames();
+      settings.count += 1;
+      saveSettings();
+      renderNames();
+      syncMenuUI();
+      sfx.click();
+    }
+  });
+  els.namesGrid.addEventListener('input', function () { collectNames(); saveSettings(); });
+  els.packSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.pack) return;
+    settings.pack = b.dataset.pack;
+    saveSettings();
+    syncMenuUI();
+    sfx.click();
+  });
+  els.timerSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.sec) return;
+    settings.timer = Number(b.dataset.sec);
+    saveSettings();
+    syncMenuUI();
+    sfx.click();
+  });
+  els.penaltySeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || b.dataset.penalty === undefined) return;
+    settings.penalty = b.dataset.penalty === '1';
+    saveSettings();
+    syncMenuUI();
+    sfx.click();
+  });
+  els.passSeg.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!b || !b.dataset.pass) return;
+    settings.passLimit = b.dataset.pass;
+    saveSettings();
+    syncMenuUI();
+    sfx.click();
+  });
+  els.muteBtn.addEventListener('click', function () {
+    settings.muted = !settings.muted;
+    saveSettings();
+    els.muteBtn.textContent = settings.muted ? '🔇' : '🔊';
+    if (!settings.muted) { ensureAudio(); sfx.click(); }
+  });
+  els.startBtn.addEventListener('click', startGame);
+  els.readyStartBtn.addEventListener('click', startTurn);
+  els.readyQuitBtn.addEventListener('click', backToMenu);
+  els.okBtn.addEventListener('click', onCorrect);
+  els.tabooBtn.addEventListener('click', onTaboo);
+  els.skipBtn.addEventListener('click', onSkip);
+  els.quitBtn.addEventListener('click', backToMenu);
+  els.nextTurnBtn.addEventListener('click', nextTurn);
+  els.copyBtn.addEventListener('click', copyResult);
+  els.againBtn.addEventListener('click', function () {
+    els.finalOverlay.classList.add('hidden');
+    startGame();
+  });
+  els.setupBtn.addEventListener('click', backToMenu);
+
+  // ---------- init ----------
+  renderNames();
+  syncMenuUI();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
